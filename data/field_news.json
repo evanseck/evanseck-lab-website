@@ -1,35 +1,38 @@
 {
  "date": "2026-11-30",
+ "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jpcb.6c05924",
-   "title": "Interfacial Effects on Structure and Ion Dynamics in Polymer–Organic Ionic Plastic Crystal Composites",
-   "journal": "The Journal of Physical\nChemistry B",
+   "doi": "https://doi.org/10.1021/acs.jctc.6c01835",
+   "title": "Decoding Raman Spectra of Biological Systems Using Molecular Dynamics",
+   "journal": "Journal of Chemical Theory and Computation",
    "journal_short": "",
-   "date": "2026-11-11",
-   "authors": "Kwon et al.",
-   "summary": "Organic ionic plastic crystals (OIPCs) have emerged as promising solid-state electrolytes owing to their intrinsic ionic conductivity and plasticity. To further enhance their mechanical stability and transport properties, polymer–OIPC composites have been developed."
+   "date": "2026-11-26",
+   "authors": "Yokogawa et al.",
+   "summary": "Raman spectroscopy is widely used to advance our understanding of biological systems such as determining protein secondary structures, tracing chemical reactions, and studying therapeutically relevant biological species.",
+   "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acscatal.6c08378",
-   "title": "Strong Metal–Support Interaction in Ag/TiO2 Breaks the Activity–Selectivity Trade-off in Photocatalytic Oxidative Coupling of Methane",
-   "journal": "ACS Catalysis",
+   "doi": "https://doi.org/10.1021/acs.orglett.6c04264",
+   "title": "Stereoselective Nucleophilic Aromatic Substitution of 2-Pyridinotropones with β,β-Disubstituted Enesulfinamides",
+   "journal": "Organic Letters",
    "journal_short": "",
-   "date": "2026-11-20",
-   "authors": "Yang et al.",
-   "summary": "Photocatalytic oxidative coupling of methane (OCM) is a promising route for the direct conversion of methane into value-added hydrocarbons, yet it is fundamentally limited by the trade-off between methane activation and overoxidation."
+   "date": "2026-11-03",
+   "authors": "You et al.",
+   "summary": "Metalloenamines, formed through the deprotonation of enesulfinamides possessing two sterically and electronically similar β-substituents (e.g., Me and Et), undergo stereoselective nucleophilic aromatic substitution (SNAr) reactions with 2-pyridinotropones.",
+   "image": ""
   }
  },
  "history": {
   "biophysics": [
    {
-    "doi": "https://doi.org/10.1021/acs.jpcb.6c05924",
+    "doi": "https://doi.org/10.1021/acs.jctc.6c01835",
     "shown": "2026-11-30"
    }
   ],
   "organic": [
    {
-    "doi": "https://doi.org/10.1021/acscatal.6c08378",
+    "doi": "https://doi.org/10.1021/acs.orglett.6c04264",
     "shown": "2026-11-30"
    }
   ]
