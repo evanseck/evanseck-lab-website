@@ -119,5 +119,42 @@
   "bps": {
     "_help": "Biophysical Society Annual Meetings, made from the group's BPS abstracts (scripts/update_bps.py). To take a year off the website, add it to hide_years, e.g. [2027].",
     "hide_years": []
+  },
+  "field_news": {
+    "_help": "Home page 'Advances in the field' (scripts/update_field_news.py). Each tab searches the journals (ISSNs, print and online) for the topics, over the last 'days' days, and shows one paper a day.",
+    "days": 30,
+    "tracks": {
+      "biophysics": {
+        "label": "Biophysics",
+        "topics": "RNA nucleic acid structure dynamics molecular dynamics simulation free energy conformational",
+        "issns": [
+          "0006-2960",
+          "1520-4995",
+          "1520-6106",
+          "1520-5207",
+          "1549-9618",
+          "1549-9626",
+          "1549-9596",
+          "1549-960X",
+          "1554-8929",
+          "1554-8937",
+          "0002-7863",
+          "1520-5126"
+        ]
+      },
+      "organic": {
+        "label": "Organic",
+        "topics": "reaction mechanism computational density functional selectivity transition state catalysis cycloaddition",
+        "issns": [
+          "0022-3263",
+          "1520-6904",
+          "1523-7060",
+          "1523-7052",
+          "2155-5435",
+          "0002-7863",
+          "1520-5126"
+        ]
+      }
+    }
   }
 }

@@ -696,3 +696,17 @@ a.th-quote:hover p { color: var(--gold-text); }
 .an-tile.is-logo { background: #f4f5f6; }
 .an-tile.is-logo > img { object-fit: contain; padding: 1.2rem 1rem 4.6rem; }
 .an-tile.is-logo:hover > img { transform: none; }
+/* Home: "Advances in the field" (one new ACS paper a day per tab) */
+.fn-box { margin-top: 1.6rem; padding: 0.9rem 1rem 0.8rem; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 8px; background: var(--panel); }
+.fn-box h3 { margin: 0 0 0.6rem; font-size: 1.05rem; }
+.fn-tabs { display: flex; gap: 0.3rem; margin-bottom: 0.7rem; }
+.fn-tabs button { font: inherit; font-size: 0.85rem; padding: 0.15rem 0.75rem; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: transparent; color: var(--muted); cursor: pointer; }
+.fn-tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.fn-tabs button:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
+.fn-panel { display: flex; flex-direction: column; gap: 0.3rem; }
+.fn-panel[hidden] { display: none; }
+.fn-title { font-size: 0.98rem; line-height: 1.35; color: var(--ink); }
+.fn-meta { font-size: 0.8rem; color: var(--muted); }
+.fn-sum { margin: 0.2rem 0 0; font-size: 0.88rem; line-height: 1.5; color: var(--text); }
+.fn-src { margin: 0.7rem 0 0; font-size: 0.75rem; color: var(--muted); }

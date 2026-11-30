@@ -244,6 +244,36 @@ def research_areas():
     return areas
 
 
+def field_news_html():
+    """Home page: "Advances in the field", one new ACS paper a day per tab (scripts/update_field_news.py)."""
+    f = ROOT / "data" / "field_news.json"
+    if not f.exists():
+        return ""
+    data = json.loads(f.read_text(encoding="utf-8"))
+    tracks = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("field_news", {}).get("tracks", {})
+    picks = [(k, tracks.get(k, {}).get("label", k.title()), p) for k, p in data.get("picks", {}).items() if p]
+    if not picks:
+        return ""
+    tabs, panels = "", ""
+    for i, (k, label, p) in enumerate(picks):
+        try:
+            d = datetime.date.fromisoformat(p.get("date", ""))
+            day = f"{d:%B} {d.day}, {d.year}"
+        except ValueError:
+            day = ""
+        meta = " · ".join(x for x in [p.get("journal_short") or p.get("journal", ""), day] if x)
+        summ = f'<p class="fn-sum">{esc(p["summary"])}</p>' if p.get("summary") else ""
+        tabs += (f'<button type="button" role="tab" id="fn-tab-{k}" aria-controls="fn-{k}" '
+                 f'aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{esc(label)}</button>')
+        panels += (f'<div class="fn-panel" role="tabpanel" id="fn-{k}" aria-labelledby="fn-tab-{k}"{"" if i == 0 else " hidden"}>'
+                   f'<a class="fn-title" href="{esc(p["doi"])}" target="_blank" rel="noopener">{esc(p["title"])}</a>'
+                   f'<span class="fn-meta">{esc(p.get("authors", ""))}{" · " if p.get("authors") else ""}{esc(meta)}</span>'
+                   f'{summ}</div>')
+    return (f'<div class="fn-box"><h3>Advances in the field</h3>'
+            f'<div class="fn-tabs" role="tablist" aria-label="Field">{tabs}</div>{panels}'
+            f'<p class="fn-src">A new paper from ACS journals every day.</p></div>')
+
+
 def build_home(site, pubs, areas):
     meta, body = read_md(CONTENT / "home.md") or ({}, "")
     latest = "".join(
@@ -268,6 +298,7 @@ def build_home(site, pubs, areas):
         <h3>Latest papers</h3>
         <ul class="latest">{latest}</ul>
         <a class="more-link" href="#publications">All publications</a>
+        {field_news_html()}
       </aside>
     </div>
     {f'<h2 class="section-title">Research</h2><div class="tiles">{tiles}</div>' if tiles else ""}
@@ -1705,6 +1736,24 @@ SCRIPT = """
       }));
   }
   applyLimits();
+
+
+  // Home: "Advances in the field" tabs
+  document.querySelectorAll('.fn-tabs').forEach(list => {
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const show = t => tabs.forEach(x => {
+      const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; show(n); n.focus(); }
+      });
+    });
+  });
+
 
   // Announcements: tiles open the full announcement in a pop-up
   const dlg = document.getElementById('an-dialog');
