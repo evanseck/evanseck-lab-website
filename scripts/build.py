@@ -244,8 +244,26 @@ def research_areas():
     return areas
 
 
+ACS_FILE_CODES = {"jpcb": "jp", "jpca": "jp", "jpcc": "jp", "jpclett": "jz", "jctc": "ct", "jcim": "ci", "biochem": "bi",
+                  "joc": "jo", "orglett": "ol", "acschembio": "cb", "jacs": "ja", "jmedchem": "jm", "acscatal": "cs"}
+
+
+def acs_figure_urls(p):
+    """Where ACS keeps a paper's abstract graphic (or first figure): the address the daily update found on
+    the paper's page, then addresses worked out from the DOI. Visitors' browsers load them straight
+    from ACS; if none loads, the picture is left out."""
+    urls = [p["image"]] if p.get("image") else []
+    m = re.search(r"10\.1021/(?:acs\.)?([a-z]+)\.(\w+)$", p.get("doi", ""))
+    if m and m.group(1) in ACS_FILE_CODES:
+        doi = p["doi"].split("doi.org/")[-1]
+        fid = ACS_FILE_CODES[m.group(1)] + m.group(2)
+        urls += [f"https://pubs.acs.org/cms/{doi}/asset/images/medium/{fid}_0001.gif",
+                 f"https://pubs.acs.org/cms/{doi}/asset/images/large/{fid}_0001.jpg"]
+    return urls
+
+
 def field_news_html():
-    """Home page: "Advances in the field", one new ACS paper a day per tab (scripts/update_field_news.py)."""
+    """Home page: "Advancements in the field", one new ACS paper a day per tab (scripts/update_field_news.py)."""
     f = ROOT / "data" / "field_news.json"
     if not f.exists():
         return ""
@@ -261,17 +279,25 @@ def field_news_html():
             day = f"{d:%B} {d.day}, {d.year}"
         except ValueError:
             day = ""
-        meta = " · ".join(x for x in [p.get("journal_short") or p.get("journal", ""), day] if x)
+        journal = re.sub(r"\s+", " ", p.get("journal") or p.get("journal_short") or "").strip()
         summ = f'<p class="fn-sum">{esc(p["summary"])}</p>' if p.get("summary") else ""
         tabs += (f'<button type="button" role="tab" id="fn-tab-{k}" aria-controls="fn-{k}" '
                  f'aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{esc(label)}</button>')
+        urls = acs_figure_urls(p)
+        fig = (f'<a class="fn-fig" href="{esc(p["doi"])}" target="_blank" rel="noopener" tabindex="-1">'
+               f'<img src="{esc(urls[0])}" data-more="{esc(" ".join(urls[1:]))}" alt="Figure from the paper" loading="lazy" '
+               f'referrerpolicy="no-referrer" onerror="figFailed(this)"></a>') if urls else ""
         panels += (f'<div class="fn-panel" role="tabpanel" id="fn-{k}" aria-labelledby="fn-tab-{k}"{"" if i == 0 else " hidden"}>'
-                   f'<a class="fn-title" href="{esc(p["doi"])}" target="_blank" rel="noopener">{esc(p["title"])}</a>'
-                   f'<span class="fn-meta">{esc(p.get("authors", ""))}{" · " if p.get("authors") else ""}{esc(meta)}</span>'
-                   f'{summ}</div>')
-    return (f'<div class="fn-box"><h3>Advances in the field</h3>'
-            f'<div class="fn-tabs" role="tablist" aria-label="Field">{tabs}</div>{panels}'
-            f'<p class="fn-src">A new paper from ACS journals every day.</p></div>')
+                   f'<div class="fn-side"><span class="fn-journal">{esc(journal)}</span>'
+                   f'<span class="fn-date">{esc(day)}</span>{fig}</div>'
+                   f'<div class="fn-main"><a class="fn-title" href="{esc(p["doi"])}" target="_blank" rel="noopener">{esc(p["title"])}</a>'
+                   f'{f"""<span class="fn-meta">{esc(p["authors"])}</span>""" if p.get("authors") else ""}{summ}'
+                   f'<a class="fn-read" href="{esc(p["doi"])}" target="_blank" rel="noopener">Read the paper</a></div></div>')
+    return (f'<section class="fn-section" aria-labelledby="fn-head">'
+            f'<div class="section-head"><h2 class="section-title" id="fn-head">Advancements in the field</h2>'
+            f'<div class="fn-tabs" role="tablist" aria-label="Field">{tabs}</div></div>'
+            f'<p class="fn-lede">A new paper from the ACS journals each day, one in biophysics and one in organic chemistry.</p>'
+            f'{panels}</section>')
 
 
 def build_home(site, pubs, areas):
@@ -298,11 +324,11 @@ def build_home(site, pubs, areas):
         <h3>Latest papers</h3>
         <ul class="latest">{latest}</ul>
         <a class="more-link" href="#publications">All publications</a>
-        {field_news_html()}
       </aside>
     </div>
     {f'<h2 class="section-title">Research</h2><div class="tiles">{tiles}</div>' if tiles else ""}
     {news_html}
+    {field_news_html()}
   </section>'''
 
 
@@ -1738,7 +1764,7 @@ SCRIPT = """
   applyLimits();
 
 
-  // Home: "Advances in the field" tabs
+  // Home: "Advancements in the field" tabs
   document.querySelectorAll('.fn-tabs').forEach(list => {
     const tabs = [...list.querySelectorAll('[role=tab]')];
     const show = t => tabs.forEach(x => {
@@ -1983,6 +2009,10 @@ def main():
 {(TEMPLATES / "style.css").read_text(encoding="utf-8")}
 </style>
 <script>
+function figFailed(img) {{
+  const more = (img.dataset.more || '').split(' ').filter(Boolean);
+  if (more.length) {{ img.dataset.more = more.slice(1).join(' '); img.src = more[0]; }} else img.closest('.fn-fig').remove();
+}}
 function coverFailed(img) {{
   if (img.dataset.backup) {{ const b = img.dataset.backup; delete img.dataset.backup; img.src = b; return; }}
   const fig = img.closest('figure'); fig.hidden = true;

@@ -1,13 +1,14 @@
 """
-"Advances in the field" on the Home page: one new paper from ACS journals each day in biophysics
+"Advancements in the field" on the Home page: one new paper from ACS journals each day in biophysics
 and one in organic chemistry, with a sentence or two on what it is.
 
 Runs every day with the other updates (.github/workflows/site.yml), or by hand:
     python scripts/update_field_news.py
 How it picks: it asks Crossref (the DOI registry ACS uses) for papers from the last 30 days in the
 journals and topics listed in scripts/config.json ("field_news"), ranked by how well they match the
-topics. Each day it takes the best match not shown in the last 30 days, preferring papers whose
-abstract is available. The choice is saved in data/field_news.json.
+topics, keeping only papers whose title or abstract mentions one of the track's "require" words.
+Each day it takes a top match not shown in the last 30 days, preferring papers whose abstract is
+available. The choice is saved in data/field_news.json.
 To change journals or topics, edit "field_news" in scripts/config.json.
 """
 import datetime
@@ -75,14 +76,34 @@ def paper(item):
     lead = authors[0] if authors else ""
     d = when(item)
     return {"doi": f"https://doi.org/{item['DOI']}", "title": re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", (item.get("title") or [""])[0]))).strip(),
-            "journal": (item.get("container-title") or [""])[0],
-            "journal_short": (item.get("short-container-title") or [""])[0],
+            "journal": re.sub(r"\s+", " ", (item.get("container-title") or [""])[0]).strip(),
+            "journal_short": re.sub(r"\s+", " ", (item.get("short-container-title") or [""])[0]).strip(),
             "date": d.isoformat() if d else "", "authors": f"{lead} et al." if len(authors) > 1 else lead,
             "summary": summary(clean(item.get("abstract", "")))}
 
 
-def pick(items, shown, today, key):
+def on_topic(p, words):
+    """True when the title or summary mentions one of the track's "require" words (any, if none are set)."""
+    text = f"{p['title']} {p['summary']}"
+    return not words or any(re.search(r"\b" + re.escape(w), text, re.I) for w in words)   # "RNA" not inside "internal"
+
+
+def figure(doi):
+    """The abstract graphic's address on the paper's ACS page, if the page can be read ("" if not)."""
+    try:
+        req = urllib.request.Request(doi.replace("https://doi.org/", "https://pubs.acs.org/doi/"),
+                                     headers={"User-Agent": "Mozilla/5.0 (evanseck-group-website build)", "Accept": "text/html"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            page = r.read().decode("utf-8", "replace")
+    except Exception:
+        return ""
+    m = re.search(r'(/cms/10\.1021/[^"\s]+/asset/images/(?:medium|large)/[^"\s]+\.(?:gif|jpg|jpeg|png))', page)
+    return "https://pubs.acs.org" + m.group(1) if m else ""
+
+
+def pick(items, shown, today, key, require=()):
     papers = [paper(i) for i in items if (i.get("title") or [""])[0]]
+    papers = [p for p in papers if on_topic(p, require)]
     recent = {p["doi"] for p in shown}
     fresh = [p for p in papers if p["doi"] not in recent] or papers
     with_text = [p for p in fresh if len(p["summary"]) > 60]
@@ -96,7 +117,8 @@ def pick(items, shown, today, key):
 def main():
     today = datetime.date.today()
     state = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    if state.get("date") == today.isoformat() and all(state.get("picks", {}).get(k) for k in CONFIG.get("tracks", {})):
+    setup = hashlib.md5(json.dumps(CONFIG, sort_keys=True).encode()).hexdigest()[:10]   # journals/topics changed: choose again
+    if state.get("date") == today.isoformat() and state.get("setup") == setup and all(state.get("picks", {}).get(k) for k in CONFIG.get("tracks", {})):
         print("Today's picks are already chosen.")
         return
     picks, history = dict(state.get("picks", {})), state.get("history", {})
@@ -107,15 +129,16 @@ def main():
             print(f"  {key}: Crossref not reached ({e}); keeping yesterday's pick")
             continue
         past = [h for h in history.get(key, []) if h.get("shown", "") >= (today - datetime.timedelta(days=30)).isoformat()]
-        choice = pick(items, past, today.isoformat(), key)
+        choice = pick(items, past, today.isoformat(), key, track.get("require", ()))
         if not choice:
             print(f"  {key}: nothing found; keeping yesterday's pick")
             continue
+        choice["image"] = figure(choice["doi"])
         picks[key] = choice
-        history[key] = past + [{"doi": choice["doi"], "shown": today.isoformat()}]
+        history[key] = [h for h in past if h["shown"] != today.isoformat()] + [{"doi": choice["doi"], "shown": today.isoformat()}]
         print(f"{track.get('label', key)}: {choice['title'][:90]} ({choice['journal']})")
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps({"date": today.isoformat(), "picks": picks, "history": history}, indent=1, ensure_ascii=False) + "\n",
+    OUT.write_text(json.dumps({"date": today.isoformat(), "setup": setup, "picks": picks, "history": history}, indent=1, ensure_ascii=False) + "\n",
                    encoding="utf-8")
 
 

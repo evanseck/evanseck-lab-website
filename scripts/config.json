@@ -121,7 +121,7 @@
     "hide_years": []
   },
   "field_news": {
-    "_help": "Home page 'Advances in the field' (scripts/update_field_news.py). Each tab searches the journals (ISSNs, print and online) for the topics, over the last 'days' days, and shows one paper a day.",
+    "_help": "Home page 'Advancements in the field' (scripts/update_field_news.py). Each tab searches the journals (ISSNs, print and online) for the topics, over the last 'days' days, and shows one paper a day.",
     "days": 30,
     "tracks": {
       "biophysics": {
@@ -140,19 +140,51 @@
           "1554-8937",
           "0002-7863",
           "1520-5126"
+        ],
+        "require": [
+          "protein",
+          "RNA",
+          "DNA",
+          "nucleic",
+          "enzyme",
+          "peptide",
+          "membrane",
+          "ribosom",
+          "folding",
+          "ligand binding",
+          "biomolecul",
+          "nucleotide",
+          "riboswitch",
+          "allosteric",
+          "kinase"
         ]
       },
       "organic": {
         "label": "Organic",
-        "topics": "reaction mechanism computational density functional selectivity transition state catalysis cycloaddition",
+        "topics": "organic reaction mechanism computational density functional theory transition state selectivity cycloaddition pericyclic stereoselective",
         "issns": [
           "0022-3263",
           "1520-6904",
           "1523-7060",
           "1523-7052",
-          "2155-5435",
           "0002-7863",
           "1520-5126"
+        ],
+        "require": [
+          "organic",
+          "mechanism",
+          "transition state",
+          "cycloaddition",
+          "pericyclic",
+          "enantio",
+          "stereo",
+          "regio",
+          "DFT",
+          "density functional",
+          "synthesis",
+          "rearrangement",
+          "asymmetric",
+          "radical"
         ]
       }
     }
