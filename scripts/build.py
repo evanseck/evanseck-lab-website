@@ -726,7 +726,11 @@ def announcement_photo(n):
     if hdr:
         return ((fetch_story_photo(hdr) or hdr) if hdr.startswith("http") else web_copy(image(hdr, n["path"]), 900)), ""
     if n["cat"] == "seminar" and n["m"].get("logo") and image(n["m"]["logo"], n["path"]):
+        n["_logo_tile"] = True                      # shown whole on the tile, not cropped
         return web_copy(n["m"]["logo"], 900), ""
+    if n["cat"] == "seminar" and grs_symbol(n):
+        n["_logo_tile"] = True
+        return web_copy(grs_symbol(n), 900), ""
     if n.get("remote_photo"):
         got = fetch_story_photo(n["remote_photo"]) or n["remote_photo"]   # else visitors load it from Duquesne
         return got, f'Photo: {n["m"].get("source", "Duquesne University")}'
@@ -745,18 +749,19 @@ def news_tile(n):
            f'onerror="this.outerHTML=\'<span class=an-blank><img src=images/logo-mark-dark.png alt></span>\'">' if img else
            f'<span class="an-blank" aria-hidden="true"><img src="images/logo-mark-dark.png" alt=""></span>')
     when = news_date(n)
+    kind = ("" if img else " no-photo") + (" is-logo" if n.get("_logo_tile") else "")
     tag = "" if n["cat"] == "accomplishment" else f'<span class="an-tag">{esc(NEWS_TAGS[n["cat"]])}</span>'
     inner = (f'{pic}{tag}'
              f'<span class="an-cap">{f"<span class=an-date>{esc(when)}</span>" if when else ""}'
              f'<span class="an-title">{esc(m["title"])}</span>'
              f'{f"<span class=an-src>{esc(m["source"])} ↗</span>" if n.get("auto") else ""}</span>')
     if n.get("seminar_link"):   # Home page: a seminar tile jumps to its block on the Announcements tab
-        return (f'<a class="an-tile{"" if img else " no-photo"}" href="#announcements" data-target="{esc(n["slug"])}" '
+        return (f'<a class="an-tile{kind}" href="#announcements" data-target="{esc(n["slug"])}" '
                 f'data-cat="{n["cat"]}">{inner}</a>')
     if n.get("auto"):     # stories from Duquesne's site: the tile is a link to the original post
-        return (f'<a class="an-tile{"" if img else " no-photo"}" href="{esc(web(m["link"]))}" target="_blank" '
+        return (f'<a class="an-tile{kind}" href="{esc(web(m["link"]))}" target="_blank" '
                 f'rel="noopener" data-cat="{n["cat"]}">{inner}</a>')
-    return (f'<button type="button" class="an-tile{"" if img else " no-photo"}" data-open="{esc(n["slug"])}" '
+    return (f'<button type="button" class="an-tile{kind}" data-open="{esc(n["slug"])}" '
             f'data-cat="{n["cat"]}" aria-haspopup="dialog">{inner}</button>')
 
 
@@ -847,20 +852,26 @@ def group_presentations(m):
     return f'<div class="sm-speakers"><h4 class="sm-sub">From our group</h4><ul class="sp-cards">{cards}</ul></div>'
 
 
+def grs_symbol(n):
+    """The Graduate Research Symposium's symbol for a GRS block (see scripts/update_grs.py):
+    your own upload first, then the one taken from that year's program booklet, then one for every year."""
+    if "graduate research symposium" not in n["m"]["title"].lower():
+        return ""
+    for folder, pat in (("images/news", f"grs-{n['date'].year}-logo.*"), ("images/grs", f"{n['date'].year}-logo.*"),
+                        ("images/news", "grs-logo.*")):
+        hit = sorted((ROOT / folder).glob(pat))
+        if hit:
+            return str(hit[0].relative_to(ROOT))
+    return ""
+
+
 def seminar_block(n):
     """One seminar the group attended: a wide block whose strip starts with the seminar's logo,
     followed by the group's photos (scrolls sideways when there are many), then the review."""
     m = n["m"]
     logo = image(m["logo"], n["path"]) if m.get("logo") else ""
-    if not logo and "graduate research symposium" in m["title"].lower():
-        # the symposium's symbol (see scripts/update_grs.py)
-        # your own upload first, then the symbol taken from the year's program booklet, then one for every year
-        for folder, pat in (("images/news", f"grs-{n['date'].year}-logo.*"), ("images/grs", f"{n['date'].year}-logo.*"),
-                            ("images/news", "grs-logo.*")):
-            hit = sorted((ROOT / folder).glob(pat))
-            if hit:
-                logo = str(hit[0].relative_to(ROOT))
-                break
+    if not logo:
+        logo = grs_symbol(n)
     strip = ""
     if logo:    # the seminar's logo or symbol always comes first
         strip += (f'<button type="button" class="sm-pic sm-logo" data-full="{esc(logo)}" aria-label="Seminar logo, larger">'
