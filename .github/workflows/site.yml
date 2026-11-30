@@ -41,6 +41,7 @@ jobs:
           python scripts/update_grs.py
           python scripts/update_acs_meetings.py
           python scripts/update_bps.py
+          python scripts/update_field_news.py
           python scripts/update_instagram.py
           mkdir -p images/covers/auto images/instagram images/grs images/acs images/bps
           git add -N data images/covers/auto images/instagram images/grs images/acs images/bps 2>/dev/null || true
