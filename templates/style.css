@@ -416,7 +416,7 @@ address { font-style: normal; line-height: 1.8; }
   border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.25rem 0.8rem; }
 .ig-strip a:hover { border-color: var(--gold); color: var(--ink); }
 .ig-handle { color: var(--gold-text); font-size: 0.85rem; }
-.nw-cards + .ig-strip { margin-top: 1.25rem; }
+.nw-cards + .ig-strip, .an-grid + .ig-strip { margin-top: 1.25rem; }
 .nw-from { font-style: italic; }
 
 /* ---------- Announcements: photo tiles + pop-up ---------- */
@@ -692,3 +692,7 @@ a.th-quote:hover p { color: var(--gold-text); }
 .an-showall[hidden] { display: none; }
 /* Pop-ups show the whole photo, not a crop */
 .an-dialog .an-photo img { object-fit: contain; max-height: 70vh; height: auto; background: var(--panel); }
+/* A seminar's logo or symbol on a tile: shown whole on a light card, caption below it, not cropped */
+.an-tile.is-logo { background: #f4f5f6; }
+.an-tile.is-logo > img { object-fit: contain; padding: 1.2rem 1rem 4.6rem; }
+.an-tile.is-logo:hover > img { transform: none; }
