@@ -296,7 +296,6 @@ def field_news_html():
     return (f'<section class="fn-section" aria-labelledby="fn-head">'
             f'<div class="section-head"><h2 class="section-title" id="fn-head">Advancements in the field</h2>'
             f'<div class="fn-tabs" role="tablist" aria-label="Field">{tabs}</div></div>'
-            f'<p class="fn-lede">A new paper from the ACS journals each day, one in biophysics and one in organic chemistry.</p>'
             f'{panels}</section>')
 
 
