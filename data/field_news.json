@@ -1,25 +1,25 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-02",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jctc.6c01835",
-   "title": "Decoding Raman Spectra of Biological Systems Using Molecular Dynamics",
-   "journal": "Journal of Chemical Theory and Computation",
+   "doi": "https://doi.org/10.1021/acs.biochem.6c00603",
+   "title": "Molecular Dynamics Analysis of Early Activation Events in the Cannabinoid Type 2 Receptor Reveals a Putative Water-Mediated Allosteric Pathway",
+   "journal": "Biochemistry",
    "journal_short": "",
-   "date": "2026-11-26",
-   "authors": "Yokogawa et al.",
-   "summary": "Raman spectroscopy is widely used to advance our understanding of biological systems such as determining protein secondary structures, tracing chemical reactions, and studying therapeutically relevant biological species.",
+   "date": "2026-11-13",
+   "authors": "Fontanive et al.",
+   "summary": "The cannabinoid receptor type 2 (CB2R) is a therapeutically relevant class A G protein-coupled receptor implicated in neuroinflammation, pain modulation, and immune regulation. However, the molecular events by which agonist binding promotes CB2R activation remain incompletely understood.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.orglett.6c04264",
-   "title": "Stereoselective Nucleophilic Aromatic Substitution of 2-Pyridinotropones with β,β-Disubstituted Enesulfinamides",
+   "doi": "https://doi.org/10.1021/acs.orglett.6c04045",
+   "title": "Ru-Catalyzed Alkene Isomerization Triggers Winstein Rearrangement for Stereoselective Allylic Azide Synthesis",
    "journal": "Organic Letters",
    "journal_short": "",
-   "date": "2026-11-03",
-   "authors": "You et al.",
-   "summary": "Metalloenamines, formed through the deprotonation of enesulfinamides possessing two sterically and electronically similar β-substituents (e.g., Me and Et), undergo stereoselective nucleophilic aromatic substitution (SNAr) reactions with 2-pyridinotropones.",
+   "date": "2026-11-09",
+   "authors": "Huang et al.",
+   "summary": "A tandem Ru-catalyzed alkene isomerization/Winstein rearrangement sequence enables the stereoselective synthesis of E-allylic azides from alkenyl azides.",
    "image": ""
   }
  },
@@ -28,12 +28,20 @@
    {
     "doi": "https://doi.org/10.1021/acs.jctc.6c01835",
     "shown": "2026-11-30"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.biochem.6c00603",
+    "shown": "2026-12-02"
    }
   ],
   "organic": [
    {
     "doi": "https://doi.org/10.1021/acs.orglett.6c04264",
     "shown": "2026-11-30"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.orglett.6c04045",
+    "shown": "2026-12-02"
    }
   ]
  }
