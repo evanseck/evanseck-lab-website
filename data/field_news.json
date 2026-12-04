@@ -1,25 +1,25 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jcim.6c02340",
-   "title": "Long-Timescale Molecular Dynamics Reveal a Coordination-Biased Conformational Selection Mechanism for Sorcin Activation",
-   "journal": "Journal of Chemical Information and Modeling",
+   "doi": "https://doi.org/10.1021/acs.jctc.6c01563",
+   "title": "Predictive RNA-Ligand Binding Free Energy Perturbation through Preparatory Simulations and Polarizable Force Fields",
+   "journal": "Journal of Chemical Theory and Computation",
    "journal_short": "",
-   "date": "2026-11-04",
-   "authors": "Ye et al.",
-   "summary": "Sorcin is a dimeric penta-EF-hand Ca2+-binding protein that regulates intracellular Ca2+ homeostasis through Ca2+-dependent conformational activation and target recognition, and it has also been implicated in multidrug resistance in cancer.",
+   "date": "2026-11-20",
+   "authors": "Martino et al.",
+   "summary": "Free energy perturbation (FEP) has become a cornerstone of structure-based drug design, yet its success has been built almost entirely on protein targets.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.orglett.6c03583",
-   "title": "Pyridine–Boryl Radical-Mediated [2σ + 2π] Cycloaddition Reactions of Bicyclo[1.1.0]butanes with Pyridines and Quinolines",
-   "journal": "Organic Letters",
+   "doi": "https://doi.org/10.1021/acs.joc.6c01575",
+   "title": "Synthesis of Pyrrolidine Analogues with a Phthalazine Skeleton through 1, 3-Dipolar Cycloaddition of Phthalazin-2-ium Bromide with Electron-Deficient Alkenes",
+   "journal": "The Journal of Organic Chemistry",
    "journal_short": "",
-   "date": "2026-11-21",
-   "authors": "Li et al.",
-   "summary": "A facile pyridine–boryl radical-mediated [2σ + 2π] cycloaddition reaction of bicyclo[1.1.0]butanes with oxazinoazaarenes has been developed.",
+   "date": "2026-11-23",
+   "authors": "Wang et al.",
+   "summary": "A [3 + 2] cycloaddition reaction of electron-deficient alkenes and phthalazin-2-ium bromide was developed. The synthesis of pyrrolidine analogues with a phthalazine skeleton was realized by a transition metal-free cycloaddition under mild conditions.",
    "image": ""
   }
  },
@@ -36,6 +36,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.jcim.6c02340",
     "shown": "2026-12-03"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.jctc.6c01563",
+    "shown": "2026-12-04"
    }
   ],
   "organic": [
@@ -50,6 +54,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.orglett.6c03583",
     "shown": "2026-12-03"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.joc.6c01575",
+    "shown": "2026-12-04"
    }
   ]
  }
