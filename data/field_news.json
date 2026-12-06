@@ -1,25 +1,25 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jctc.6c01891",
-   "title": "Benchmarking Nonpolarizable Mg2+ Parameters Reveals Trade-Offs in RNA Conformational Sampling",
+   "doi": "https://doi.org/10.1021/acs.jctc.6c01768",
+   "title": "Integrative Ensemble Modeling Reveals RNA Conformations Targetable by Small Molecules",
    "journal": "Journal of Chemical Theory and Computation",
    "journal_short": "",
-   "date": "2026-11-12",
-   "authors": "Fisher et al.",
-   "summary": "In molecular dynamics simulations of RNA, Mg2+ ion force field parameters remain highly sensitive to the choice of water model and nucleic acid force field.",
+   "date": "2026-12-04",
+   "authors": "Bosio et al.",
+   "summary": "RNA molecules explore heterogeneous conformational ensembles that are essential for their biological function and molecular recognition, yet this intrinsic flexibility poses a major challenge for structure-based drug discovery.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.orglett.6c04461",
-   "title": "Stereoselective Syntheses of α,α-Disubstituted Allylboronates from 1,3-Dienylboronates",
-   "journal": "Organic Letters",
+   "doi": "https://doi.org/10.1021/acs.joc.6c02111",
+   "title": "Stereoselective Palladium(II)-Catalyzed Oxidative Boron Heck Diarylation of a Vinyl Ether Carrying a Coordinating Directing Group Using Arylboronic Acids",
+   "journal": "The Journal of Organic Chemistry",
    "journal_short": "",
-   "date": "2026-11-05",
-   "authors": "Li et al.",
-   "summary": "We report herein the synthesis of α,α-disubstituted allylboronates from 1,3-dienylboronates. The protocol involves the treatment of an alkyl-substituted 1,3-dienylboronate with an organolithium reagent.",
+   "date": "2026-12-04",
+   "authors": "Vishnu et al.",
+   "summary": "A substrate-directed, highly diastereoselective palladium(II)-catalyzed oxidative boron Heck diarylation of a chiral, N-methyl-L-prolinol-derived vinyl ether is described.",
    "image": ""
   }
  },
@@ -44,6 +44,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.jctc.6c01891",
     "shown": "2026-12-05"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.jctc.6c01768",
+    "shown": "2026-12-06"
    }
   ],
   "organic": [
@@ -66,6 +70,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.orglett.6c04461",
     "shown": "2026-12-05"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.joc.6c02111",
+    "shown": "2026-12-06"
    }
   ]
  }

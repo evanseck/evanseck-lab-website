@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "author_ids": [
     "A5056080018",
     "A5066182586"
@@ -2388,7 +2388,7 @@
     }
   ],
   "last_check": {
-    "date": "2026-12-04",
+    "date": "2026-12-06",
     "crossref": "ok: 29 match(es), 4 new",
     "crossref_found": [
       "BPS2026 – Structural, dynamical, and entropic impact of Mg2+ on HCV X55 hairpin; role of i (10.1016/j.bpj.2025.11.1809)",
@@ -2396,8 +2396,8 @@
       "BPS2026 – Structural determinants of kissing complexation in conserved SL1 hairpins in wes (10.1016/j.bpj.2025.11.1806)",
       "Structural and dynamical impact of the two-nucleotide difference in sequence between SARS- (10.1016/j.bpj.2021.11.1710)",
       "Delta variant versus ancestral SARS-CoV-2 s2m dynamics and relative entropy (10.1016/j.bpj.2022.11.1980)",
-      "Viral-host RNA-RNA interactions in SARS-CoV-2: study of MIR-760-3p interactions with the g (10.1016/j.bpj.2021.11.1708)",
       "Structural and thermodynamic consequences of the G31U and U5C mutations in the SARS-CoV-2  (10.1016/j.bpj.2022.11.1987)",
+      "Viral-host RNA-RNA interactions in SARS-CoV-2: study of MIR-760-3p interactions with the g (10.1016/j.bpj.2021.11.1708)",
       "Characterization of the S2M G15U mutation associated with the SARS-CoV-2 delta variant (10.1016/j.bpj.2021.11.1709)",
       "Stem-loop II motif (s2m) structural and dynamical differences between SARS-CoV-2 and b.1.6 (10.1016/j.bpj.2021.11.1711)",
       "The scientific legacy of Martin Karplus from the perspective of his collaborators (10.1016/j.bpj.2026.03.050)",
