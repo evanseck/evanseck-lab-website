@@ -1,25 +1,25 @@
 {
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jctc.6c01768",
-   "title": "Integrative Ensemble Modeling Reveals RNA Conformations Targetable by Small Molecules",
-   "journal": "Journal of Chemical Theory and Computation",
+   "doi": "https://doi.org/10.1021/acs.jcim.6c03361",
+   "title": "Allostery in Protein–Nucleic Acid Complexes: Computational Approaches and Opportunities for Drug Discovery",
+   "journal": "Journal of Chemical Information and Modeling",
    "journal_short": "",
-   "date": "2026-12-04",
-   "authors": "Bosio et al.",
-   "summary": "RNA molecules explore heterogeneous conformational ensembles that are essential for their biological function and molecular recognition, yet this intrinsic flexibility poses a major challenge for structure-based drug discovery.",
+   "date": "2026-11-30",
+   "authors": "van Elteren et al.",
+   "summary": "Allostery enables biomolecular complexes to couple events at spatially separated sites and is fundamental to molecular recognition and biological regulation.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.joc.6c02111",
-   "title": "Stereoselective Palladium(II)-Catalyzed Oxidative Boron Heck Diarylation of a Vinyl Ether Carrying a Coordinating Directing Group Using Arylboronic Acids",
-   "journal": "The Journal of Organic Chemistry",
+   "doi": "https://doi.org/10.1021/acs.orglett.6c04610",
+   "title": "Highly Stereoselective α-Kdo Glycosylation Using C-1-Reductively Modified Glycosyl Donors",
+   "journal": "Organic Letters",
    "journal_short": "",
    "date": "2026-12-04",
-   "authors": "Vishnu et al.",
-   "summary": "A substrate-directed, highly diastereoselective palladium(II)-catalyzed oxidative boron Heck diarylation of a chiral, N-methyl-L-prolinol-derived vinyl ether is described.",
+   "authors": "Chen et al.",
+   "summary": "This work establishes a novel strategy for the efficient and stereoselective construction of α-Kdo glycosidic linkages using C-1-reductively modified glycosyl donors.",
    "image": ""
   }
  },
@@ -48,6 +48,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.jctc.6c01768",
     "shown": "2026-12-06"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.jcim.6c03361",
+    "shown": "2026-12-07"
    }
   ],
   "organic": [
@@ -74,6 +78,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.joc.6c02111",
     "shown": "2026-12-06"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.orglett.6c04610",
+    "shown": "2026-12-07"
    }
   ]
  }
