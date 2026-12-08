@@ -1,25 +1,25 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jcim.6c03361",
-   "title": "Allostery in Protein–Nucleic Acid Complexes: Computational Approaches and Opportunities for Drug Discovery",
-   "journal": "Journal of Chemical Information and Modeling",
+   "doi": "https://doi.org/10.1021/acs.jpcb.6c04562",
+   "title": "Why Does Peptide Magainin 2 Prefer the Bacterial Membrane over the Erythrocyte Membrane? Molecular Dynamics Insights into Its Antimicrobial Activity and Low Hemolytic Activity",
+   "journal": "The Journal of Physical Chemistry B",
    "journal_short": "",
-   "date": "2026-11-30",
-   "authors": "van Elteren et al.",
-   "summary": "Allostery enables biomolecular complexes to couple events at spatially separated sites and is fundamental to molecular recognition and biological regulation.",
+   "date": "2026-11-26",
+   "authors": "Tan et al.",
+   "summary": "Magainin 2, a natural cationic peptide with both antimicrobial properties and low hemolytic activity, serves as an ideal template to study the interaction mechanisms of antimicrobial peptides (AMPs) toward bacterial and red blood cell (RBC) membranes for the purpose of rational design of potent AMPs.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.orglett.6c04610",
-   "title": "Highly Stereoselective α-Kdo Glycosylation Using C-1-Reductively Modified Glycosyl Donors",
-   "journal": "Organic Letters",
+   "doi": "https://doi.org/10.1021/jacs.6c13111",
+   "title": "An Allosteric CLR N-Terminal Swing-Out Mechanism for RAMP-Mediated Adrenomedullin Receptor Selectivity",
+   "journal": "Journal of the American Chemical Society",
    "journal_short": "",
-   "date": "2026-12-04",
-   "authors": "Chen et al.",
-   "summary": "This work establishes a novel strategy for the efficient and stereoselective construction of α-Kdo glycosidic linkages using C-1-reductively modified glycosyl donors.",
+   "date": "2026-11-24",
+   "authors": "Babin et al.",
+   "summary": "Three receptor activity-modifying proteins (RAMP1–3) form heterodimers with the calcitonin (CTR) and calcitonin-like (CLR) G protein-coupled receptors and determine their selectivity for six CGRP family peptide agonists.",
    "image": ""
   }
  },
@@ -52,6 +52,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.jcim.6c03361",
     "shown": "2026-12-07"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.jpcb.6c04562",
+    "shown": "2026-12-08"
    }
   ],
   "organic": [
@@ -82,6 +86,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.orglett.6c04610",
     "shown": "2026-12-07"
+   },
+   {
+    "doi": "https://doi.org/10.1021/jacs.6c13111",
+    "shown": "2026-12-08"
    }
   ]
  }
