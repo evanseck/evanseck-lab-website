@@ -1,25 +1,25 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-10",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jpcb.6c04562",
-   "title": "Why Does Peptide Magainin 2 Prefer the Bacterial Membrane over the Erythrocyte Membrane? Molecular Dynamics Insights into Its Antimicrobial Activity and Low Hemolytic Activity",
-   "journal": "The Journal of Physical Chemistry B",
+   "doi": "https://doi.org/10.1021/acs.jctc.6c01527",
+   "title": "Predicting the Effect of Amino Acid Mutations on Protein Stability Using MELD-Accelerated Molecular Dynamics Simulations",
+   "journal": "Journal of Chemical Theory and Computation",
    "journal_short": "",
    "date": "2026-11-26",
-   "authors": "Tan et al.",
-   "summary": "Magainin 2, a natural cationic peptide with both antimicrobial properties and low hemolytic activity, serves as an ideal template to study the interaction mechanisms of antimicrobial peptides (AMPs) toward bacterial and red blood cell (RBC) membranes for the purpose of rational design of potent AMPs.",
+   "authors": "Sierra et al.",
+   "summary": "Because proteins are the machinery of life, understanding how mutations affect their stability and function is crucial for studying genetic diseases, cancer, and evolutionary processes.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/jacs.6c13111",
-   "title": "An Allosteric CLR N-Terminal Swing-Out Mechanism for RAMP-Mediated Adrenomedullin Receptor Selectivity",
-   "journal": "Journal of the American Chemical Society",
+   "doi": "https://doi.org/10.1021/acs.orglett.6c04681",
+   "title": "Nickel-Catalyzed Reductive Coupling of Alkynyl Bromides with Glycosyl Acetates: Stereoselective Synthesis of Glycosyl Acetylenes",
+   "journal": "Organic Letters",
    "journal_short": "",
-   "date": "2026-11-24",
-   "authors": "Babin et al.",
-   "summary": "Three receptor activity-modifying proteins (RAMP1–3) form heterodimers with the calcitonin (CTR) and calcitonin-like (CLR) G protein-coupled receptors and determine their selectivity for six CGRP family peptide agonists.",
+   "date": "2026-12-02",
+   "authors": "Jiao et al.",
+   "summary": "Herein, we report a nickel-catalyzed reductive cross-electrophile coupling for the rapid assembly of structurally diverse click-ready sugar acetylenes from bench-stable and readily accessible glycosyl acetates and alkynyl bromides.",
    "image": ""
   }
  },
@@ -56,6 +56,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.jpcb.6c04562",
     "shown": "2026-12-08"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.jctc.6c01527",
+    "shown": "2026-12-10"
    }
   ],
   "organic": [
@@ -90,6 +94,10 @@
    {
     "doi": "https://doi.org/10.1021/jacs.6c13111",
     "shown": "2026-12-08"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.orglett.6c04681",
+    "shown": "2026-12-10"
    }
   ]
  }
