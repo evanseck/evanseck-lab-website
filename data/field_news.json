@@ -1,25 +1,25 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jctc.6c01527",
-   "title": "Predicting the Effect of Amino Acid Mutations on Protein Stability Using MELD-Accelerated Molecular Dynamics Simulations",
-   "journal": "Journal of Chemical Theory and Computation",
+   "doi": "https://doi.org/10.1021/jacs.6c16564",
+   "title": "Reaction-Coordinate-Dependent Non-Markovian Friction Governs Protein-Folding Dynamics",
+   "journal": "Journal of the American Chemical Society",
    "journal_short": "",
-   "date": "2026-11-26",
-   "authors": "Sierra et al.",
-   "summary": "Because proteins are the machinery of life, understanding how mutations affect their stability and function is crucial for studying genetic diseases, cancer, and evolutionary processes.",
+   "date": "2026-12-02",
+   "authors": "Tepper et al.",
+   "summary": "It is common to project the full atomic-resolution representation of a protein onto a one-dimensional reaction coordinate (RC) to capture the protein-folding kinetics.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.orglett.6c04681",
-   "title": "Nickel-Catalyzed Reductive Coupling of Alkynyl Bromides with Glycosyl Acetates: Stereoselective Synthesis of Glycosyl Acetylenes",
+   "doi": "https://doi.org/10.1021/acs.orglett.6c04458",
+   "title": "Stereoselective Construction of Noncanonical Amino Acid Frameworks via Umpolung Weinreb Acyl Anion Addition to N-tert -Butanesulfinyl Imines",
    "journal": "Organic Letters",
    "journal_short": "",
-   "date": "2026-12-02",
-   "authors": "Jiao et al.",
-   "summary": "Herein, we report a nickel-catalyzed reductive cross-electrophile coupling for the rapid assembly of structurally diverse click-ready sugar acetylenes from bench-stable and readily accessible glycosyl acetates and alkynyl bromides.",
+   "date": "2026-12-03",
+   "authors": "Gummidi et al.",
+   "summary": "We report a highly diastereoselective umpolung addition of Weinreb acyl anions to N-tert-butanesulfinyl imines, providing noncanonical α-amino acid derivatives, including α,α-disubstituted α-amino acid derivatives.",
    "image": ""
   }
  },
@@ -60,6 +60,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.jctc.6c01527",
     "shown": "2026-12-10"
+   },
+   {
+    "doi": "https://doi.org/10.1021/jacs.6c16564",
+    "shown": "2026-12-11"
    }
   ],
   "organic": [
@@ -98,6 +102,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.orglett.6c04681",
     "shown": "2026-12-10"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.orglett.6c04458",
+    "shown": "2026-12-11"
    }
   ]
  }
