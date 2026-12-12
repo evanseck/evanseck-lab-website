@@ -1,25 +1,25 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/jacs.6c16564",
-   "title": "Reaction-Coordinate-Dependent Non-Markovian Friction Governs Protein-Folding Dynamics",
-   "journal": "Journal of the American Chemical Society",
+   "doi": "https://doi.org/10.1021/acs.jpcb.6c05670",
+   "title": "How Does Covalent Cross-Linking Enhance Thermal Robustness of Archaeal Tetraether Membranes? Insights from Molecular Dynamics Simulations",
+   "journal": "The Journal of Physical Chemistry B",
    "journal_short": "",
-   "date": "2026-12-02",
-   "authors": "Tepper et al.",
-   "summary": "It is common to project the full atomic-resolution representation of a protein onto a one-dimensional reaction coordinate (RC) to capture the protein-folding kinetics.",
+   "date": "2026-11-13",
+   "authors": "Rani et al.",
+   "summary": "Hyperthermophilic archaea thrive at temperatures above 80 °C, with some species growing beyond 120 °C. At these extremes, how do they avoid membrane collapse?",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.orglett.6c04458",
-   "title": "Stereoselective Construction of Noncanonical Amino Acid Frameworks via Umpolung Weinreb Acyl Anion Addition to N-tert -Butanesulfinyl Imines",
+   "doi": "https://doi.org/10.1021/acs.orglett.6c04744",
+   "title": "Photocatalytic Energy Transfer-Enabled Regio- and Stereoselective Hydrooxygenation of Glycals to Access 2-Deoxyglycoside Derivatives",
    "journal": "Organic Letters",
    "journal_short": "",
-   "date": "2026-12-03",
-   "authors": "Gummidi et al.",
-   "summary": "We report a highly diastereoselective umpolung addition of Weinreb acyl anions to N-tert-butanesulfinyl imines, providing noncanonical α-amino acid derivatives, including α,α-disubstituted α-amino acid derivatives.",
+   "date": "2026-12-10",
+   "authors": "Ju et al.",
+   "summary": "Catalytic 2-deoxyglycosylation of glycals represents one of the most straightforward routes to accessing 2-deoxyglycosides. While nucleophilic oxygen-based glycosylation has witnessed substantial progress, strategies for modulating glycosylation through oxygen-centered radicals remain underexplored.",
    "image": ""
   }
  },
@@ -64,6 +64,10 @@
    {
     "doi": "https://doi.org/10.1021/jacs.6c16564",
     "shown": "2026-12-11"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.jpcb.6c05670",
+    "shown": "2026-12-12"
    }
   ],
   "organic": [
@@ -106,6 +110,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.orglett.6c04458",
     "shown": "2026-12-11"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.orglett.6c04744",
+    "shown": "2026-12-12"
    }
   ]
  }
