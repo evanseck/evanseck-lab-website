@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "author_ids": [
     "A5056080018",
     "A5066182586"
@@ -2388,7 +2388,7 @@
     }
   ],
   "last_check": {
-    "date": "2026-12-12",
+    "date": "2026-12-14",
     "crossref": "ok: 29 match(es), 4 new",
     "crossref_found": [
       "BPS2026 – Structural, dynamical, and entropic impact of Mg2+ on HCV X55 hairpin; role of i (10.1016/j.bpj.2025.11.1809)",
@@ -2421,7 +2421,7 @@
       "<i>N</i>-Oxide Insertion into LDA Dimeric Aggregates for Azomethine Ylide Formation: Expli (10.1021/acs.joc.4c03090)",
       "The Scientific Method as a Scaffold to Enhance Communication Skills in Chemistry (10.1021/acs.jchemed.2c00113)"
     ],
-    "name_search": "ok: 0 new",
+    "name_search": "failed: HTTP Error 503: Service Unavailable",
     "not_listed": [
       "10.26434/chemrxiv-2022-lpjl9-v2: type other [crossref:10.26434/chemrxiv-202]",
       "10.1101/2023.02.10.528014: type other [crossref:10.1101/2023.02.10.52]",
