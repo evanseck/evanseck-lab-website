@@ -1,8 +1,8 @@
 ---
 name: Unnikrishnan Puthumana 
-group: pi
-role: |Ph.D Candidate
-  5th year
+group: grad
+role: PhD Student, 5th Year
+program_start: 2022
 photo: "images/people/IMG_2930.jpeg"
 email: pu@duq.edu
 links:
