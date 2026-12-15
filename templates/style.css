@@ -722,3 +722,4 @@ a.th-quote:hover p { color: var(--gold-text); }
 .fn-read { align-self: flex-start; margin-top: 0.3rem; font-size: 0.92rem; color: var(--gold-text); }
 .fn-read::after { content: " \2192"; }
 @media (max-width: 700px) { .fn-panel { grid-template-columns: 1fr; gap: 0.9rem; } .fn-fig { max-width: 20rem; } }
+

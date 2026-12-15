@@ -1552,6 +1552,20 @@ def covers_gallery():
     return f'<div class="covers pub-covers"><h3>Journal covers</h3><div class="cover-row">{cards}</div></div>'
 
 
+def alumni_work_html(matchers):
+    """Publications page, last drop-down: recent papers by past members, written after they left
+    (data/alumni_work.json, kept up to date by scripts/update_alumni_work.py)."""
+    f = ROOT / "data" / "alumni_work.json"
+    if not f.exists():
+        return ""
+    papers = json.loads(f.read_text(encoding="utf-8")).get("papers", [])
+    if not papers:
+        return ""
+    items = "".join(cite({**x, "year": (x.get("date") or "")[:4]}, matchers) for x in papers)
+    return (f'<details class="other-pubs"><summary>New work by group alumni</summary>'
+            f'<ol class="pubs">{items}</ol></details>')
+
+
 def build_publications(all_pubs, matchers):
     pubs = [p for p in all_pubs if is_paper(p)]
     other = [p for p in all_pubs if not is_paper(p)]
@@ -1581,6 +1595,7 @@ def build_publications(all_pubs, matchers):
     <div id="pub-list">{"".join(blocks)}</div>
     {button}
     {f'<details class="other-pubs"><summary>Conference abstracts and other items</summary><ol class="pubs">{"".join(cite(p, matchers) for p in other)}</ol></details>' if other else ""}
+    {alumni_work_html(matchers)}
   </section>'''
 
 
