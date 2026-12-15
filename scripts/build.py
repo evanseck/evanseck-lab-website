@@ -1482,6 +1482,8 @@ def build_people(people, alumni, pubs):
     for path, m, b in people:
         g = str(m.get("group", "")).strip().lower()
         photo = image(m.get("photo"), path)
+        if photo and not photo.startswith("http"):
+            photo = web_copy(photo, 500)        # .heic (iPhone) becomes .jpg; big photos get a smaller copy
         if g == "pi":
             pi_keys.add(name_keys(m["name"]))
             img = (f'<img class="photo" src="{esc(photo)}" alt="{esc(m["name"])}" style="aspect-ratio:4/5">' if photo
