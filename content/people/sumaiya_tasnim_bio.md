@@ -7,7 +7,7 @@ email: tasnims@duq.edu
 links: 
   - label: linkedIn
     url: www.linkedin.com/in/sumaiya-tasnim-22b5a1248
-
+---
 Sumaiya studied Chemistry at St. Xavier's College (Autonomous) in Kolkata, India, where her dissertation recast reaction-path finding on Lennard-Jones and LEPS potential energy surfaces as a stochastic optimization problem. She went on to the Indian Institute of Science in Bangalore for an M.Sc., working with Prof. Elangannan Arunan on hydrogen bonds with sulfur as donor or acceptor in the solid state and holding an Institute Scholarship. Before joining Duquesne she completed a second master's degree, an M.S. in Chemistry at the University of Pittsburgh in 2024, with a thesis computing the zero-field splitting parameters of the triplet excited states of benzophenone by TDDFT and CASSCF.
 
 In the Evanseck group, Sumaiya works on how a divalent ions reshapes viral RNA. She is now applying VAMPnet, a deep time-lagged neural network, to resolve the kinetics of the complex directly from its dynamics rather than from geometric variables chosen in advance. Outside her own simulations, Sumaiya designed and developed this website and built the interactive Theory at Work pages on metadynamics, nudged elastic band and principal component analysis. She also volunteers with Women in STEM, most recently running a pH activity with red cabbage indicator for students at West Mifflin Middle School.
