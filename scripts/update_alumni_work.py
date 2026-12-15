@@ -8,7 +8,8 @@ Runs every day with the other updates (.github/workflows/site.yml), or by hand:
 How it finds people without guessing from names alone:
   1. Each past member's file in content/people/alumni/ gives their name (and "published_as" names).
   2. Their papers with the group (in OpenAlex) tell us which OpenAlex author profile is theirs.
-     An "orcid:" in their file is used too, and wins if set.
+     Their ORCID is used too: the "orcid:" in their file if set, otherwise any ORCID recorded for
+     them on the group's papers.
   3. Their recent papers are then looked up by that profile, not by name.
 So someone who never published with the group is only found if their file has an "orcid:".
 To leave someone out, add their name to "alumni_work" -> "hide_people" in scripts/config.json;
@@ -83,6 +84,20 @@ def alumni():
     return out
 
 
+def orcids_from_group_papers(person):
+    """ORCIDs recorded for this person on the group's own papers (data/publications.json)."""
+    try:
+        pubs = json.loads((ROOT / "data" / "publications.json").read_text(encoding="utf-8")).get("publications", [])
+    except Exception:
+        return set()
+    found = set()
+    for p in pubs:
+        for a, o in zip(p.get("authors") or [], p.get("orcids") or []):
+            if o and keys(a) in person["keys"]:
+                found.add(re.sub(r"^https?://orcid\.org/", "", str(o)).strip())
+    return found
+
+
 def pi_ids():
     ids = list(CONFIG.get("openalex_author_ids") or [])
     try:
@@ -134,9 +149,10 @@ def main():
     found = []
     for p in people:
         ids = {aid for aid, names in co.items() if aid not in pis and any(keys(n) in p["keys"] for n in names)}
-        if p["orcid"]:
+        orcids = {p["orcid"]} if p["orcid"] else orcids_from_group_papers(p)
+        for orcid in orcids:
             try:
-                ids |= {a["id"].rsplit("/", 1)[-1] for a in get("authors", {"filter": f"orcid:{p['orcid']}"}).get("results", [])}
+                ids |= {a["id"].rsplit("/", 1)[-1] for a in get("authors", {"filter": f"orcid:{orcid}"}).get("results", [])}
             except Exception as e:
                 print(f"  {p['name']}: ORCID not looked up ({e})")
         if not ids:
@@ -159,7 +175,7 @@ def main():
     # one copy of a paper written by two alumni together, naming both
     merged = {}
     for x in found:
-        k = x["doi"] or x["title"].lower()
+        k = re.sub(r"[^a-z0-9]", "", x["title"].lower())         # same title = same paper (e.g. two editions)
         if k in merged:
             if x["person"] not in merged[k]["people"]:
                 merged[k]["people"].append(x["person"])
