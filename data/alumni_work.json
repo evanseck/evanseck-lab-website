@@ -1,0 +1,526 @@
+{
+ "updated": "2026-12-15",
+ "papers": [
+  {
+   "person": "Sarah Kochanek",
+   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
+   "title": "Discovery and In Vitro Characterization of Macrocyclic 2-(Heteroaryl)Pyrimidine Inhibitors Targeting Wild-Type KRAS and G12D/G12V Mutants",
+   "date": "2026-10-23",
+   "venue": "ACS Medicinal Chemistry Letters",
+   "doi": "https://doi.org/10.1021/acsmedchemlett.6c00409",
+   "authors": [
+    "Casey J. N. Mathison",
+    "Wei Pei",
+    "Shanshan Yan",
+    "Ananda Herath",
+    "Cesar de Oliviera",
+    "Sarah E. Kochanek",
+    "Agnes Vidal-Biggart",
+    "Ritesh B. Tichkule",
+    "Jose Juarez",
+    "Yelena Sarkisova",
+    "David H. Jones",
+    "Michael DiDonato",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Sarah Kochanek"
+   ]
+  },
+  {
+   "person": "Orlando Acevedo",
+   "now": "Professor, University of Miami",
+   "title": "Fuel Desulfurization via Ionic Liquid Extraction: Mechanistic Understanding from PMF Simulations",
+   "date": "2026-08-28",
+   "venue": "The Journal of Physical Chemistry B",
+   "doi": "https://doi.org/10.1021/acs.jpcb.6c03526",
+   "authors": [
+    "Fuwad M. Kassim",
+    "Robert S. Wilson‐Kovacs",
+    "Orlando Acevedo"
+   ],
+   "type": "article",
+   "people": [
+    "Orlando Acevedo"
+   ]
+  },
+  {
+   "person": "Sarah Kochanek",
+   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
+   "title": "Lead Optimization of Multimutant KRAS Switch-II Pocket Macrocyclic Inhibitors via Isosteric Replacement to Improve ADME and Oral Exposure",
+   "date": "2026-08-25",
+   "venue": "Journal of Medicinal Chemistry",
+   "doi": "https://doi.org/10.1021/acs.jmedchem.6c01454",
+   "authors": [
+    "Dean P. Phillips",
+    "Phil B. Alper",
+    "Dmitry Borkin",
+    "Dong Han",
+    "Sarah E. Kochanek",
+    "Jitendra Gurjar",
+    "Casey J. N. Mathison",
+    "John M. Nelson",
+    "Wei Pei",
+    "Bao‐Ngoc Nguyen",
+    "Timothy Hoffman",
+    "Barun Okram",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Sarah Kochanek"
+   ]
+  },
+  {
+   "person": "Sarah Kochanek",
+   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
+   "title": "Covalent Stabilizers of the Interaction Between 14-3-3σ and Estrogen Receptor-α",
+   "date": "2026-08-17",
+   "venue": "ACS Medicinal Chemistry Letters",
+   "doi": "https://doi.org/10.1021/acsmedchemlett.6c00325",
+   "authors": [
+    "Rama Jain",
+    "Mark S. Knapp",
+    "Sarah E. Kochanek",
+    "Adam Lewis",
+    "Lynn M. McGregor",
+    "Vanja Stojković",
+    "Jenny Tang",
+    "Tiffany Tsang",
+    "Kelly Yan",
+    "Aregahegn Yifru",
+    "Qingming Zhu",
+    "F.P.A. Fabbiani",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Sarah Kochanek"
+   ]
+  },
+  {
+   "person": "Orlando Acevedo",
+   "now": "Professor, University of Miami",
+   "title": "Negative allosteric regulation of protein arginine methyltransferase 1 (PRMT1) through half-of-sites reactivity",
+   "date": "2026-08-12",
+   "venue": "Journal of Biological Chemistry",
+   "doi": "https://doi.org/10.1016/j.jbc.2026.113425",
+   "authors": [
+    "Vincent Rossi",
+    "Robert S. Wilson‐Kovacs",
+    "Yuan Gao",
+    "Caroline Velez",
+    "Sofiia Hakh",
+    "Chao Xue",
+    "Jun Qu",
+    "Vicki Hopper Wysocki",
+    "Orlando Acevedo",
+    "Joan M. Hevel"
+   ],
+   "type": "article",
+   "people": [
+    "Orlando Acevedo"
+   ]
+  },
+  {
+   "person": "Anne E. Loccisano",
+   "now": "Managing Scientist, Exponent, Alexandria, VA",
+   "title": "Advancing the understanding of daily peracetic acid-based hospital surface disinfection and associated complaints of eye and respiratory irritation",
+   "date": "2026-07-30",
+   "venue": "Medical Research Archives",
+   "doi": "https://doi.org/10.18103/mra.v14i7.7609",
+   "authors": [
+    "Brent D. Kerger",
+    "Anne E. Loccisano",
+    "Pam Dalton"
+   ],
+   "type": "article",
+   "people": [
+    "Anne E. Loccisano"
+   ]
+  },
+  {
+   "person": "Sarah Kochanek",
+   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
+   "title": "Targeting Multiple KRAS Mutations with High-Affinity Macrocyclic Inhibitors: From Discovery to Preclinical Validation",
+   "date": "2026-05-19",
+   "venue": "Journal of Medicinal Chemistry",
+   "doi": "https://doi.org/10.1021/acs.jmedchem.6c00127",
+   "authors": [
+    "Dean P. Phillips",
+    "Phil B. Alper",
+    "Charles Y. Cho",
+    "Dmitry Borkin",
+    "Dong Han",
+    "Sarah E. Kochanek",
+    "Agnes Vidal-Biggart",
+    "Ananda Herath",
+    "Jitendra Gurjar",
+    "Wenshuo Lu",
+    "Casey J. N. Mathison",
+    "John M. Nelson",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Sarah Kochanek"
+   ]
+  },
+  {
+   "person": "Eliza A. Ruben",
+   "now": "Director, University of Oklahoma Protein Core Facility",
+   "title": "Structural insight into how RAD51 paralog exchange regulates RAD51 filament formation",
+   "date": "2026-04-22",
+   "venue": "Nature Structural & Molecular Biology",
+   "doi": "https://doi.org/10.1038/s41594-026-01796-6",
+   "authors": [
+    "Yashpal Rawal",
+    "Youngho Kwon",
+    "Lijia Jia",
+    "Eliza A. Ruben",
+    "Jae-Hoon Ji",
+    "Lijuan Guo",
+    "Caleb M. Stratton",
+    "Digant Nayak",
+    "Miriam Tovar",
+    "Qingming Fang",
+    "Mohd Azrin Jamalruddin",
+    "Shuo Zhou",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Eliza A. Ruben"
+   ]
+  },
+  {
+   "person": "Orlando Acevedo",
+   "now": "Professor, University of Miami",
+   "title": "Candesartan cilexetil disrupts methicillin-resistant Staphylococcus aureus membrane and potentiates gentamicin and polymyxin B activity",
+   "date": "2026-03-15",
+   "venue": "Nature Communications",
+   "doi": "https://doi.org/10.1038/s41467-026-70173-0",
+   "authors": [
+    "Nagendran Tharmalingam",
+    "Robert S. Wilson‐Kovacs",
+    "Suelen Scarpa de Mello",
+    "Philip Rupert Baldwin",
+    "Harikrishna Sekar Jayanthan",
+    "Arulsamy Kulandaisamy",
+    "Rajmohan Rajmuthiah",
+    "Fernanda Cristina Possamai Rossatto",
+    "Katherine E. Manz",
+    "Joseph A. DeGiorgis",
+    "Orlando Acevedo",
+    "Michael S. Gilmore",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Orlando Acevedo"
+   ]
+  },
+  {
+   "person": "Eliza A. Ruben",
+   "now": "Director, University of Oklahoma Protein Core Facility",
+   "title": "Cryo-EM structures of UBA6 reveal mechanisms of E1–E2 specificity and dual FAT10/ubiquitin thioester transfer",
+   "date": "2026-02-28",
+   "venue": "Nature Communications",
+   "doi": "https://doi.org/10.1038/s41467-026-69882-3",
+   "authors": [
+    "Digant Nayak",
+    "Lijia Jia",
+    "Priscila dos Santos Bury",
+    "Eliza A. Ruben",
+    "Ankita Shukla",
+    "Anindita Nayak",
+    "Caleb M. Stratton",
+    "Pirouz Ebadi",
+    "Hee Cho",
+    "Anna A. Tumanova",
+    "Joyce T. Varughese",
+    "Lingmin Yuan",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Eliza A. Ruben"
+   ]
+  },
+  {
+   "person": "Eliza A. Ruben",
+   "now": "Director, University of Oklahoma Protein Core Facility",
+   "title": "Cryo-EM structures reveal the molecular mechanism of SUMO E1–E2 thioester transfer",
+   "date": "2025-09-25",
+   "venue": "Nature Structural & Molecular Biology",
+   "doi": "https://doi.org/10.1038/s41594-025-01681-8",
+   "authors": [
+    "Anindita Nayak",
+    "Digant Nayak",
+    "Lijia Jia",
+    "Eliza A. Ruben",
+    "Suryavathi Viswanadhapalli",
+    "Priscila dos Santos Bury",
+    "Khaled Mohamed Nassar",
+    "Corey H. Yu",
+    "Anna A. Tumanova",
+    "Caleb M. Stratton",
+    "Pirouz Ebadi",
+    "Dmitri N. Ivanov",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Eliza A. Ruben"
+   ]
+  },
+  {
+   "person": "Anne E. Loccisano",
+   "now": "Managing Scientist, Exponent, Alexandria, VA",
+   "title": "Updated Age-Period-Cohort Analysis of Mesothelioma Trends in the United States from 1973 to 2022",
+   "date": "2025-01-01",
+   "venue": "Medical Research Archives",
+   "doi": "https://doi.org/10.18103/mra.v14i1.7203",
+   "authors": [
+    "Alesia M. Jung",
+    "Nnaemeka U. Odo",
+    "Anne E. Loccisano",
+    "Brent D. Kerger"
+   ],
+   "type": "article",
+   "people": [
+    "Anne E. Loccisano"
+   ]
+  },
+  {
+   "person": "Orlando Acevedo",
+   "now": "Professor, University of Miami",
+   "title": "Fuel‐Driven π‐Conjugated Superstructures to Form Transient Conductive Hydrogels",
+   "date": "2024-12-05",
+   "venue": "Angewandte Chemie International Edition",
+   "doi": "https://doi.org/10.1002/anie.202417109",
+   "authors": [
+    "Ifigeneia Tsironi",
+    "Jarek A. Maleszka",
+    "Brigitte A. K. Kriebisch",
+    "Robert S. Wilson‐Kovacs",
+    "Orlando Acevedo",
+    "Shamus L O'Leary",
+    "John D. Watt",
+    "Job Boekhoven",
+    "Jean‐Hubert Olivier"
+   ],
+   "type": "article",
+   "people": [
+    "Orlando Acevedo"
+   ]
+  },
+  {
+   "person": "Orlando Acevedo",
+   "now": "Professor, University of Miami",
+   "title": "Fuel‐Driven π‐Conjugated Superstructures to Form Transient Conductive Hydrogels",
+   "date": "2024-12-05",
+   "venue": "Angewandte Chemie",
+   "doi": "https://doi.org/10.1002/ange.202417109",
+   "authors": [
+    "Ifigeneia Tsironi",
+    "Jarek A. Maleszka",
+    "Brigitte A. K. Kriebisch",
+    "Robert S. Wilson‐Kovacs",
+    "Orlando Acevedo",
+    "Shamus L O'Leary",
+    "John D. Watt",
+    "Job Boekhoven",
+    "Jean‐Hubert Olivier"
+   ],
+   "type": "article",
+   "people": [
+    "Orlando Acevedo"
+   ]
+  },
+  {
+   "person": "Sarah Kochanek",
+   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
+   "title": "Discovery and Optimization of First-in-Class Molecular Glue Degraders of the WIZ Transcription Factor for Fetal Hemoglobin Induction to Treat Sickle Cell Disease",
+   "date": "2024-11-14",
+   "venue": "Journal of Medicinal Chemistry",
+   "doi": "https://doi.org/10.1021/acs.jmedchem.4c02251",
+   "authors": [
+    "John Ryan Kerrigan",
+    "Noel M. Thomsen",
+    "Artiom Cernijenko",
+    "Sarah E. Kochanek",
+    "Janetta M. Dewhurst",
+    "Gary O’Brien",
+    "Nathaniel F. Ware",
+    "Carina C. Sanchez",
+    "James R. Manning",
+    "Xiaolei Ma",
+    "Elizabeth Ornelas",
+    "Nikolas A. Savage",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Sarah Kochanek"
+   ]
+  },
+  {
+   "person": "Orlando Acevedo",
+   "now": "Professor, University of Miami",
+   "title": "Computational Advances in Ionic-Liquid-Mediated Extractive Desulfurization of Fuel: A Minireview",
+   "date": "2024-10-29",
+   "venue": "Energy & Fuels",
+   "doi": "https://doi.org/10.1021/acs.energyfuels.4c03907",
+   "authors": [
+    "Robert S. Wilson‐Kovacs",
+    "Orlando Acevedo"
+   ],
+   "type": "article",
+   "people": [
+    "Orlando Acevedo"
+   ]
+  },
+  {
+   "person": "Alba Macias",
+   "now": "Director, Drug Design, Exscientia, Miami, FL",
+   "title": "Structure-Guided Discovery of Selective USP7 Inhibitors with In Vivo Activity",
+   "date": "2024-10-23",
+   "venue": "Journal of Medicinal Chemistry",
+   "doi": "https://doi.org/10.1021/acs.jmedchem.4c01472",
+   "authors": [
+    "Attila Vasas",
+    "Lisa Ivanschitz",
+    "Balázs Molnár",
+    "Árpád Kiss",
+    "Lisa M. Baker",
+    "Andreá Fiumana",
+    "Alba T. Macias",
+    "James B. Murray",
+    "Emma Sanders",
+    "Neil Whitehead",
+    "Roderick E. Hubbard",
+    "Carine Saunier",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Alba Macias"
+   ]
+  },
+  {
+   "person": "Orlando Acevedo",
+   "now": "Professor, University of Miami",
+   "title": "Monte Carlo QM/MM simulation studies of the Cannizzaro reaction in ionic liquids for improved biofuel production",
+   "date": "2024-08-28",
+   "venue": "The Journal of Chemical Physics",
+   "doi": "https://doi.org/10.1063/5.0222092",
+   "authors": [
+    "Maria Romero",
+    "Jamie S. Kushnir",
+    "Bruno Mochi",
+    "Caroline Velez",
+    "Orlando Acevedo"
+   ],
+   "type": "article",
+   "people": [
+    "Orlando Acevedo"
+   ]
+  },
+  {
+   "person": "Eliza A. Ruben",
+   "now": "Director, University of Oklahoma Protein Core Facility",
+   "title": "Single particle cryo-electron microscopy with an enhanced 200 kV cryo-TEM configuration achieves near-atomic resolution",
+   "date": "2024-05-10",
+   "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+   "doi": "https://doi.org/10.1101/2024.05.07.593029",
+   "authors": [
+    "Lijia Jia",
+    "Eliza A. Ruben",
+    "Humberto J. Suarez",
+    "Shaun K. Olsen",
+    "Elizabeth V. Wasmuth"
+   ],
+   "type": "preprint",
+   "people": [
+    "Eliza A. Ruben"
+   ]
+  },
+  {
+   "person": "Orlando Acevedo",
+   "now": "Professor, University of Miami",
+   "title": "Mycobactin analogue interacting with siderophore efflux-pump protein: insights from molecular dynamics simulations and whole-cell assays",
+   "date": "2024-05-08",
+   "venue": "Frontiers in Antibiotics",
+   "doi": "https://doi.org/10.3389/frabi.2024.1362516",
+   "authors": [
+    "Mousumi Shyam",
+    "Abhishek Thakur",
+    "Caroline Velez",
+    "Chris Daniel",
+    "Orlando Acevedo",
+    "Sanjib Bhakta",
+    "Venkatesan Jayaprakash"
+   ],
+   "type": "article",
+   "people": [
+    "Orlando Acevedo"
+   ]
+  },
+  {
+   "person": "Eliza A. Ruben",
+   "now": "Director, University of Oklahoma Protein Core Facility",
+   "title": "Development and crystal structures of a potent second-generation dual degrader of BCL-2 and BCL-xL",
+   "date": "2024-03-29",
+   "venue": "Nature Communications",
+   "doi": "https://doi.org/10.1038/s41467-024-46922-4",
+   "authors": [
+    "Digant Nayak",
+    "Dongwen Lv",
+    "Yaxia Yuan",
+    "Peiyi Zhang",
+    "Wanyi Hu",
+    "Anindita Nayak",
+    "Eliza A. Ruben",
+    "Zongyang Lv",
+    "Patrick Sung",
+    "Robert Hromas",
+    "Guangrong Zheng",
+    "Daohong Zhou",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Eliza A. Ruben"
+   ]
+  },
+  {
+   "person": "Angel Tamez",
+   "now": "Software Developer, Accendero Software, Austin, TX",
+   "title": "Systematic enhancement of protein crystallization efficiency by bulk lysine‐to‐arginine (KR) substitution",
+   "date": "2024-02-15",
+   "venue": "Protein Science",
+   "doi": "https://doi.org/10.1002/pro.4898",
+   "authors": [
+    "Nooriel E. Banayan",
+    "Blaine J. Loughlin",
+    "Shikha Singh",
+    "F. Forouhar",
+    "Guanqi Lu",
+    "Kam‐Ho Wong",
+    "Matthew J. Neky",
+    "Henry S. Hunt",
+    "Larry B. Bateman Jr",
+    "Angel Tamez",
+    "Samuel K. Handelman",
+    "W. Nicholson Price",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Angel Tamez"
+   ]
+  }
+ ]
+}
