@@ -1,10 +1,9 @@
 ---
 name: Unnikrishnan Puthumana 
 group: pi
-role: |
-  Ph.D Candidate
+role: |Ph.D Candidate
   5th year
-photo: ""
+photo: "images/people/IMG_2930.jpeg"
 email: pu@duq.edu
 links:
   - label: ORCID
