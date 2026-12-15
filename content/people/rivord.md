@@ -4,7 +4,7 @@ group: grad
 role: PhD Student, 2nd Year
 program_start: 2025
 project: QM calculations on organic mechanisms
-photo: ""
+photo: "images/people/IMG_3755.heic"
 email: rivordn@duq.edu
 links:
 ---
