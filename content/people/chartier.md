@@ -1,6 +1,7 @@
 ---
 name: Eric Chartier
-group: grad role: PhD Student, 4th year
+group: grad
+role: PhD Student, 4th year
 program_start: 2023
 project: 
 photo: ""
@@ -9,7 +10,7 @@ links:
   - label: ORCID
     url: https://orcid.org/0009-0002-1548-3642
   - label: linkedIn
-    url: www.linkedin.com/in/chartier-eric
+    url: https://www.linkedin.com/in/chartier-eric
 ---
 
 Eric Chartier studied Chemistry and Mathematics at Franciscan University of Steubenville, graduating in 2023. 
