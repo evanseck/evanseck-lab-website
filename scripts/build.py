@@ -1508,7 +1508,8 @@ def build_people(people, alumni, pubs):
             proj = f'<p class="role">{esc(m["project"])}</p>' if m.get("project") else ""
             bio = f'<div class="bio">{md(b)}</div>' if b else ""
             links = person_links(m)
-            groups[g].append((m.get("order", 99), m["name"], f'''
+            seniority = min([int(y) for y in re.findall(r"\d{4}", f'{m.get("program_start") or ""} {m.get("graduates") or ""}')] or [9999])
+            groups[g].append(((m.get("order", 99), seniority), m["name"], f'''
         <div class="person">{img}<h4>{esc(m["name"])}</h4><p class="role">{role}{since}</p>{proj}{bio}{f'<p class="role">{links}</p>' if links else ""}</div>'''))
         else:
             warn(path, f"skipped: 'group:' must be one of pi, postdoc, staff, grad, undergrad (found '{g}').")
