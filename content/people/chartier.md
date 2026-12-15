@@ -4,7 +4,7 @@ group: grad
 role: PhD Student, 4th year
 program_start: 2023
 project: 
-photo: ""
+photo: "images/people/image.png"
 email: chartiere2@duq.edu
 links:
   - label: ORCID
