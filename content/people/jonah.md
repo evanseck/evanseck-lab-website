@@ -2,6 +2,7 @@
 name: Jonah Babusci
 group: grad
 role: PhD Student, 2nd Year
+program_start: 2025
 photo: ""
 email: babuscij@duq.edu
 links: 

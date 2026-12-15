@@ -9,6 +9,8 @@ name: Your Name
 # group must be one of: postdoc, staff, grad, undergrad
 group: grad
 role: PhD Student, 2nd year
+program_start: 2025  # graduate students: year you started the PhD program ("2nd year" then updates itself each August)
+graduates: ""        # undergraduates instead: year you will graduate, e.g. 2028 ("Junior" etc. updates itself)
 start: 2025          # year you joined the group
 project: A few words on your project
 photo: ""            # e.g. images/people/sarah-kim.jpg

@@ -1444,6 +1444,38 @@ def dogs_html(m, path):
     return f'<div class="dogs" role="img" aria-label="{esc(label)}"><div class="dog-frame">{frames}</div></div>'
 
 
+CLASS_NAMES = {0: "Senior", 1: "Junior", 2: "Sophomore", 3: "Freshman"}
+
+
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def current_role(m, path):
+    """The role line, with the year worked out from today's date (it moves up each August 1):
+    undergraduates with "graduates: 2028" get Freshman/Sophomore/Junior/Senior,
+    graduate students with "program_start: 2025" get "1st year", "2nd year" ..."""
+    role = str(m.get("role", "")).strip()
+    today = datetime.date.today()
+    school_year = today.year if today.month >= 8 else today.year - 1      # e.g. 2026 for 2026-27
+    grad_year = re.findall(r"\d{4}", str(m.get("graduates") or ""))
+    start = re.findall(r"\d{4}", str(m.get("program_start") or ""))
+    if grad_year:
+        left = int(grad_year[0]) - (school_year + 1)
+        if left < 0:
+            warn(path, f"graduated in {grad_year[0]}; move this file to content/people/alumni.")
+        label = CLASS_NAMES.get(min(max(left, 0), 3))
+        if re.search(r"\b(freshman|sophomore|junior|senior)\b", role, re.I):
+            return re.sub(r"\b(freshman|sophomore|junior|senior)\b", label, role, flags=re.I)
+        return f"{role}, {label}" if role else f"Undergraduate, {label}"
+    if start:
+        label = f"{ordinal(max(school_year - int(start[0]) + 1, 1))} year"
+        if re.search(r"\b\d+(st|nd|rd|th) year\b", role, re.I):
+            return re.sub(r"\b\d+(st|nd|rd|th) year\b", label, role, flags=re.I)
+        return f"{role}, {label}" if role else label
+    return role
+
+
 def build_people(people, alumni, pubs):
     pi_html, groups = "", {g: [] for g, _ in PEOPLE_GROUPS}
     pi_keys = set()
@@ -1471,7 +1503,7 @@ def build_people(people, alumni, pubs):
         elif g in groups:
             img = (f'<img class="photo" src="{esc(photo)}" alt="{esc(m["name"])}">' if photo
                    else f'<div class="photo" aria-hidden="true">{initials(m["name"])}</div>')
-            role = esc(m.get("role", ""))
+            role = esc(current_role(m, path))
             since = f' <span class="since">(joined {esc(m["start"])})</span>' if m.get("start") else ""
             proj = f'<p class="role">{esc(m["project"])}</p>' if m.get("project") else ""
             bio = f'<div class="bio">{md(b)}</div>' if b else ""
