@@ -1594,40 +1594,49 @@ def alumni_work_html(matchers):
     papers = json.loads(f.read_text(encoding="utf-8")).get("papers", [])
     if not papers:
         return ""
-    items = "".join(cite({**x, "year": (x.get("date") or "")[:4]}, matchers) for x in papers)
-    return (f'<details class="other-pubs"><summary>New work by group alumni</summary>'
-            f'<ol class="pubs">{items}</ol></details>')
+    lst, button = year_list([{**x, "year": (x.get("date") or "")[:4]} for x in papers], matchers, "alumni-list", "papers")
+    return f'<details class="other-pubs"><summary>New work by group alumni</summary>{lst}{button}</details>'
+
+
+def year_list(items, matchers, list_id, noun):
+    """Items grouped under year headings, newest first. The latest RECENT_YEARS years show;
+    the rest sit behind a "Show N earlier ..." button."""
+    by_year = {}
+    for p in items:
+        by_year.setdefault(int(str(p.get("year") or 0)[:4] or 0), []).append(p)
+    years = sorted(by_year, reverse=True)
+    if not years:
+        return "", ""
+    cutoff = years[0] - RECENT_YEARS + 1
+    blocks, earlier = [], 0
+    for y in years:
+        is_earlier = y < cutoff
+        earlier += len(by_year[y]) if is_earlier else 0
+        blocks.append(f'<div class="yr{" earlier" if is_earlier else ""}"><span>{y or ""}</span>'
+                      f'<ol class="pubs">{"".join(cite(p, matchers) for p in by_year[y])}</ol></div>')
+    button = ""
+    if earlier:
+        label = f"Show {earlier} earlier {noun} ({years[-1]}–{cutoff - 1})" if years[-1] != cutoff - 1 else f"Show {earlier} earlier {noun} ({years[-1]})"
+        button = (f'<p><button type="button" class="more-btn pub-more" data-list="{list_id}" aria-expanded="false" '
+                  f'data-show="{label}" data-hide="Hide earlier {noun}">{label}</button></p>')
+    return f'<div id="{list_id}" class="year-list">{"".join(blocks)}</div>', button
 
 
 def build_publications(all_pubs, matchers):
     pubs = [p for p in all_pubs if is_paper(p)]
     other = [p for p in all_pubs if not is_paper(p)]
-    by_year = {}
-    for p in pubs:
-        by_year.setdefault(p["year"], []).append(p)
-    years = sorted(by_year, reverse=True)
-    if not years:
+    if not pubs:
         return '<section class="page" id="publications"><h2>Publications</h2><p>Coming soon.</p></section>'
-    cutoff = years[0] - RECENT_YEARS + 1
-    blocks, earlier = [], 0
-    for y in years:
-        lis = [cite(p, matchers) for p in by_year[y]]
-        is_earlier = y < cutoff
-        earlier += len(by_year[y]) if is_earlier else 0
-        blocks.append(f'<div class="yr{" earlier" if is_earlier else ""}"><span>{y}</span><ol class="pubs">{"".join(lis)}</ol></div>')
-    button = ""
-    if earlier:
-        button = (f'<p><button type="button" id="pub-more" class="more-btn" aria-expanded="false" '
-                  f'data-show="Show {earlier} earlier publications ({years[-1]}–{cutoff - 1})" '
-                  f'data-hide="Hide earlier publications">Show {earlier} earlier publications ({years[-1]}–{cutoff - 1})</button></p>')
+    main_list, button = year_list(pubs, matchers, "pub-list", "publications")
+    other_list, other_button = year_list(other, matchers, "other-list", "items")
     return f'''
   <section class="page" id="publications">
     <h2>Publications</h2>
     <p class="note">Group members are shown in bold.</p>
     {covers_gallery()}
-    <div id="pub-list">{"".join(blocks)}</div>
+    {main_list}
     {button}
-    {f'<details class="other-pubs"><summary>Conference abstracts and other items</summary><ol class="pubs">{"".join(cite(p, matchers) for p in other)}</ol></details>' if other else ""}
+    {f'<details class="other-pubs"><summary>Conference abstracts and other items</summary>{other_list}{other_button}</details>' if other else ""}
     {alumni_work_html(matchers)}
   </section>'''
 
@@ -1922,12 +1931,11 @@ SCRIPT = """
     setTimeout(fly, window.BEE_FIRST || 2500);
   });
 
-  const more = document.getElementById('pub-more');
-  if (more) more.addEventListener('click', () => {
-    const open = document.getElementById('pub-list').classList.toggle('show-earlier');
+  document.querySelectorAll('.pub-more').forEach(more => more.addEventListener('click', () => {
+    const open = document.getElementById(more.dataset.list).classList.toggle('show-earlier');
     more.setAttribute('aria-expanded', String(open));
     more.textContent = open ? more.dataset.hide : more.dataset.show;
-  });
+  }));
 """
 
 

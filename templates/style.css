@@ -302,6 +302,7 @@ img.photo { width: 100%; object-fit: cover; object-position: center top; }
 .other-pubs summary { cursor: pointer; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); }
 .other-pubs summary:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
 .other-pubs .pubs { margin-top: 1rem; }
+.other-pubs .year-list { margin-top: 1rem; }
 .show-earlier .yr.earlier { display: grid; }
 
 /* News */
