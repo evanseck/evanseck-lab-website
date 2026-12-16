@@ -1451,8 +1451,15 @@ def ordinal(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
+def surname_key(name):
+    """Sort key: last name, then first name ("Jonah Babusci" -> "babusci jonah")."""
+    w = str(name).replace(",", " ").split()
+    return " ".join([w[-1]] + w[:-1]).lower() if w else ""
+
+
 def current_role(m, path):
-    """The role line, with the year worked out from today's date (it moves up each August 1):
+    """The role line, with the year worked out from today's date (it moves up each August 1;
+    from the 4th year "PhD Student" becomes "PhD Candidate"):
     undergraduates with "graduates: 2028" get Freshman/Sophomore/Junior/Senior,
     graduate students with "program_start: 2025" get "1st year", "2nd year" ..."""
     role = str(m.get("role", "")).strip()
@@ -1469,7 +1476,10 @@ def current_role(m, path):
             return re.sub(r"\b(freshman|sophomore|junior|senior)\b", label, role, flags=re.I)
         return f"{role}, {label}" if role else f"Undergraduate, {label}"
     if start:
-        label = f"{ordinal(max(school_year - int(start[0]) + 1, 1))} year"
+        year = max(school_year - int(start[0]) + 1, 1)
+        label = f"{ordinal(year)} year"
+        if year >= 4:                                   # 4th year on: "PhD Candidate"
+            role = re.sub(r"\b(PhD|Ph\.D\.)\s+Student\b", r"\1 Candidate", role, flags=re.I)
         if re.search(r"\b\d+(st|nd|rd|th) year\b", role, re.I):
             return re.sub(r"\b\d+(st|nd|rd|th) year\b", label, role, flags=re.I)
         return f"{role}, {label}" if role else label
@@ -1519,7 +1529,7 @@ def build_people(people, alumni, pubs):
     out = [pi_html]
     for g, label in PEOPLE_GROUPS:
         if groups[g]:
-            cards = "".join(c for _, _, c in sorted(groups[g], key=lambda x: (x[0], x[1])))
+            cards = "".join(c for _, _, c in sorted(groups[g], key=lambda x: (x[0], surname_key(x[1]))))
             out.append(f'<p class="group-label">{label}</p><div class="people">{cards}</div>')
     out.append(alumni_html(alumni, pubs, pi_keys))
     return f'''
