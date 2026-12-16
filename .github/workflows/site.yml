@@ -54,6 +54,21 @@ jobs:
             git push
           fi
 
+      - name: Look up papers for new or changed profiles (when content/people changes)
+        if: github.event_name == 'push' && contains(toJSON(github.event.commits), 'content/people/')
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          python scripts/update_alumni_work.py
+          git add -N data 2>/dev/null || true
+          if ! git diff --quiet -- data; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+            git add -A data
+            git commit -m "Automatic update: papers for changed profiles"
+            git pull --rebase --quiet && git push || echo "::warning::Could not save the paper lookup; the daily run will redo it."
+          fi
+
       - name: Build site from content files
         run: python scripts/build.py
 
