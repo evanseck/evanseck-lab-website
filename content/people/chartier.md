@@ -4,7 +4,7 @@ group: grad
 role: PhD Student, 4th year
 program_start: 2023
 project: 
-photo: "images/people/image.png"
+photo: "images/people/IMG_3758.HEIC"
 email: chartiere2@duq.edu
 links:
   - label: ORCID
@@ -12,7 +12,9 @@ links:
   - label: linkedIn
     url: https://www.linkedin.com/in/chartier-eric
 ---
+Eric graduated Franciscan University of Steubenville in 2023 for with a dual major in Chemistry and Mathematics. During his time there, he enrolled in two summer REU programs under Dr. Jeffrey Evanseck at Duquesne University and did organic synthesis work under Dr. Mira Kanzelberger. He achieved the St. Anthony of Padua Alpha Phi Delta Award for highest QPA in his graduating class, as well as the St. Albert the Great Chemistry Award.
 
-Eric Chartier studied Chemistry and Mathematics at Franciscan University of Steubenville, graduating in 2023. 
+In fall of 2023, he joined the Evanseck Research Group at Duquesne University to pursue his PhD. Thus far, he has achieved the PLU Most Publications Award in 2025 as well as the Bayer Fellowship for the Spring 2027 semester. 
 
-In the Evanseck Research Group, Eric studies organic reactions in the context of the aggregation as well as RNA alpaviral dimer formation. Eric also does not care if he lives or dies.
+In the Evanseck Research Group, Eric is studying how increasing the Physical Model impacts our understanding and simulations of cycloaddition reactions. He also studies RNA alphaviral dimer formation using MD simulations. 
+
