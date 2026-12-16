@@ -13,7 +13,8 @@ How it finds people without guessing from names alone:
   1. Each member's file (content/people/, content/people/alumni/) gives their name (and "published_as" names).
   2. Their papers with the group (in OpenAlex) tell us which OpenAlex author profile is theirs.
      Their ORCID is used too: the "orcid:" line or ORCID link in their file, otherwise any ORCID
-     recorded for them on the group's papers.
+     recorded for them on the group's papers, otherwise ORCID's public search for their name with
+     "Duquesne University" on their record (used only if exactly one record matches).
   3. Their recent papers are then looked up by that profile, not by name.
 So someone who never published with the group is only found if their file has an "orcid:".
 To leave someone out, add their name to "alumni_work" -> "hide_people" in scripts/config.json;
@@ -38,6 +39,8 @@ CONFIG = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8
 SETTINGS = CONFIG.get("alumni_work", {})
 OUT = ROOT / "data" / "alumni_work.json"
 MEMBERS_OUT = ROOT / "data" / "member_work.json"
+FOUND = ROOT / "data" / "orcid_found.json"          # ORCIDs found by search, and when each person was last searched
+RECHECK_DAYS = 7                                    # people with no match are searched again after this many days
 API = "https://api.openalex.org"
 UA = {"User-Agent": "evanseck-group-website (GitHub Action; alumni publications)"}
 TYPES = "article|review|letter|preprint"
@@ -162,12 +165,49 @@ def work(w, person, pis):
             "authors": authors[:12] + (["et al."] if len(authors) > 12 else []), "type": w.get("type") or ""}
 
 
-def collect(people, pis, co, start_for, label):
+def search_orcid(person, cache):
+    """Look the person up in ORCID's public search: their name AND "Duquesne" in the education or
+    employment on their ORCID record. Used only when exactly one record matches, so namesakes are
+    never mixed up. Results are remembered in data/orcid_found.json."""
+    name = person["name"]
+    hit = cache.get(name, {})
+    if hit.get("orcid"):
+        return hit["orcid"]
+    if hit.get("checked", "") > (datetime.date.today() - datetime.timedelta(days=RECHECK_DAYS)).isoformat():
+        return ""
+    w = re.sub(r"\(.*?\)", " ", name).replace(",", " ").split()
+    if len(w) < 2:
+        return ""
+    first, last = w[0].rstrip("."), w[-1]
+    q = (f'given-names:({first}) AND family-name:({last}) AND '
+         f'affiliation-org-name:("{SETTINGS.get("orcid_affiliation", "Duquesne University")}")')
+    url = "https://pub.orcid.org/v3.0/expanded-search/?" + urllib.parse.urlencode({"q": q, "rows": 5})
+    try:
+        req = urllib.request.Request(url, headers={**UA, "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            d = json.load(r)
+    except Exception as e:
+        print(f"  {name}: ORCID search not reached ({e})")
+        return ""
+    results = d.get("expanded-result") or []
+    orcid = results[0].get("orcid-id", "") if d.get("num-found") == 1 and len(results) == 1 else ""
+    cache[name] = {"orcid": orcid, "checked": datetime.date.today().isoformat()}
+    if orcid:
+        print(f"  {name}: ORCID {orcid} found by search")
+    elif d.get("num-found", 0) > 1:
+        print(f"  {name}: {d['num-found']} ORCID records match; add the right one to their file")
+    time.sleep(0.5)
+    return orcid
+
+
+def collect(people, pis, co, start_for, label, cache):
     hide = {d.lower().replace("https://doi.org/", "") for d in SETTINGS.get("hide_dois", [])}
     found = []
     for p in people:
         ids = {aid for aid, names in co.items() if aid not in pis and any(keys(n) in p["keys"] for n in names)}
         orcids = {p["orcid"]} if p["orcid"] else orcids_from_group_papers(p)
+        if not orcids:
+            orcids = {o for o in [search_orcid(p, cache)] if o}
         for orcid in orcids:
             try:
                 ids |= {a["id"].rsplit("/", 1)[-1] for a in get("authors", {"filter": f"orcid:{orcid}"}).get("results", [])}
@@ -219,12 +259,17 @@ def main():
     def after_leaving(p):             # alumni: the last few years, and only after they left
         return max(since, f"{int(p['end'])}-01-01") if str(p.get("end") or "").isdigit() else since
 
-    papers = collect(alumni(), pis, co, after_leaving, "Alumnus")[: int(SETTINGS.get("max", 40))]
+    try:
+        cache = json.loads(FOUND.read_text(encoding="utf-8"))
+    except Exception:
+        cache = {}
+    papers = collect(alumni(), pis, co, after_leaving, "Alumnus", cache)[: int(SETTINGS.get("max", 40))]
     save(OUT, papers)
     print(f"Saved {len(papers)} recent papers by past members.")
-    members = collect(current_members(), pis, co, lambda p: "", "Member")   # current members: any year
+    members = collect(current_members(), pis, co, lambda p: "", "Member", cache)   # current members: any year
     save(MEMBERS_OUT, members)
     print(f"Saved {len(members)} papers by current members with other groups.")
+    FOUND.write_text(json.dumps(dict(sorted(cache.items())), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
