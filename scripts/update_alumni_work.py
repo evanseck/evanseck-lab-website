@@ -1,15 +1,19 @@
 """
-"New work by group alumni" on the Publications page: recent papers by past members of the group,
-written after they left (papers with Evanseck are already in the main list, so they are left out).
+Two drop-downs on the Publications page, from papers written without Evanseck (those are already
+in the main list):
+  "Collaborations by current members": current members' papers with other groups, from any year
+      (data/member_work.json).
+  "New work by group alumni": recent papers by past members, written after they left
+      (data/alumni_work.json).
 
 Runs every day with the other updates (.github/workflows/site.yml), or by hand:
     python scripts/update_alumni_work.py
 
 How it finds people without guessing from names alone:
-  1. Each past member's file in content/people/alumni/ gives their name (and "published_as" names).
+  1. Each member's file (content/people/, content/people/alumni/) gives their name (and "published_as" names).
   2. Their papers with the group (in OpenAlex) tell us which OpenAlex author profile is theirs.
-     Their ORCID is used too: the "orcid:" in their file if set, otherwise any ORCID recorded for
-     them on the group's papers.
+     Their ORCID is used too: the "orcid:" line or ORCID link in their file, otherwise any ORCID
+     recorded for them on the group's papers.
   3. Their recent papers are then looked up by that profile, not by name.
 So someone who never published with the group is only found if their file has an "orcid:".
 To leave someone out, add their name to "alumni_work" -> "hide_people" in scripts/config.json;
@@ -33,6 +37,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8"))
 SETTINGS = CONFIG.get("alumni_work", {})
 OUT = ROOT / "data" / "alumni_work.json"
+MEMBERS_OUT = ROOT / "data" / "member_work.json"
 API = "https://api.openalex.org"
 UA = {"User-Agent": "evanseck-group-website (GitHub Action; alumni publications)"}
 TYPES = "article|review|letter|preprint"
@@ -68,20 +73,40 @@ def keys(name):
     return (w[-1], w[0][0]) if len(w) >= 2 else None
 
 
-def alumni():
+def orcid_of(meta):
+    """The ORCID in a profile: an "orcid:" line, or an ORCID link under "links:"."""
+    found = [str(meta.get("orcid") or "")] + [str(l.get("url") or "") for l in meta.get("links") or [] if isinstance(l, dict)]
+    for o in found:
+        m = re.search(r"\d{4}-\d{4}-\d{4}-\d{3}[\dX]", o)
+        if m:
+            return m.group(0)
+    return ""
+
+
+def people_in(folder, skip_groups=()):
     out = []
-    for f in sorted((ROOT / "content" / "people" / "alumni").glob("*.md")):
+    for f in sorted((ROOT / "content" / folder).glob("*.md")):
         if f.name.startswith("_"):
             continue
-        m = re.match(r"^---\s*\n(.*?)\n---", f.read_text(encoding="utf-8"), re.S)
-        meta = yaml.safe_load(m.group(1)) if m else {}
-        if not meta or not meta.get("name") or meta["name"] in SETTINGS.get("hide_people", []):
+        m = re.match(r"^---\s*\n(.*?)\n---", f.read_text(encoding="utf-8").replace("\r", ""), re.S)
+        try:
+            meta = yaml.safe_load(m.group(1)) if m else {}
+        except yaml.YAMLError:
+            continue
+        if not meta or not meta.get("name") or meta["name"] in SETTINGS.get("hide_people", []) or meta.get("group") in skip_groups:
             continue
         names = [meta["name"]] + list(meta.get("published_as") or [])
         out.append({"name": meta["name"], "now": str(meta.get("now") or ""), "end": meta.get("end"),
-                    "keys": {k for k in map(keys, names) if k},
-                    "orcid": re.sub(r"^https?://orcid\.org/", "", str(meta.get("orcid") or "")).strip()})
+                    "keys": {k for k in map(keys, names) if k}, "orcid": orcid_of(meta)})
     return out
+
+
+def alumni():
+    return people_in("people/alumni")
+
+
+def current_members():
+    return people_in("people", skip_groups=("pi",))
 
 
 def orcids_from_group_papers(person):
@@ -137,14 +162,7 @@ def work(w, person, pis):
             "authors": authors[:12] + (["et al."] if len(authors) > 12 else []), "type": w.get("type") or ""}
 
 
-def main():
-    pis = pi_ids()
-    if not pis:
-        print("::warning::Alumni work skipped: no OpenAlex id for the PI yet (run the publications update first).")
-        return
-    people = alumni()
-    co = group_authorships(pis)
-    since = (datetime.date.today() - datetime.timedelta(days=365 * int(SETTINGS.get("years", 3)))).isoformat()
+def collect(people, pis, co, start_for, label):
     hide = {d.lower().replace("https://doi.org/", "") for d in SETTINGS.get("hide_dois", [])}
     found = []
     for p in people:
@@ -156,13 +174,14 @@ def main():
             except Exception as e:
                 print(f"  {p['name']}: ORCID not looked up ({e})")
         if not ids:
+            if label == "Member":
+                print(f"  {p['name']}: no ORCID in their profile and no paper with the group yet; skipped")
             continue
-        start = since
-        if str(p.get("end") or "").isdigit():
-            start = max(since, f"{int(p['end'])}-01-01")       # only after they left
+        filt = f"author.id:{'|'.join(sorted(ids))},type:{TYPES}"
+        if start_for(p):
+            filt += f",from_publication_date:{start_for(p)}"
         try:
-            d = get("works", {"filter": f"author.id:{'|'.join(sorted(ids))},from_publication_date:{start},type:{TYPES}",
-                              "sort": "publication_date:desc", "per-page": 25,
+            d = get("works", {"filter": filt, "sort": "publication_date:desc", "per-page": 50,
                               "select": "id,doi,display_name,publication_date,type,primary_location,authorships"})
         except Exception as e:
             print(f"  {p['name']}: papers not read ({e})")
@@ -170,10 +189,9 @@ def main():
         mine = [x for x in (work(w, p, pis) for w in d.get("results", [])) if x and x["title"]]
         mine = [x for x in mine if x["doi"].lower().replace("https://doi.org/", "") not in hide]
         if mine:
-            print(f"{p['name']}: {len(mine)} recent paper(s)")
+            print(f"{label} {p['name']}: {len(mine)} paper(s)")
         found += mine
-    # one copy of a paper written by two alumni together, naming both
-    merged = {}
+    merged = {}                       # one copy of a paper two members wrote together, naming both
     for x in found:
         k = re.sub(r"[^a-z0-9]", "", x["title"].lower())         # same title = same paper (e.g. two editions)
         if k in merged:
@@ -181,11 +199,32 @@ def main():
                 merged[k]["people"].append(x["person"])
         else:
             merged[k] = dict(x, people=[x["person"]])
-    papers = sorted(merged.values(), key=lambda x: x["date"], reverse=True)[: int(SETTINGS.get("max", 40))]
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps({"updated": datetime.date.today().isoformat(), "papers": papers}, indent=1,
-                              ensure_ascii=False) + "\n", encoding="utf-8")
+    return sorted(merged.values(), key=lambda x: x["date"], reverse=True)
+
+
+def save(path, papers):
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps({"updated": datetime.date.today().isoformat(), "papers": papers}, indent=1,
+                               ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def main():
+    pis = pi_ids()
+    if not pis:
+        print("::warning::Alumni work skipped: no OpenAlex id for the PI yet (run the publications update first).")
+        return
+    co = group_authorships(pis)
+    since = (datetime.date.today() - datetime.timedelta(days=365 * int(SETTINGS.get("years", 3)))).isoformat()
+
+    def after_leaving(p):             # alumni: the last few years, and only after they left
+        return max(since, f"{int(p['end'])}-01-01") if str(p.get("end") or "").isdigit() else since
+
+    papers = collect(alumni(), pis, co, after_leaving, "Alumnus")[: int(SETTINGS.get("max", 40))]
+    save(OUT, papers)
     print(f"Saved {len(papers)} recent papers by past members.")
+    members = collect(current_members(), pis, co, lambda p: "", "Member")   # current members: any year
+    save(MEMBERS_OUT, members)
+    print(f"Saved {len(members)} papers by current members with other groups.")
 
 
 if __name__ == "__main__":

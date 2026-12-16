@@ -1597,6 +1597,19 @@ def covers_gallery():
     return f'<div class="covers pub-covers"><h3>Journal covers</h3><div class="cover-row">{cards}</div></div>'
 
 
+def member_work_html(matchers):
+    """Publications page drop-down: current members' papers with other groups
+    (data/member_work.json, kept up to date by scripts/update_alumni_work.py)."""
+    f = ROOT / "data" / "member_work.json"
+    if not f.exists():
+        return ""
+    papers = json.loads(f.read_text(encoding="utf-8")).get("papers", [])
+    if not papers:
+        return ""
+    lst, button = year_list([{**x, "year": (x.get("date") or "")[:4]} for x in papers], matchers, "member-list", "papers")
+    return f'<details class="other-pubs"><summary>Collaborations by current members</summary>{lst}{button}</details>'
+
+
 def alumni_work_html(matchers):
     """Publications page, last drop-down: recent papers by past members, written after they left
     (data/alumni_work.json, kept up to date by scripts/update_alumni_work.py)."""
@@ -1649,6 +1662,7 @@ def build_publications(all_pubs, matchers):
     {main_list}
     {button}
     {f'<details class="other-pubs"><summary>Conference abstracts and other items</summary>{other_list}{other_button}</details>' if other else ""}
+    {member_work_html(matchers)}
     {alumni_work_html(matchers)}
   </section>'''
 
