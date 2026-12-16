@@ -1,25 +1,25 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.biochem.6c00659",
-   "title": "How Human MTH1 Discriminates between Oxidized and Canonical Nucleotides: Molecular Dynamics and Free Energy Calculation Studies",
-   "journal": "Biochemistry",
+   "doi": "https://doi.org/10.1021/acs.jctc.6c01956",
+   "title": "How to Faithfully Reproduce Protein Structure and Local Dynamics: Comparison of MD Force Fields Based on Simulations of Protein Crystals",
+   "journal": "Journal of Chemical Theory and Computation",
    "journal_short": "",
-   "date": "2026-12-04",
-   "authors": "Amisaki et al.",
-   "summary": "The human MTH1 protein hydrolyzes 8-oxo-dGTP and other oxidized nucleotides. Despite numerous crystallographic studies, no direct hydrogen bond with the O8 atom has been reported.",
+   "date": "2026-12-14",
+   "authors": "Zhang et al.",
+   "summary": "Molecular dynamics (MD) is a powerful tool to model conformational dynamics of proteins, including many functional motions. The success of MD modeling, however, is predicated on extensive use of experimental data, which helps to validate MD models and guides further force field development.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.orglett.6c04830",
-   "title": "Synergistic Iminium and Manganese Catalysis: Highly Stereoselective and Modular β-Alkenylation/Arylation of α,β-Unsaturated Aromatic Aldehydes",
-   "journal": "Organic Letters",
+   "doi": "https://doi.org/10.1021/acs.joc.6c01774",
+   "title": "Ligand-Controlled Regioselective γ,δ-C(sp3)-H [2 + 2] Benzocyclization of Free Aliphatic Carboxylic Acids with Dihaloarenes: A Density Functional Theory Dissection of the Palladium Catalytic Cycle",
+   "journal": "The Journal of Organic Chemistry",
    "journal_short": "",
-   "date": "2026-12-15",
-   "authors": "Zhang et al.",
-   "summary": "Maintaining excellent stereoselectivity over a wide temperature range remains an important challenge in iminium/transition-metal cooperative catalysis.",
+   "date": "2026-12-04",
+   "authors": "Sun et al.",
+   "summary": "Benzocyclobutane (BCB) scaffolds are privileged motifs in bioactive molecules and pharmaceuticals, yet their [2 + 2] cycloaddition assembly suffers from poor regiocontrol and requires prefunctionalized π-systems.",
    "image": ""
   }
  },
@@ -80,6 +80,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.biochem.6c00659",
     "shown": "2026-12-15"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.jctc.6c01956",
+    "shown": "2026-12-16"
    }
   ],
   "organic": [
@@ -134,6 +138,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.orglett.6c04830",
     "shown": "2026-12-15"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.joc.6c01774",
+    "shown": "2026-12-16"
    }
   ]
  }
