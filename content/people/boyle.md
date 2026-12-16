@@ -4,7 +4,7 @@ group: undergrad
 role: Undergraduate, Junior
 graduates: 2028
 project: Computational analysis of RNA hairpins
-photo: ""
+photo: "images/people/image_sean.jpeg"
 email: boyles3@duq.edu
 links:
   - label: linkedIn
