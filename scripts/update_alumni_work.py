@@ -214,8 +214,49 @@ def search_orcid(person, cache):
     return orcid
 
 
+ORCID_TYPES = {"journal-article", "preprint", "review", "book-chapter", "conference-paper", "letter", "data-paper"}
+
+
+def group_dois():
+    try:
+        pubs = json.loads((ROOT / "data" / "publications.json").read_text(encoding="utf-8")).get("publications", [])
+    except Exception:
+        return set()
+    return {str(p.get("doi") or "").lower().replace("https://doi.org/", "") for p in pubs if p.get("doi")}
+
+
+def orcid_works(orcid, person, start, known_dois):
+    """The works listed on the person's public ORCID record (catches papers OpenAlex hasn't tied to them)."""
+    try:
+        req = urllib.request.Request(f"https://pub.orcid.org/v3.0/{orcid}/works", headers={**UA, "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            d = json.load(r)
+    except Exception as e:
+        print(f"  {person['name']}: ORCID record not read ({e})")
+        return []
+    out = []
+    for g in d.get("group") or []:
+        w = (g.get("work-summary") or [{}])[0]
+        if w.get("type") not in ORCID_TYPES:
+            continue
+        title = (((w.get("title") or {}).get("title") or {}).get("value") or "").strip()
+        ids = ((w.get("external-ids") or {}).get("external-id")) or []
+        doi = next((str(i.get("external-id-value") or "").strip() for i in ids if i.get("external-id-type") == "doi"), "")
+        doi = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", doi, flags=re.I).lower()
+        pd = w.get("publication-date") or {}
+        parts = [((pd.get(k) or {}).get("value") or "") for k in ("year", "month", "day")]
+        date = "-".join(p for p in parts if p)
+        if not title or (doi and doi in known_dois) or (start and date and date < start[: len(date)]):
+            continue
+        out.append({"person": person["name"], "now": person["now"], "title": title, "date": date,
+                    "venue": ((w.get("journal-title") or {}).get("value") or ""),
+                    "doi": f"https://doi.org/{doi}" if doi else "", "authors": [person["name"]], "type": w.get("type")})
+    return out
+
+
 def collect(people, pis, co, start_for, label, cache):
     hide = {d.lower().replace("https://doi.org/", "") for d in SETTINGS.get("hide_dois", [])}
+    known = group_dois()
     found = []
     for p in people:
         ids = {aid for aid, names in co.items() if aid not in pis and any(keys(n) in p["keys"] for n in names)}
@@ -227,20 +268,27 @@ def collect(people, pis, co, start_for, label, cache):
                 ids |= {a["id"].rsplit("/", 1)[-1] for a in get("authors", {"filter": f"orcid:{orcid}"}).get("results", [])}
             except Exception as e:
                 print(f"  {p['name']}: ORCID not looked up ({e})")
-        if not ids:
+        from_orcid = []
+        for orcid in orcids:
+            from_orcid += orcid_works(orcid, p, start_for(p), known)
+        if not ids and not from_orcid:
             if label == "Member":
                 print(f"  {p['name']}: no ORCID in their profile and no paper with the group yet; skipped")
             continue
-        filt = f"author.id:{'|'.join(sorted(ids))},type:{TYPES}"
-        if start_for(p):
-            filt += f",from_publication_date:{start_for(p)}"
-        try:
-            d = get("works", {"filter": filt, "sort": "publication_date:desc", "per-page": 50,
-                              "select": "id,doi,display_name,publication_date,type,primary_location,authorships"})
-        except Exception as e:
-            print(f"  {p['name']}: papers not read ({e})")
-            continue
+        d = {"results": []}
+        if ids:
+            filt = f"author.id:{'|'.join(sorted(ids))},type:{TYPES}"
+            if start_for(p):
+                filt += f",from_publication_date:{start_for(p)}"
+            try:
+                d = get("works", {"filter": filt, "sort": "publication_date:desc", "per-page": 50,
+                                  "select": "id,doi,display_name,publication_date,type,primary_location,authorships"})
+            except Exception as e:
+                print(f"  {p['name']}: papers not read ({e})")
         mine = [x for x in (work(w, p, pis) for w in d.get("results", [])) if x and x["title"]]
+        have = {re.sub(r"[^a-z0-9]", "", x["title"].lower()) for x in mine} | {x["doi"].lower() for x in mine if x["doi"]}
+        mine += [x for x in from_orcid if re.sub(r"[^a-z0-9]", "", x["title"].lower()) not in have
+                 and (not x["doi"] or x["doi"].lower() not in have)]
         mine = [x for x in mine if x["doi"].lower().replace("https://doi.org/", "") not in hide]
         if mine:
             print(f"{label} {p['name']}: {len(mine)} paper(s)")
