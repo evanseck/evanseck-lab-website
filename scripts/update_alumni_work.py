@@ -14,7 +14,9 @@ How it finds people without guessing from names alone:
   2. Their papers with the group (in OpenAlex) tell us which OpenAlex author profile is theirs.
      Their ORCID is used too: the "orcid:" line or ORCID link in their file, otherwise any ORCID
      recorded for them on the group's papers, otherwise ORCID's public search for their name with
-     "Duquesne University" on their record (used only if exactly one record matches).
+     "Duquesne University" on their record, or, if no record mentions Duquesne, a name that only one
+     ORCID record has (used only if exactly one record matches). ORCID links are then added to their
+     People profiles automatically. A wrong match goes in "orcid_ignore" in scripts/config.json.
   3. Their recent papers are then looked up by that profile, not by name.
 So someone who never published with the group is only found if their file has an "orcid:".
 To leave someone out, add their name to "alumni_work" -> "hide_people" in scripts/config.json;
@@ -171,7 +173,7 @@ def search_orcid(person, cache):
     never mixed up. Results are remembered in data/orcid_found.json."""
     name = person["name"]
     hit = cache.get(name, {})
-    if hit.get("orcid"):
+    if hit.get("orcid") and hit["orcid"] not in SETTINGS.get("orcid_ignore", []):
         return hit["orcid"]
     if hit.get("checked", "") > (datetime.date.today() - datetime.timedelta(days=RECHECK_DAYS)).isoformat():
         return ""
@@ -179,21 +181,33 @@ def search_orcid(person, cache):
     if len(w) < 2:
         return ""
     first, last = w[0].rstrip("."), w[-1]
-    q = (f'given-names:({first}) AND family-name:({last}) AND '
-         f'affiliation-org-name:("{SETTINGS.get("orcid_affiliation", "Duquesne University")}")')
-    url = "https://pub.orcid.org/v3.0/expanded-search/?" + urllib.parse.urlencode({"q": q, "rows": 5})
-    try:
+    by_name = f'given-names:("{first}") AND family-name:("{last}")'
+    ignore = set(SETTINGS.get("orcid_ignore", []))
+
+    def ask(q):
+        url = "https://pub.orcid.org/v3.0/expanded-search/?" + urllib.parse.urlencode({"q": q, "rows": 5})
         req = urllib.request.Request(url, headers={**UA, "Accept": "application/json"})
         with urllib.request.urlopen(req, timeout=30) as r:
             d = json.load(r)
+        hits = [x.get("orcid-id", "") for x in d.get("expanded-result") or [] if x.get("orcid-id") not in ignore]
+        return d.get("num-found", 0), hits
+
+    try:
+        # 1. the name with Duquesne on the record; 2. if none has it, a name that only one ORCID record in the world has
+        n, hits = ask(f'{by_name} AND affiliation-org-name:("{SETTINGS.get("orcid_affiliation", "Duquesne University")}")')
+        how = "name + Duquesne"
+        if n == 0:
+            n, hits = ask(by_name)
+            how = "only record with this name"
     except Exception as e:
         print(f"  {name}: ORCID search not reached ({e})")
         return ""
-    results = d.get("expanded-result") or []
-    orcid = results[0].get("orcid-id", "") if d.get("num-found") == 1 and len(results) == 1 else ""
+    d = {"num-found": n}
+    orcid = hits[0] if n == 1 and len(hits) == 1 else ""
     cache[name] = {"orcid": orcid, "checked": datetime.date.today().isoformat()}
     if orcid:
-        print(f"  {name}: ORCID {orcid} found by search")
+        print(f"  {name}: ORCID {orcid} found by search ({how}); if it is the wrong person, add it to "
+              f'"orcid_ignore" in scripts/config.json')
     elif d.get("num-found", 0) > 1:
         print(f"  {name}: {d['num-found']} ORCID records match; add the right one to their file")
     time.sleep(0.5)

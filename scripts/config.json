@@ -190,10 +190,11 @@
     }
   },
   "alumni_work": {
-    "_help": "Publications page 'New work by group alumni' (scripts/update_alumni_work.py): papers by past members from the last 'years' years, after they left the group. People are found through their papers with the group, or an 'orcid:' in their alumni file. hide_people: names to leave out; hide_dois: papers to leave out.",
+    "_help": "Publications page 'New work by group alumni' (scripts/update_alumni_work.py): papers by past members from the last 'years' years, after they left the group. People are found through their papers with the group, or an 'orcid:' in their alumni file. hide_people: names to leave out; hide_dois: papers to leave out. orcid_ignore: ORCIDs found by search that belong to someone else.",
     "years": 3,
     "max": 40,
     "hide_people": [],
-    "hide_dois": []
+    "hide_dois": [],
+    "orcid_ignore": []
   }
 }

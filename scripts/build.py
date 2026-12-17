@@ -1230,6 +1230,27 @@ def person_links(m, auto_orcid=""):
     return " · ".join(links)
 
 
+def found_orcids():
+    """ORCIDs that scripts/update_alumni_work.py found by searching ORCID (data/orcid_found.json)."""
+    try:
+        return {k: v.get("orcid", "") for k, v in json.loads((ROOT / "data" / "orcid_found.json").read_text(encoding="utf-8")).items()}
+    except Exception:
+        return {}
+
+
+FOUND_ORCIDS = None
+
+
+def auto_orcid(m, papers=()):
+    """An ORCID for a profile that doesn't list one: from the group's papers, or found by search."""
+    global FOUND_ORCIDS
+    if m.get("orcid") or any("orcid.org" in str(l.get("url", "")) for l in m.get("links") or [] if isinstance(l, dict)):
+        return ""
+    if FOUND_ORCIDS is None:
+        FOUND_ORCIDS = found_orcids()
+    return orcid_from_papers(m, papers) or FOUND_ORCIDS.get(m.get("name", ""), "")
+
+
 def orcid_from_papers(m, papers):
     """The ORCID recorded for this person on their papers, if every match agrees."""
     keys = {name_keys(m["name"])} | {name_keys(a) for a in (m.get("published_as") or [])}
@@ -1391,7 +1412,7 @@ def alumni_html(alumni, pubs, pi_keys):
                 thesis = f'<p class="al-thesis"><span class="al-label">{label}</span> {t}</p>'
             story = md(b) if b else ""
             ps = [] if m.get("published_as") is False else papers_for(m, pubs, pi_keys)
-            links = person_links(m, orcid_from_papers(m, ps))
+            links = person_links(m, auto_orcid(m, ps))
             if m.get("published_as"):
                 facts.append("Published as " + ", ".join(esc(x) for x in m["published_as"]))
             papers = ""
@@ -1519,7 +1540,7 @@ def build_people(people, alumni, pubs):
             since = f' <span class="since">(joined {esc(m["start"])})</span>' if m.get("start") else ""
             proj = f'<p class="role">{esc(m["project"])}</p>' if m.get("project") else ""
             bio = f'<div class="bio">{md(b)}</div>' if b else ""
-            links = person_links(m)
+            links = person_links(m, auto_orcid(m, papers_for(m, pubs, pi_keys)))
             seniority = min([int(y) for y in re.findall(r"\d{4}", f'{m.get("program_start") or ""} {m.get("graduates") or ""}')] or [9999])
             groups[g].append(((m.get("order", 99), seniority), m["name"], f'''
         <div class="person">{img}<h4>{esc(m["name"])}</h4><p class="role">{role}{since}</p>{proj}{bio}{f'<p class="role">{links}</p>' if links else ""}</div>'''))
