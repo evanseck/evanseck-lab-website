@@ -1,25 +1,25 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jctc.6c01956",
-   "title": "How to Faithfully Reproduce Protein Structure and Local Dynamics: Comparison of MD Force Fields Based on Simulations of Protein Crystals",
-   "journal": "Journal of Chemical Theory and Computation",
+   "doi": "https://doi.org/10.1021/acs.jpcb.6c05671",
+   "title": "The Role of Cholesterol in the Spontaneous Translocation of Cell-Penetrating Peptides: Insights from Molecular Dynamics Simulations",
+   "journal": "The Journal of Physical Chemistry B",
    "journal_short": "",
-   "date": "2026-12-14",
-   "authors": "Zhang et al.",
-   "summary": "Molecular dynamics (MD) is a powerful tool to model conformational dynamics of proteins, including many functional motions. The success of MD modeling, however, is predicated on extensive use of experimental data, which helps to validate MD models and guides further force field development.",
+   "date": "2026-12-15",
+   "authors": "Ejaz et al.",
+   "summary": "This study employs weighted ensemble molecular dynamics simulations to elucidate the role of cholesterol in the spontaneous translocation of arginine-rich cell-penetrating peptides.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.joc.6c01774",
-   "title": "Ligand-Controlled Regioselective γ,δ-C(sp3)-H [2 + 2] Benzocyclization of Free Aliphatic Carboxylic Acids with Dihaloarenes: A Density Functional Theory Dissection of the Palladium Catalytic Cycle",
-   "journal": "The Journal of Organic Chemistry",
+   "doi": "https://doi.org/10.1021/acs.orglett.6c04940",
+   "title": "Stereoselective Synthesis of All Isomers of Protected 4-Methylproline",
+   "journal": "Organic Letters",
    "journal_short": "",
-   "date": "2026-12-04",
-   "authors": "Sun et al.",
-   "summary": "Benzocyclobutane (BCB) scaffolds are privileged motifs in bioactive molecules and pharmaceuticals, yet their [2 + 2] cycloaddition assembly suffers from poor regiocontrol and requires prefunctionalized π-systems.",
+   "date": "2026-12-10",
+   "authors": "Hirakawa et al.",
+   "summary": "Short-step, stereoselective, and scalable syntheses of all isomers of protected 4-methylproline (4-Mep) are described. The total number of steps to synthesize all isomers is 12.",
    "image": ""
   }
  },
@@ -84,6 +84,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.jctc.6c01956",
     "shown": "2026-12-16"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.jpcb.6c05671",
+    "shown": "2026-12-17"
    }
   ],
   "organic": [
@@ -142,6 +146,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.joc.6c01774",
     "shown": "2026-12-16"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.orglett.6c04940",
+    "shown": "2026-12-17"
    }
   ]
  }
