@@ -1,25 +1,25 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jpcb.6c05671",
-   "title": "The Role of Cholesterol in the Spontaneous Translocation of Cell-Penetrating Peptides: Insights from Molecular Dynamics Simulations",
-   "journal": "The Journal of Physical Chemistry B",
+   "doi": "https://doi.org/10.1021/jacs.6c19127",
+   "title": "Probing Solvent Accessibility and Exchange Dynamics in Proteins by Cross-Polarization from Hyperpolarized Water",
+   "journal": "Journal of the American Chemical Society",
    "journal_short": "",
-   "date": "2026-12-15",
-   "authors": "Ejaz et al.",
-   "summary": "This study employs weighted ensemble molecular dynamics simulations to elucidate the role of cholesterol in the spontaneous translocation of arginine-rich cell-penetrating peptides.",
+   "date": "2026-12-09",
+   "authors": "Chatterjee et al.",
+   "summary": "Protein dynamics and solvent interactions are crucial factors determining structure and function but are challenging to probe under physiological conditions. At pH &gt; 7, the otherwise high-resolution solution NMR is hindered by intermediate-to-fast amide proton exchange.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.orglett.6c04940",
-   "title": "Stereoselective Synthesis of All Isomers of Protected 4-Methylproline",
+   "doi": "https://doi.org/10.1021/acs.orglett.6c04857",
+   "title": "Asymmetric Assembly of Stereodefined Bridged Bicyclic Ketals via Henry Reaction and Ketalization",
    "journal": "Organic Letters",
    "journal_short": "",
    "date": "2026-12-10",
-   "authors": "Hirakawa et al.",
-   "summary": "Short-step, stereoselective, and scalable syntheses of all isomers of protected 4-methylproline (4-Mep) are described. The total number of steps to synthesize all isomers is 12.",
+   "authors": "Song et al.",
+   "summary": "Bridged bicyclic ketals are conformationally constrained three-dimensional scaffolds with limited catalytically asymmetric access.",
    "image": ""
   }
  },
@@ -88,6 +88,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.jpcb.6c05671",
     "shown": "2026-12-17"
+   },
+   {
+    "doi": "https://doi.org/10.1021/jacs.6c19127",
+    "shown": "2026-12-18"
    }
   ],
   "organic": [
@@ -150,6 +154,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.orglett.6c04940",
     "shown": "2026-12-17"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.orglett.6c04857",
+    "shown": "2026-12-18"
    }
   ]
  }
