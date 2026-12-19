@@ -1,25 +1,25 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/jacs.6c19127",
-   "title": "Probing Solvent Accessibility and Exchange Dynamics in Proteins by Cross-Polarization from Hyperpolarized Water",
-   "journal": "Journal of the American Chemical Society",
+   "doi": "https://doi.org/10.1021/acs.jctc.6c01657",
+   "title": "Implementation of SPICA/pSPICA Coarse-Grained Models in GENESIS for Large-Scale Molecular Dynamics Simulations",
+   "journal": "Journal of Chemical Theory and Computation",
    "journal_short": "",
-   "date": "2026-12-09",
-   "authors": "Chatterjee et al.",
-   "summary": "Protein dynamics and solvent interactions are crucial factors determining structure and function but are challenging to probe under physiological conditions. At pH &gt; 7, the otherwise high-resolution solution NMR is hindered by intermediate-to-fast amide proton exchange.",
+   "date": "2026-12-01",
+   "authors": "Jung et al.",
+   "summary": "The rapid advancement of high-performance computing and simulation software has significantly expanded the accessible temporal and spatial scales in biomolecular simulations.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.orglett.6c04857",
-   "title": "Asymmetric Assembly of Stereodefined Bridged Bicyclic Ketals via Henry Reaction and Ketalization",
-   "journal": "Organic Letters",
+   "doi": "https://doi.org/10.1021/acs.joc.6c02003",
+   "title": "Phospha-Friedel−Crafts Reaction of Alkenes with Chlorophosphines: Synthesis of Vinyl or Allylphosphines and Benzophospholes",
+   "journal": "The Journal of Organic Chemistry",
    "journal_short": "",
-   "date": "2026-12-10",
-   "authors": "Song et al.",
-   "summary": "Bridged bicyclic ketals are conformationally constrained three-dimensional scaffolds with limited catalytically asymmetric access.",
+   "date": "2026-12-17",
+   "authors": "Tanaka et al.",
+   "summary": "The phospha-Friedel−Crafts reaction of various alkenes with Ph2PCl is mediated by a combination of AgOTf and pyridine, affording vinyl or allylphosphine oxides upon oxidation with H2O2.",
    "image": ""
   }
  },
@@ -92,6 +92,10 @@
    {
     "doi": "https://doi.org/10.1021/jacs.6c19127",
     "shown": "2026-12-18"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.jctc.6c01657",
+    "shown": "2026-12-19"
    }
   ],
   "organic": [
@@ -158,6 +162,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.orglett.6c04857",
     "shown": "2026-12-18"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.joc.6c02003",
+    "shown": "2026-12-19"
    }
   ]
  }
