@@ -157,14 +157,21 @@ main.wrap { padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: 5rem; min-hei
 .more-link { font-weight: 500; font-size: 0.95rem; }
 
 /* Research tiles on Home */
-.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
-@media (max-width: 960px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tiles { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 1.25rem; }
+/* every tile figure sits in the same-shaped panel, so the tiles line up whatever the drawing's shape */
+.tile-fig { aspect-ratio: 16 / 7; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tile-fig > *, .tile-fig figure, .tile-fig svg, .tile-fig img { max-width: 100%; max-height: 100%; margin: 0; }
+.tile-fig figure { height: 100%; display: flex; align-items: center; justify-content: center; }
+.tile-fig svg, .tile-fig img { height: 100%; width: auto; object-fit: contain; }
+@media (max-width: 960px) { .tiles { grid-template-columns: repeat(min(var(--n, 4), 2), minmax(0, 1fr)); } }
+@media (max-width: 520px) { .tiles { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .tiles { gap: 1rem 0.75rem; } .tile-fig { padding: 0.4rem; } .tile-title { font-size: 1rem; } }
 .tile { display: flex; flex-direction: column; gap: 0.75rem; text-decoration: none; color: var(--ink); }
 .tile-fig { background: var(--panel); border-radius: 6px; padding: 0.75rem; border: 1px solid transparent; transition: border-color 0.15s; }
 .tile:hover .tile-fig { border-color: var(--gold); }
 .tile-title { font-family: var(--serif); font-size: 1.15rem; line-height: 1.25; }
 .tile:hover .tile-title { color: var(--gold-text); }
+.tile-subs { margin-top: -0.45rem; font-size: 0.92rem; line-height: 1.4; color: var(--muted, #6b6f76); }
 .tile .sx text, .tile .sx .leg { display: none; }
 
 /* Research page */
@@ -783,3 +790,6 @@ a.th-quote:hover p { color: var(--gold-text); }
   .rot-stage { height: min(62vh, 520px); }
   .topic-aside .collab { overflow: visible; }
 }
+
+/* the research papers list is a drop-down like the others; the first one sits a little closer to the covers */
+.main-pubs { margin-top: 1.5rem; }

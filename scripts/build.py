@@ -327,7 +327,14 @@ def field_news_html():
             f'{panels}</section>')
 
 
-def build_home(site, pubs, areas, topic_tiles=False):
+def tile_subs(subs):
+    # the subtopic names under a Home tile, skipping placeholders whose title is still "(title to come)"
+    names = [m["title"] for _, m, _, _ in subs or [] if "to come" not in str(m["title"]).lower()]
+    return f'<span class="tile-subs">{" \u00b7 ".join(esc(n) for n in names)}</span>' if names else ""
+
+
+def build_home(site, pubs, areas, topic_tiles=False, subtopics=None):
+    subtopics = subtopics or {}
     meta, body = read_md(CONTENT / "home.md") or ({}, "")
     latest = "".join(
         f'<li><a href="{esc(p["doi"] or "#publications")}">{esc(p["title"])}</a>'
@@ -337,7 +344,8 @@ def build_home(site, pubs, areas, topic_tiles=False):
     tiles = "".join(
         f'<a class="tile" href="#research" data-target="{"topic" if topic_tiles else "area"}-{esc(slug)}">'
         f'<div class="tile-fig">{figure_html(pick_figure(m)[0], path, pick_figure(m)[1]) if pick_figure(m)[0] else ""}</div>'
-        f'<span class="tile-title">{esc(m["title"])}</span></a>'
+        f'<span class="tile-title">{esc(m["title"])}</span>'
+        f'{tile_subs(subtopics.get(slug))}</a>'
         for path, m, b, slug in areas
     )
     news_html = latest_news_html(news_items())
@@ -353,7 +361,7 @@ def build_home(site, pubs, areas, topic_tiles=False):
         <a class="more-link" href="#publications">All publications</a>
       </aside>
     </div>
-    {f'<h2 class="section-title">Research</h2><div class="tiles">{tiles}</div>' if tiles else ""}
+    {f'<h2 class="section-title">Research</h2><div class="tiles" style="--n:{min(len(areas), 4)}">{tiles}</div>' if tiles else ""}
     {news_html}
     {field_news_html()}
   </section>'''
@@ -1851,11 +1859,10 @@ def build_publications(all_pubs, matchers):
     other_list, other_button = year_list(other, matchers, "other-list", "items")
     return f'''
   <section class="page" id="publications">
-    <h2>Publications</h2>
+    <h2 class="sr-only">Publications</h2>
     <p class="note">Group members are shown in bold.</p>
     {covers_gallery()}
-    {main_list}
-    {button}
+    <details class="other-pubs main-pubs" open><summary>Research publications</summary>{main_list}{button}</details>
     {f'<details class="other-pubs"><summary>Conference abstracts and other items</summary>{other_list}{other_button}</details>' if other else ""}
     {member_work_html(matchers)}
     {alumni_work_html(matchers)}
@@ -2272,7 +2279,7 @@ def main():
         areas = research_areas()
         research_html = build_research(areas, by_doi)
     body = "".join([
-        build_home(site, pubs, areas, topic_tiles=bool(topics)),
+        build_home(site, pubs, areas, topic_tiles=bool(topics), subtopics={t[3]: t[4] for t in topics}),
         research_html,
         build_people(people, alumni, pubs),
         register_auto_covers(pubs),
