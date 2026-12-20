@@ -8,7 +8,6 @@ exclude: []
 
 papers:
   - 10.1021/acs.joc.4c03090
-  - 10.1021/acs.joc.1c01047
 
 covers:
   - image: images/covers/joceah.2025.90.issue-10.xlargecover-2.jpeg
