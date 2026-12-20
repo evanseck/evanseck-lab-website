@@ -1,25 +1,25 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jctc.6c01657",
-   "title": "Implementation of SPICA/pSPICA Coarse-Grained Models in GENESIS for Large-Scale Molecular Dynamics Simulations",
-   "journal": "Journal of Chemical Theory and Computation",
+   "doi": "https://doi.org/10.1021/acs.jpcb.6c05738",
+   "title": "Classical Simulations of Poly[1-(trimethylsilyl)-1-propyne] Membranes: Differential Sensitivity on Force Field Parameters for Free Volume Distributions and Light Gas Transport",
+   "journal": "The Journal of Physical Chemistry B",
    "journal_short": "",
-   "date": "2026-12-01",
-   "authors": "Jung et al.",
-   "summary": "The rapid advancement of high-performance computing and simulation software has significantly expanded the accessible temporal and spatial scales in biomolecular simulations.",
+   "date": "2026-11-22",
+   "authors": "Le et al.",
+   "summary": "PTMSP is a model microporous polymer widely studied for gas separations. The properties of PTMSP materials can be probed using classical molecular dynamics simulations, whose reliability, however, relies on force field parameters.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.joc.6c02003",
-   "title": "Phospha-Friedel−Crafts Reaction of Alkenes with Chlorophosphines: Synthesis of Vinyl or Allylphosphines and Benzophospholes",
-   "journal": "The Journal of Organic Chemistry",
+   "doi": "https://doi.org/10.1021/acs.orglett.6c04489",
+   "title": "Stereoselective Access to C -Benzyl Glycosides through Nitrogen-Atom Deletion",
+   "journal": "Organic Letters",
    "journal_short": "",
-   "date": "2026-12-17",
-   "authors": "Tanaka et al.",
-   "summary": "The phospha-Friedel−Crafts reaction of various alkenes with Ph2PCl is mediated by a combination of AgOTf and pyridine, affording vinyl or allylphosphine oxides upon oxidation with H2O2.",
+   "date": "2026-12-05",
+   "authors": "Zhang et al.",
+   "summary": "C-glycosides are biologically and pharmaceutically important scaffolds.",
    "image": ""
   }
  },
@@ -96,6 +96,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.jctc.6c01657",
     "shown": "2026-12-19"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.jpcb.6c05738",
+    "shown": "2026-12-20"
    }
   ],
   "organic": [
@@ -166,6 +170,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.joc.6c02003",
     "shown": "2026-12-19"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.orglett.6c04489",
+    "shown": "2026-12-20"
    }
   ]
  }
