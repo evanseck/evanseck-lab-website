@@ -1,6 +1,6 @@
 ---
-# The "Theory at Work" tab (it replaces Teaching & Outreach).
-title: Theory at Work
+# The "Theoretician’s Toolkit" tab (it replaces Teaching & Outreach).
+title: Theoretician’s Toolkit
 # The welcome line at the top of the tab.
 invite: "From equations to intuition: the theories behind our work, brought to life."
 

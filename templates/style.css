@@ -585,7 +585,7 @@ a.an-tile:hover { color: #fff; }
 .tab-theory { display: inline-flex; align-items: center; gap: 0.4rem; }
 .tab-glyph { width: 1.15rem; height: auto; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .tab-glyph .fil { stroke-width: 1.2; animation: th-glow 3.5s ease-in-out infinite; }
-.tab-theory[aria-current="page"] .tab-glyph .bulb { fill: color-mix(in srgb, var(--gold) 25%, transparent); }
+.tab-theory[aria-current="page"] .tab-glyph .box { fill: color-mix(in srgb, var(--gold) 25%, transparent); }
 @keyframes th-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 @keyframes th-roll { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, -3px); } }
 .th-head { font-size: 1.3rem; margin: 2rem 0 1rem; }
@@ -762,7 +762,7 @@ a.th-quote:hover p { color: var(--gold-text); }
 .rot-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .rot-stage a, .rot-stage span { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center;
   background: #f6f7f8; }
-.rot-cap { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 0.45rem;
+.rot-cap { display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-top: 0.45rem;
   font-size: 0.82rem; color: var(--muted); font-style: italic; }
 .rot-dots { display: flex; gap: 0.35rem; flex: none; }
 .rot-dot { width: 0.6rem; height: 0.6rem; padding: 0; border-radius: 50%; border: 1px solid var(--gold-text);

@@ -1218,7 +1218,7 @@ def build_research(areas, pubs_by_doi):
                    f'<div class="area-text"><h3>{esc(m["title"])}</h3>{md(b)}{extra}</div>{side}</article>')
     return f'''
   <section class="page" id="research">
-    <h2>{esc(meta.get("title", "Research"))}</h2>
+    <h2 class="sr-only">{esc(meta.get("title", "Research"))}</h2>
     <div class="page-intro">{md(body)}</div>
     {"".join(out)}
   </section>'''
@@ -1293,8 +1293,8 @@ def media_html(items, slug):
         if len(items) > 1 else ""
     return (f'<figure class="rot" data-items="{esc(data)}" data-cover-s="{ROTATE_SECONDS}" id="rot-{esc(slug)}">'
             f'<div class="rot-stage">{inner}</div>'
-            f'<figcaption class="rot-cap"><span class="rot-label">{esc(first["label"])}</span>'
-            f'{f"""<span class="rot-dots">{dots}</span>""" if dots else ""}</figcaption></figure>')
+            f'{f"""<figcaption class="rot-cap"><span class="rot-dots">{dots}</span></figcaption>""" if dots else ""}'
+            f'</figure>')
 
 
 def topic_collaborators(m, slug, path):
@@ -1363,7 +1363,7 @@ def build_research_topics(topics, pubs_by_doi, assigned):
                    f'</section>')
     return f'''
   <section class="page" id="research">
-    <h2>{esc(meta.get("title", "Research"))}</h2>
+    <h2 class="sr-only">{esc(meta.get("title", "Research"))}</h2>
     <div class="page-intro">{md(body)}</div>
     <nav class="topic-nav" aria-label="Research topics">{nav}</nav>
     {"".join(out)}
@@ -1876,15 +1876,16 @@ THEORY_ICONS = {
                 '<circle class="ti-dot" cx="8" cy="30" r="3"/><circle class="ti-dot" cx="24" cy="10" r="3"/>'
                 '<circle class="ti-dot" cx="40" cy="26" r="3"/><circle class="ti-dot" cx="56" cy="8" r="3"/></svg>'),
 }
-TAB_ICON = ('<svg class="tab-glyph" viewBox="0 0 24 24" aria-hidden="true">'
-            '<path class="bulb" d="M9 17.5 C9 14.5 6 13 6 9.5 A6 6 0 0 1 18 9.5 C18 13 15 14.5 15 17.5 Z"/>'
-            '<path d="M9.5 20 H14.5 M10.5 22.5 H13.5"/>'
-            '<path class="fil" d="M10 14 L11 10.5 L12 13 L13 10.5 L14 14"/></svg>')
+TAB_ICON = ('<svg class="tab-glyph" viewBox="0 0 24 24" aria-hidden="true">'   # a small toolbox
+            '<path class="box" d="M3 9.5 H21 V19.5 H3 Z"/>'
+            '<path d="M9 9.5 V7 Q9 5.5 10.5 5.5 H13.5 Q15 5.5 15 7 V9.5"/>'
+            '<path d="M3 13.5 H21"/>'
+            '<path class="fil" d="M10.5 12.5 H13.5 V15 H10.5 Z"/></svg>')
 
 
 def build_teaching():
     meta, body = read_md(CONTENT / "teaching.md") or ({}, "")
-    title = meta.get("title", "Theory at Work")
+    title = meta.get("title", "Theoretician\u2019s Toolkit")
     invite = meta.get("invite", "")
     cards = ""
     for x in meta.get("explorations") or []:
@@ -2316,7 +2317,7 @@ function setupRot(fig) {{
     i = (k + items.length) % items.length;
     const it = items[i];
     dots.forEach((d, j) => d.setAttribute('aria-current', j === i ? 'true' : 'false'));
-    label.textContent = it.label;
+    if (label) label.textContent = it.label;
     stage.textContent = '';
     if (it.t === 'v') {{
       const v = document.createElement('video');
@@ -2374,7 +2375,7 @@ function coverFailed(img) {{
     <a href="#people">People</a>
     <a href="#publications">Publications</a>
     <a href="#announcements">Announcements</a>
-    <a class="tab-theory" href="#teaching">{TAB_ICON}Theory at Work</a>
+    <a class="tab-theory" href="#teaching">{TAB_ICON}Theoretician\u2019s Toolkit</a>
     <a href="#join">Join Us</a>
   </div>
 </nav>

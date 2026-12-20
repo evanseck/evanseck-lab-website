@@ -1,5 +1,5 @@
 ---
-title: RNA
+title: Biophysical Chemistry
 
 # Collaborators on the RNA work. Add "url:" to link a name to that person's page.
 collaborators:

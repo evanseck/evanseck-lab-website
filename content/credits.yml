@@ -11,6 +11,7 @@ credits:
 
   - what: Website content and excerpts 
     who: ERG group
+    link: "#people"     # opens the People tab
   
   - what: ERG logo
     who: Dr. Adam Kensinger
