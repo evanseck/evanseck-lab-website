@@ -1,5 +1,1 @@
----
-title: Research
----
-
-Theory and computation are most useful when they answer a question an experiment raises. Each area below pairs our modeling with a collaborating laboratory.
+Our research efforts take advantage of high-performance computing and advanced algorithms to bridge theoretical chemistry with experimental observation to interpret and predict organic and biophysical phenomena. 
