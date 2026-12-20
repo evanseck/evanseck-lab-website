@@ -16,6 +16,7 @@ import json
 import pathlib
 import re
 import shutil
+import unicodedata
 import sys
 
 import markdown
@@ -244,6 +245,33 @@ def research_areas():
     return areas
 
 
+def research_topics():
+    """The two-level Research tab: each folder in content/research/ is a broad topic (its topic.md holds
+    the title, intro and collaborators) and the numbered .md files inside it are its subtopics.
+    Returns [] when there are no topic folders, and the older flat list of areas is used instead."""
+    topics = []
+    for d in sorted(x for x in (CONTENT / "research").iterdir() if x.is_dir() and not x.name.startswith("_")):
+        r = read_md(d / "topic.md")
+        if not r:
+            continue
+        m, b = r
+        if not m.get("title"):
+            warn(d / "topic.md", "skipped: needs a 'title:' line.")
+            continue
+        subs = []
+        for p in sorted(d.glob("*.md")):
+            if p.name.startswith("_") or p.name == "topic.md":
+                continue
+            rr = read_md(p)
+            if not rr or not rr[0].get("title"):
+                if rr is not None:
+                    warn(p, "skipped: needs a 'title:' line.")
+                continue
+            subs.append((p, rr[0], rr[1], re.sub(r"^\d+-", "", p.stem)))
+        topics.append((d / "topic.md", m, b, re.sub(r"^\d+-", "", d.name), subs))
+    return topics
+
+
 ACS_FILE_CODES = {"jpcb": "jp", "jpca": "jp", "jpcc": "jp", "jpclett": "jz", "jctc": "ct", "jcim": "ci", "biochem": "bi",
                   "joc": "jo", "orglett": "ol", "acschembio": "cb", "jacs": "ja", "jmedchem": "jm", "acscatal": "cs"}
 
@@ -299,7 +327,7 @@ def field_news_html():
             f'{panels}</section>')
 
 
-def build_home(site, pubs, areas):
+def build_home(site, pubs, areas, topic_tiles=False):
     meta, body = read_md(CONTENT / "home.md") or ({}, "")
     latest = "".join(
         f'<li><a href="{esc(p["doi"] or "#publications")}">{esc(p["title"])}</a>'
@@ -307,7 +335,7 @@ def build_home(site, pubs, areas):
         for p in [q for q in pubs if is_paper(q)][:4]
     )
     tiles = "".join(
-        f'<a class="tile" href="#research" data-target="area-{esc(slug)}">'
+        f'<a class="tile" href="#research" data-target="{"topic" if topic_tiles else "area"}-{esc(slug)}">'
         f'<div class="tile-fig">{figure_html(pick_figure(m)[0], path, pick_figure(m)[1]) if pick_figure(m)[0] else ""}</div>'
         f'<span class="tile-title">{esc(m["title"])}</span></a>'
         for path, m, b, slug in areas
@@ -1196,6 +1224,152 @@ def build_research(areas, pubs_by_doi):
   </section>'''
 
 
+ROTATE_SECONDS = 7   # how long a journal cover stays up between videos
+
+
+def media_items(m, path, pubs_by_doi):
+    """A subtopic's videos and journal covers, in playing order: video 1, cover, video 2, cover, ...
+    With no videos, the covers take turns; with no covers, the videos follow one another."""
+    vids = []
+    for v in m.get("videos") or []:
+        v = v if isinstance(v, dict) else {"file": v}
+        f = str(v.get("file") or "").strip()
+        if not f:
+            continue
+        if not (ROOT / f).is_file():
+            warn(path, f"video '{f}' not found; check the file name and that it's uploaded.")
+            continue
+        poster = str(v.get("poster") or "")
+        if not poster:
+            guess = re.sub(r"\.\w+$", ".jpg", f)
+            poster = guess if (ROOT / guess).is_file() else ""
+        url, bare = doi_url(v["doi"]) if v.get("doi") else ("", "")
+        p = pubs_by_doi.get(bare.lower()) if bare else None
+        label = v.get("label") or (f"Explainer video \u00b7 {p.get('venue', '')}, {p.get('year', '')}" if p else "Explainer video")
+        vids.append({"t": "v", "src": f, "poster": poster, "label": label, "href": url, "title": v.get("title", "")})
+    covers = list(m.get("covers") or [])
+    listed = {doi_url(c.get("doi", ""))[1].lower() for c in covers if isinstance(c, dict)}
+    sub_dois = {doi_url(d)[1].lower() for d in (m.get("papers") or [])}
+    covers += [{"image": c["image"], "doi": c["doi"], "label": c.get("label", "")}
+               for c in AUTO_COVERS if c["doi"] in sub_dois and c["doi"] not in listed]
+    cov = []
+    for c in covers:
+        if not isinstance(c, dict):
+            continue
+        img = c.get("image", "")
+        if img and not str(img).startswith("http"):
+            img = image(img, path)
+            img = web_copy(img, 700) if img else ""
+        if not img:
+            continue
+        url, bare = doi_url(c["doi"]) if c.get("doi") else ("", "")
+        p = pubs_by_doi.get(bare.lower()) if bare else None
+        label = c.get("label") or (", ".join(x for x in [p.get("venue", ""), str(p.get("year", ""))] if x) if p else "")
+        cov.append({"t": "c", "src": img, "label": f"Journal cover \u00b7 {label}" if label else "Journal cover",
+                    "href": url, "issue": web(c.get("link") or c.get("issue") or "")})
+    if not vids:
+        return cov
+    out = []
+    for i, v in enumerate(vids):
+        out.append(v)
+        if cov:
+            out.append(cov[i % len(cov)])
+    return out
+
+
+def media_html(items, slug):
+    """The player: shows each item in turn (a video plays to its end, a cover stays ROTATE_SECONDS).
+    Without JavaScript the first item is shown as is."""
+    if not items:
+        return ""
+    first = items[0]
+    if first["t"] == "v":
+        inner = (f'<video src="{esc(first["src"])}" poster="{esc(first.get("poster", ""))}" muted playsinline controls '
+                 f'preload="none"></video>')
+    else:
+        inner = f'<img src="{esc(first["src"])}" alt="{esc(first["label"])}" loading="lazy">'
+    data = json.dumps(items, ensure_ascii=False)
+    dots = "".join(f'<button type="button" class="rot-dot" aria-label="{esc(it["label"])}"></button>' for it in items) \
+        if len(items) > 1 else ""
+    return (f'<figure class="rot" data-items="{esc(data)}" data-cover-s="{ROTATE_SECONDS}" id="rot-{esc(slug)}">'
+            f'<div class="rot-stage">{inner}</div>'
+            f'<figcaption class="rot-cap"><span class="rot-label">{esc(first["label"])}</span>'
+            f'{f"""<span class="rot-dots">{dots}</span>""" if dots else ""}</figcaption></figure>')
+
+
+def topic_collaborators(m, slug, path):
+    """Hand-added collaborators (topic.md, with their own links) first, then those found from the papers
+    (data/collaborators.json, linked to ORCID). Names listed under collaborators.hide in config never show."""
+    def k(name):
+        w = re.sub(r"[^a-z ]", " ", unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode().lower()
+                   .replace("-", " ")).split()
+        return (w[-1], w[0][0]) if len(w) >= 2 else str(name).lower()
+    cfg = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("collaborators", {})
+    hidden = {k(n) for n in cfg.get("hide", [])}
+    out, seen = [], set()
+    for c in m.get("collaborators") or []:
+        if isinstance(c, dict) and c.get("name") and k(c["name"]) not in hidden:
+            out.append(c); seen.add(k(c["name"]))
+    f = ROOT / "data" / "collaborators.json"
+    auto = json.loads(f.read_text(encoding="utf-8")).get("topics", {}).get(slug, []) if f.exists() else []
+    for c in auto:
+        kk = k(c.get("name", ""))
+        if not c.get("name") or kk in seen or kk in hidden:
+            continue
+        seen.add(kk)
+        out.append({"name": c["name"], "affiliation": c.get("institution", ""),
+                    "url": f"https://orcid.org/{c['orcid']}" if c.get("orcid") else ""})
+    return out
+
+
+def build_research_topics(topics, pubs_by_doi, assigned):
+    meta, body = read_md(CONTENT / "research.md") or ({}, "")
+    nav = "".join(f'<a href="#research" data-target="topic-{esc(slug)}">{esc(m["title"])}</a>'
+                  for path, m, b, slug, subs in topics)
+    shown = int(json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8"))
+                .get("research", {}).get("key_papers", 6))
+    out = []
+    for path, m, b, slug, subs in topics:
+        cards, media, covers = [], [], []
+        for i, (sp, sm, sb, sslug) in enumerate(subs, 1):
+            items = media_items(sm, sp, pubs_by_doi)
+            media += [x for x in items if x["t"] == "v"]
+            covers += [x for x in items if x["t"] == "c" and x["src"] not in {c["src"] for c in covers}]
+            dois = [p["doi"] for p in assigned.get((slug, sslug), []) if p.get("doi")][:shown]
+            text_ = md(sb) if sb.strip() else '<p class="soon">Description coming soon.</p>'
+            cards.append(f'<article class="sub" id="area-{esc(sslug)}">'
+                         f'<p class="sub-num">{esc(m["title"])} \u00b7 {i}</p>'
+                         f'<h4>{esc(sm["title"])}</h4>{text_}{key_papers_html(dois, pubs_by_doi, sp)}</article>')
+        playlist = []                                   # video 1, cover, video 2, cover, ...
+        for j, v in enumerate(media):
+            playlist.append(v)
+            if covers:
+                playlist.append(covers[j % len(covers)])
+        if not media:
+            playlist = covers
+        player = media_html(playlist, slug)
+        cover_cards = "".join(
+            f'<a class="cov" href="{esc(c["href"] or c.get("issue") or "#")}" target="_blank" rel="noopener">'
+            f'<img src="{esc(c["src"])}" alt="{esc(c["label"])}" loading="lazy"></a>' for c in covers)
+        covers_box = f'<div class="aside-covers"><h4>Journal covers</h4><div class="cov-row">{cover_cards}</div></div>' \
+            if covers else ""
+        collab = collaborators_html(topic_collaborators(m, slug, path))
+        aside = f'<aside class="topic-aside" aria-label="{esc(m["title"])}: video, covers and collaborators">' \
+                f'{player}{covers_box}{collab}</aside>' if (player or covers_box or collab) else ""
+        intro = md(b) if b.strip() else ""
+        out.append(f'<section class="topic" id="topic-{esc(slug)}" aria-labelledby="topic-h-{esc(slug)}">'
+                   f'<header class="topic-head"><h3 id="topic-h-{esc(slug)}">{esc(m["title"])}</h3>{intro}</header>'
+                   f'<div class="topic-body{" has-aside" if aside else ""}">{aside}<div class="topic-subs">{"".join(cards)}</div></div>'
+                   f'</section>')
+    return f'''
+  <section class="page" id="research">
+    <h2>{esc(meta.get("title", "Research"))}</h2>
+    <div class="page-intro">{md(body)}</div>
+    <nav class="topic-nav" aria-label="Research topics">{nav}</nav>
+    {"".join(out)}
+  </section>'''
+
+
 PROFILE_FIELDS = [  # (field in the person's file, link label, how to turn the value into a web address)
     ("orcid", "ORCID", lambda v: v if v.startswith("http") else "https://orcid.org/" + v),
     ("scholar", "Google Scholar", lambda v: v),
@@ -2080,10 +2254,25 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    areas = research_areas()
+    topics = research_topics()
+    by_doi = {doi_url(p['doi'])[1].lower(): p for p in pubs if p.get('doi')}
+    if topics:   # two-level Research tab; the Home tiles show the broad topics
+        areas = [(path, m, b, slug) for path, m, b, slug, subs in topics]
+        import research_match
+        cfg_r = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("research", {})
+        assigned, unsorted = research_match.assign(
+            research_match.load_topics(CONTENT), pubs, is_paper,
+            since=datetime.date.today().year - int(cfg_r.get("years", 12)))
+        recent = [p for p in unsorted if int(str(p.get("year") or 0)[:4] or 0) >= datetime.date.today().year - 3]
+        for p in recent:
+            print(f"  Research: not in any subtopic yet (add a keyword, or its DOI under papers:): {p['title'][:90]}")
+        research_html = build_research_topics(topics, by_doi, assigned)
+    else:
+        areas = research_areas()
+        research_html = build_research(areas, by_doi)
     body = "".join([
-        build_home(site, pubs, areas),
-        build_research(areas, {doi_url(p['doi'])[1].lower(): p for p in pubs if p.get('doi')}),
+        build_home(site, pubs, areas, topic_tiles=bool(topics)),
+        research_html,
         build_people(people, alumni, pubs),
         register_auto_covers(pubs),
         build_publications(pubs, name_matchers(people + alumni, config)),
@@ -2115,6 +2304,48 @@ function figFailed(img) {{
   const more = (img.dataset.more || '').split(' ').filter(Boolean);
   if (more.length) {{ img.dataset.more = more.slice(1).join(' '); img.src = more[0]; }} else img.closest('.fn-fig').remove();
 }}
+// Research: each subtopic's player shows its videos and journal covers in turn
+function setupRot(fig) {{
+  const items = JSON.parse(fig.dataset.items), coverMs = (+fig.dataset.coverS || 7) * 1000;
+  const stage = fig.querySelector('.rot-stage'), label = fig.querySelector('.rot-label');
+  const dots = [...fig.querySelectorAll('.rot-dot')];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, timer = null, visible = false, started = false;
+  function show(k, play) {{
+    clearTimeout(timer);
+    i = (k + items.length) % items.length;
+    const it = items[i];
+    dots.forEach((d, j) => d.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    label.textContent = it.label;
+    stage.textContent = '';
+    if (it.t === 'v') {{
+      const v = document.createElement('video');
+      v.src = it.src; if (it.poster) v.poster = it.poster;
+      v.muted = true; v.playsInline = true; v.controls = true; v.preload = 'metadata';
+      v.setAttribute('aria-label', it.title || it.label);
+      v.addEventListener('ended', () => {{
+        if (items.length > 1) show(i + 1, true); else {{ v.currentTime = 0; v.play().catch(() => {{}}); }}
+      }});
+      stage.appendChild(v);
+      if (play && visible && !still) v.play().catch(() => {{}});
+    }} else {{
+      const wrap = document.createElement(it.href ? 'a' : 'span');
+      if (it.href) {{ wrap.href = it.href; wrap.target = '_blank'; wrap.rel = 'noopener'; }}
+      const img = new Image(); img.src = it.src; img.alt = it.label;
+      wrap.appendChild(img); stage.appendChild(wrap);
+      if (play && !still && items.length > 1) timer = setTimeout(() => show(i + 1, true), coverMs);
+    }}
+  }}
+  dots.forEach((d, j) => d.addEventListener('click', () => show(j, true)));
+  if (dots[0]) dots[0].setAttribute('aria-current', 'true');
+  new IntersectionObserver(es => es.forEach(e => {{
+    visible = e.isIntersecting;
+    const v = stage.querySelector('video');
+    if (visible && !started) {{ started = true; show(0, true); }}
+    else if (v) {{ if (visible && !still) v.play().catch(() => {{}}); else v.pause(); }}
+  }}), {{ threshold: 0.35 }}).observe(fig);
+}}
+document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('.rot').forEach(setupRot));
 function coverFailed(img) {{
   if (img.dataset.backup) {{ const b = img.dataset.backup; delete img.dataset.backup; img.src = b; return; }}
   const fig = img.closest('figure'); fig.hidden = true;

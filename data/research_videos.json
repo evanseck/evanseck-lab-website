@@ -1,0 +1,12 @@
+{
+  "_help": "One entry per research video. The monthly task picks the next published paper that has no entry here. topic: rna or organic; subtopic: one of the Research tab's six.",
+  "videos": [
+    {"doi": "10.1021/acsphyschemau.5c00031", "title": "Structural Prediction of Coronavirus s2m Kissing Complexes and Extended Duplexes",
+     "journal": "ACS Phys. Chem. Au 2025", "topic": "rna", "subtopic": "Dimerization", "script": "tools/video/rna/rna2.py",
+     "file": "rna-kissing-complexes", "made": "2026-12-20", "status": "made, awaiting upload and posting"},
+    {"doi": "10.1021/acs.joc.4c03090", "title": "N-Oxide Insertion into LDA Dimeric Aggregates for Azomethine Ylide Formation",
+     "journal": "J. Org. Chem. 2025", "topic": "organic", "subtopic": "Aggregation", "script": "tools/video/organic/org.py",
+     "file": "organic-aggregation", "made": "2026-12-20",
+     "status": "made with RDKit models; redo with the Supporting Information coordinates once readable"}
+  ]
+}

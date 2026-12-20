@@ -196,5 +196,16 @@
     "hide_people": [],
     "hide_dois": [],
     "orcid_ignore": []
+  },
+  "research": {
+    "_help": "Research tab: papers from the last 'years' years are sorted into subtopics by the keywords in each subtopic file; 'key_papers' is how many each subtopic lists.",
+    "years": 12,
+    "key_papers": 6
+  },
+  "collaborators": {
+    "_help": "Research tab collaborators, found from each topic's papers of the last 'years' years (scripts/update_collaborators.py). A co-author is listed if they were the last author on a shared paper or have at least 'min_works' papers of their own (to leave out students). Group members are never listed. hide: names never to show. To add someone by hand, list them under collaborators: in the topic's topic.md.",
+    "years": 10,
+    "min_works": 20,
+    "hide": []
   }
 }
