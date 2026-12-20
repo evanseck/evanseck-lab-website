@@ -43,6 +43,7 @@ jobs:
           python scripts/update_bps.py
           python scripts/update_field_news.py
           python scripts/update_alumni_work.py
+          python scripts/update_collaborators.py
           python scripts/update_instagram.py
           mkdir -p images/covers/auto images/instagram images/grs images/acs images/bps
           git add -N data images/covers/auto images/instagram images/grs images/acs images/bps 2>/dev/null || true
@@ -54,12 +55,13 @@ jobs:
             git push
           fi
 
-      - name: Look up papers for new or changed profiles (when content/people changes)
-        if: github.event_name == 'push' && contains(toJSON(github.event.commits), 'content/people/')
+      - name: Look up papers and collaborators when profiles or research files change
+        if: github.event_name == 'push' && (contains(toJSON(github.event.commits), 'content/people/') || contains(toJSON(github.event.commits), 'content/research/'))
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: |
           python scripts/update_alumni_work.py
+          python scripts/update_collaborators.py
           git add -N data 2>/dev/null || true
           if ! git diff --quiet -- data; then
             git config user.name "github-actions[bot]"
