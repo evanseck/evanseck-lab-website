@@ -1,25 +1,25 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "setup": "d9d9df0c39",
  "picks": {
   "biophysics": {
-   "doi": "https://doi.org/10.1021/acs.jpcb.6c05738",
-   "title": "Classical Simulations of Poly[1-(trimethylsilyl)-1-propyne] Membranes: Differential Sensitivity on Force Field Parameters for Free Volume Distributions and Light Gas Transport",
-   "journal": "The Journal of Physical Chemistry B",
+   "doi": "https://doi.org/10.1021/acs.jcim.6c03362",
+   "title": "Exploring the Role of Ligand-Induced Structural Dynamics in Allosteric Regulation of Translation Initiation Factor eIF4E",
+   "journal": "Journal of Chemical Information and Modeling",
    "journal_short": "",
-   "date": "2026-11-22",
-   "authors": "Le et al.",
-   "summary": "PTMSP is a model microporous polymer widely studied for gas separations. The properties of PTMSP materials can be probed using classical molecular dynamics simulations, whose reliability, however, relies on force field parameters.",
+   "date": "2026-12-14",
+   "authors": "Roscioni et al.",
+   "summary": "The eukaryotic translation initiation factor eIF4E is a key regulator of cap-dependent translation and an attractive therapeutic target in cancer and neurological disorders.",
    "image": ""
   },
   "organic": {
-   "doi": "https://doi.org/10.1021/acs.orglett.6c04489",
-   "title": "Stereoselective Access to C -Benzyl Glycosides through Nitrogen-Atom Deletion",
-   "journal": "Organic Letters",
+   "doi": "https://doi.org/10.1021/acs.joc.6c02503",
+   "title": "Copper-Catalyzed Decarboxylation of Ethynylethylene Carbonates/Carbamates Enables the Dearomative [3 + 2] Cycloaddition of Substituted Indoles",
+   "journal": "The Journal of Organic Chemistry",
    "journal_short": "",
-   "date": "2026-12-05",
-   "authors": "Zhang et al.",
-   "summary": "C-glycosides are biologically and pharmaceutically important scaffolds.",
+   "date": "2026-12-10",
+   "authors": "Guo et al.",
+   "summary": "Heterocycle-fused indolines are privileged structural motifs widely found in many families of biologically relevant alkaloid natural products and display a diverse spectrum of biological activities.",
    "image": ""
   }
  },
@@ -100,6 +100,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.jpcb.6c05738",
     "shown": "2026-12-20"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.jcim.6c03362",
+    "shown": "2026-12-21"
    }
   ],
   "organic": [
@@ -174,6 +178,10 @@
    {
     "doi": "https://doi.org/10.1021/acs.orglett.6c04489",
     "shown": "2026-12-20"
+   },
+   {
+    "doi": "https://doi.org/10.1021/acs.joc.6c02503",
+    "shown": "2026-12-21"
    }
   ]
  }
