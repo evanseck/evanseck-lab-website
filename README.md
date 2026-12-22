@@ -56,6 +56,12 @@ year and where they are now; clicking it opens their thesis, a short story of th
 a list of their papers with the group, found automatically by name. Update `now:` whenever
 you hear news. The full list of fields is in `content/people/alumni/_TEMPLATE.md`.
 
+**Without GitHub:** graduations, former members' jobs and the collaborators can also be edited in the
+group's shared Google Sheet. It works both ways and the newest change wins: the site reads the sheet four
+times a day (`scripts/update_people_sheet.py`, link under `people_sheet` in `scripts/config.json`), and a
+helper inside the sheet copies new people and changes made here back into it every hour
+(`tools/people-sheet/sync.gs`).
+
 **What updates by itself after the move:** their papers with the group, their ORCID link, and
 their dissertation. Every week the site checks Duquesne's dissertation archive
 (dsc.duq.edu) for dissertations Dr. Evanseck chaired; when one appears (usually a few months
