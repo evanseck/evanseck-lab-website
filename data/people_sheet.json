@@ -1,0 +1,921 @@
+{
+ "current": [
+  {
+   "name": "Jeffrey D. Evanseck, PhD",
+   "bio": "Professor Evanseck studied computer science and chemistry at Purdue University, where he did undergraduate research with W. L. Jorgensen. He earned his PhD at UCLA with K. N. Houk in computational organic chemistry, then moved into biophysical chemistry as a postdoctoral fellow with Martin Karplus at Harvard. He began his independent career at the University of Miami in 1994 and came to Duquesne in 2000 to lead the Center for Computational Sciences.\n\nHe is a Fellow of the American Chemical Society, a past chair of the ACS Computers in Chemistry division, and the founder of Duquesne's NSF REU site for summer undergraduate research. His scholarship, teaching, and service has been recognized with Duquesne's Presidential Awards of Excellence.",
+   "email": "evanseck@duq.edu",
+   "joining": "",
+   "joinyear": "",
+   "degree": "",
+   "year": "",
+   "now": "",
+   "base": {
+    "bio": "Professor Evanseck studied computer science and chemistry at Purdue University, where he did undergraduate research with W. L. Jorgensen. He earned his PhD at UCLA with K. N. Houk in computational organic chemistry, then moved into biophysical chemistry as a postdoctoral fellow with Martin Karplus at Harvard. He began his independent career at the University of Miami in 1994 and came to Duquesne in 2000 to lead the Center for Computational Sciences.\n\nHe is a Fellow of the American Chemical Society, a past chair of the ACS Computers in Chemistry division, and the founder of Duquesne's NSF REU site for summer undergraduate research. His scholarship, teaching, and service has been recognized with Duquesne's Presidential Awards of Excellence.",
+    "email": "evanseck@duq.edu"
+   }
+  },
+  {
+   "name": "Jonah Babusci",
+   "bio": "Jonah Babusci studied Chemistry, Biochemistry and Sociology at Penn State University, where he performed undergraduate research in earth abundant catalysis with Dr. Stephen Chmely, as well as sociology with Professor Mark Shriver. He earned his Bachelors of Philosophy in December 2023, after defending his capstone thesis under the guidance of Professors Mark Shriver, Richard Doyle, and Dr. Sarah Brothers. Jonah worked for the Community College of Allegheny County as assistant instructor and lab manager before starting his PhD at Duquesne. Jonah is excited to pursue his doctorate under the expert guidance of Dr. Jeffrey Evanseck.\n\nIn the Evanseck Research Group, Jonah is focused on Markov State Modelling of dimeric gRNA reorganizations, and the effects of base protonation and protein interactions on these reorganizations.",
+   "email": "babuscij@duq.edu",
+   "joining": "",
+   "joinyear": "",
+   "degree": "",
+   "year": "",
+   "now": "",
+   "base": {
+    "bio": "Jonah Babusci studied Chemistry, Biochemistry and Sociology at Penn State University, where he performed undergraduate research in earth abundant catalysis with Dr. Stephen Chmely, as well as sociology with Professor Mark Shriver. He earned his Bachelors of Philosophy in December 2023, after defending his capstone thesis under the guidance of Professors Mark Shriver, Richard Doyle, and Dr. Sarah Brothers. Jonah worked for the Community College of Allegheny County as assistant instructor and lab manager before starting his PhD at Duquesne. Jonah is excited to pursue his doctorate under the expert guidance of Dr. Jeffrey Evanseck.\n\nIn the Evanseck Research Group, Jonah is focused on Markov State Modelling of dimeric gRNA reorganizations, and the effects of base protonation and protein interactions on these reorganizations.",
+    "email": "babuscij@duq.edu"
+   }
+  },
+  {
+   "name": "Eric Chartier",
+   "bio": "Eric graduated Franciscan University of Steubenville in 2023 for with a dual major in Chemistry and Mathematics. During his time there, he enrolled in two summer REU programs under Dr. Jeffrey Evanseck at Duquesne University and did organic synthesis work under Dr. Mira Kanzelberger. He achieved the St. Anthony of Padua Alpha Phi Delta Award for highest QPA in his graduating class, as well as the St. Albert the Great Chemistry Award.\n\nIn fall of 2023, he joined the Evanseck Research Group at Duquesne University to pursue his PhD. Thus far, he has achieved the PLU Most Publications Award in 2025 as well as the Bayer Fellowship for the Spring 2027 semester.\n\nIn the Evanseck Research Group, Eric is studying how increasing the Physical Model impacts our understanding and simulations of cycloaddition reactions. He also studies RNA alphaviral dimer formation using MD simulations.",
+   "email": "chartiere2@duq.edu",
+   "joining": "",
+   "joinyear": "",
+   "degree": "",
+   "year": "",
+   "now": "",
+   "base": {
+    "bio": "Eric graduated Franciscan University of Steubenville in 2023 for with a dual major in Chemistry and Mathematics. During his time there, he enrolled in two summer REU programs under Dr. Jeffrey Evanseck at Duquesne University and did organic synthesis work under Dr. Mira Kanzelberger. He achieved the St. Anthony of Padua Alpha Phi Delta Award for highest QPA in his graduating class, as well as the St. Albert the Great Chemistry Award.\n\nIn fall of 2023, he joined the Evanseck Research Group at Duquesne University to pursue his PhD. Thus far, he has achieved the PLU Most Publications Award in 2025 as well as the Bayer Fellowship for the Spring 2027 semester.\n\nIn the Evanseck Research Group, Eric is studying how increasing the Physical Model impacts our understanding and simulations of cycloaddition reactions. He also studies RNA alphaviral dimer formation using MD simulations.",
+    "email": "chartiere2@duq.edu"
+   }
+  },
+  {
+   "name": "Unnikrishnan Puthumana",
+   "bio": "Unni graduated with a BSMS dual degree with a major in Chemistry from Indian Institute of Science Education and Research (IISER) in Bhopal, India where he worked as an undergraduate researcher with Dr. Apurba Lal Koner on synthesis and characterization of stable perylene diimide radicals. After graduation, he worked in the industry shortly, where he served as a learning content developer for chemistry at Toppr Pvt. Ltd.\n\nIn the Evanseck Research Group, Unni's research spans a variety of theoretical research topics, such as quantifying solvent effects on the energy barriers of beta-keto acid decarboxylations using quantum mechanical computations, analyzing RNA structure and dynamics using classical molecular dynamics, and mapping the structure and energetics of RNA tier-0 conformational transitions using nudged elastic band optimization and markov state modeling.",
+   "email": "pu@duq.edu",
+   "joining": "",
+   "joinyear": "",
+   "degree": "",
+   "year": "",
+   "now": "",
+   "base": {
+    "bio": "Unni graduated with a BSMS dual degree with a major in Chemistry from Indian Institute of Science Education and Research (IISER) in Bhopal, India where he worked as an undergraduate researcher with Dr. Apurba Lal Koner on synthesis and characterization of stable perylene diimide radicals. After graduation, he worked in the industry shortly, where he served as a learning content developer for chemistry at Toppr Pvt. Ltd.\n\nIn the Evanseck Research Group, Unni's research spans a variety of theoretical research topics, such as quantifying solvent effects on the energy barriers of beta-keto acid decarboxylations using quantum mechanical computations, analyzing RNA structure and dynamics using classical molecular dynamics, and mapping the structure and energetics of RNA tier-0 conformational transitions using nudged elastic band optimization and markov state modeling.",
+    "email": "pu@duq.edu"
+   }
+  },
+  {
+   "name": "Nick Rivord",
+   "bio": "Nick started his academic path at Oglethorpe University in Atlanta, Georgia where he obtained a Bachelors degree in chemistry in 2025. During his time there, he worked as a lab assistant providing aid for the research labs as well as the teaching labs. After graduating, he began studies as a PhD student at Duquesne University where he studies computational chemistry under Dr. Jeffrey Evanseck. In the Evanseck group, Nick does QM calculations on organic reactions investigating aggregation and the role of solvation on reaction mechanisms.",
+   "email": "rivordn@duq.edu",
+   "joining": "",
+   "joinyear": "",
+   "degree": "",
+   "year": "",
+   "now": "",
+   "base": {
+    "bio": "Nick started his academic path at Oglethorpe University in Atlanta, Georgia where he obtained a Bachelors degree in chemistry in 2025. During his time there, he worked as a lab assistant providing aid for the research labs as well as the teaching labs. After graduating, he began studies as a PhD student at Duquesne University where he studies computational chemistry under Dr. Jeffrey Evanseck. In the Evanseck group, Nick does QM calculations on organic reactions investigating aggregation and the role of solvation on reaction mechanisms.",
+    "email": "rivordn@duq.edu"
+   }
+  },
+  {
+   "name": "Sumaiya Tasnim",
+   "bio": "Sumaiya studied Chemistry at St. Xavier's College (Autonomous) in Kolkata, India, where her dissertation recast reaction-path finding on Lennard-Jones and LEPS potential energy surfaces as a stochastic optimization problem. She went on to the Indian Institute of Science in Bangalore for an M.Sc., working with Prof. Elangannan Arunan on hydrogen bonds with sulfur as donor or acceptor in the solid state and holding an Institute Scholarship. Before joining Duquesne she completed a second master's degree, an M.S. in Chemistry at the University of Pittsburgh in 2024, with a thesis computing the zero-field splitting parameters of the triplet excited states of benzophenone by TDDFT and CASSCF.\n\nIn the Evanseck group, she studies how divalent ions shape viral RNA, using molecular dynamics and machine learning. She also designed this website and its Theoretician’s Toolkit pages, and volunteers with Women in STEM. she cool",
+   "email": "tasnims@duq.edu",
+   "joining": "",
+   "joinyear": "",
+   "degree": "",
+   "year": "",
+   "now": "",
+   "base": {
+    "bio": "Sumaiya studied Chemistry at St. Xavier's College (Autonomous) in Kolkata, India, where her dissertation recast reaction-path finding on Lennard-Jones and LEPS potential energy surfaces as a stochastic optimization problem. She went on to the Indian Institute of Science in Bangalore for an M.Sc., working with Prof. Elangannan Arunan on hydrogen bonds with sulfur as donor or acceptor in the solid state and holding an Institute Scholarship. Before joining Duquesne she completed a second master's degree, an M.S. in Chemistry at the University of Pittsburgh in 2024, with a thesis computing the zero-field splitting parameters of the triplet excited states of benzophenone by TDDFT and CASSCF.\n\nIn the Evanseck group, she studies how divalent ions shape viral RNA, using molecular dynamics and machine learning. She also designed this website and its Theoretician’s Toolkit pages, and volunteers with Women in STEM.",
+    "email": "tasnims@duq.edu"
+   }
+  },
+  {
+   "name": "Jing Zhang",
+   "bio": "Jing earned a bachelor's degree from Xi'an Jiaotong University, working with Dr. Yang Sun on chiral manganese catalysts for asymmetric epoxidation, and a master's degree from the Hong Kong University of Science and Technology. Jing joined the Department of Chemistry and Biochemistry at Duquesne University in 2024.\n\nIn the Evanseck group, Jing uses density functional theory to study how sulfoxonium ylides form from S-oxides, extending the chemistry of N-oxides.",
+   "email": "zhangj11@duq.edu",
+   "joining": "",
+   "joinyear": "",
+   "degree": "",
+   "year": "",
+   "now": "",
+   "base": {
+    "bio": "Jing earned a bachelor's degree from Xi'an Jiaotong University, working with Dr. Yang Sun on chiral manganese catalysts for asymmetric epoxidation, and a master's degree from the Hong Kong University of Science and Technology. Jing joined the Department of Chemistry and Biochemistry at Duquesne University in 2024.\n\nIn the Evanseck group, Jing uses density functional theory to study how sulfoxonium ylides form from S-oxides, extending the chemistry of N-oxides.",
+    "email": "zhangj11@duq.edu"
+   }
+  },
+  {
+   "name": "Sean Boyle",
+   "bio": "Sean is a junior Biochemistry major at Duquesne University and joined the Evanseck Lab in January 2026 for his first research experience. His research focuses on the HIV-1 dimerization initiation site (DIS), where he uses molecular dynamics and Nudged Elastic Band simulations to investigate the role of Mg²⁺ ions in the unfolding of the DIS hairpin. This work aims to identify a preliminary mechanism for the transition from the RNA kissing complex to the extended duplex structure.\n\nSean is particularly interested in using computational methods to generate new insights into HIV structure and dynamics that may ultimately inform pharmaceutical drug design. Following graduation, he plans to attend medical school and pursue a career in medicine.",
+   "email": "boyles3@duq.edu",
+   "joining": "",
+   "joinyear": "",
+   "degree": "",
+   "year": "",
+   "now": "",
+   "base": {
+    "bio": "Sean is a junior Biochemistry major at Duquesne University and joined the Evanseck Lab in January 2026 for his first research experience. His research focuses on the HIV-1 dimerization initiation site (DIS), where he uses molecular dynamics and Nudged Elastic Band simulations to investigate the role of Mg²⁺ ions in the unfolding of the DIS hairpin. This work aims to identify a preliminary mechanism for the transition from the RNA kissing complex to the extended duplex structure.\n\nSean is particularly interested in using computational methods to generate new insights into HIV structure and dynamics that may ultimately inform pharmaceutical drug design. Following graduation, he plans to attend medical school and pursue a career in medicine.",
+    "email": "boyles3@duq.edu"
+   }
+  },
+  {
+   "name": "Brooke Soike",
+   "bio": "Brooke Soike is a senior in the Duquesne University Honors College, where she studies Chemistry with a minor in Mathematics. She joined the Evanseck Research Group in March 2024. Alongside her research, Brooke is interested in the ethics of computational modeling and how bias in training data shapes who benefits from new methods. She explored this question as a Grefenstette Center Student Fellow, studying how AI drug design models trained mainly on one viral subtype may underserve critical populations where other subtypes are most common.\n\nIn the Evanseck Research Group, Brooke uses targeted and unbiased molecular dynamics simulations to study how the ionic environment influences the structure and stability of viral RNA across subtypes. Her work focuses on identifying non-canonical interactions that stabilize RNA structure.",
+   "email": "soikeb@duq.edu",
+   "joining": "",
+   "joinyear": "",
+   "degree": "",
+   "year": "",
+   "now": "",
+   "base": {
+    "bio": "Brooke Soike is a senior in the Duquesne University Honors College, where she studies Chemistry with a minor in Mathematics. She joined the Evanseck Research Group in March 2024. Alongside her research, Brooke is interested in the ethics of computational modeling and how bias in training data shapes who benefits from new methods. She explored this question as a Grefenstette Center Student Fellow, studying how AI drug design models trained mainly on one viral subtype may underserve critical populations where other subtypes are most common.\n\nIn the Evanseck Research Group, Brooke uses targeted and unbiased molecular dynamics simulations to study how the ionic environment influences the structure and stability of viral RNA across subtypes. Her work focuses on identifying non-canonical interactions that stabilize RNA structure.",
+    "email": "soikeb@duq.edu"
+   }
+  }
+ ],
+ "members": [
+  {
+   "name": "Joseph A. Makowski",
+   "now": "Seeking postdoctoral opportunities",
+   "story": "",
+   "website": "",
+   "base": {
+    "now": "Seeking postdoctoral opportunities",
+    "story": "",
+    "website": ""
+   }
+  },
+  {
+   "name": "Adam Kensinger",
+   "now": "Scientist, GlaxoSmithKline, Collegeville, PA",
+   "story": "",
+   "website": "",
+   "base": {
+    "now": "Scientist, GlaxoSmithKline, Collegeville, PA",
+    "story": "",
+    "website": ""
+   }
+  },
+  {
+   "name": "Kendy Guarinoni",
+   "now": "Account Executive, LifeSci Communications, New York, NY",
+   "story": "",
+   "website": "",
+   "base": {
+    "now": "Account Executive, LifeSci Communications, New York, NY",
+    "story": "",
+    "website": ""
+   }
+  },
+  {
+   "name": "Anna Witte",
+   "now": "Chemical Engineering, Carnegie Mellon University",
+   "story": "",
+   "website": "",
+   "base": {
+    "now": "Chemical Engineering, Carnegie Mellon University",
+    "story": "",
+    "website": ""
+   }
+  },
+  {
+   "name": "Lindsay Moskal",
+   "now": "Research and Development Analyst, Vesuvius USA",
+   "story": "Lindsay received the Departmental General Excellence Award, the highest award given to a graduating senior in the Department. She was a Barry Goldwater Scholar, a Clare Boothe Luce Fellow, and a Deverse Scholar. Lindsay joined Vesuvius Incorporated USA as a Research and Development Analyst.",
+   "website": "",
+   "base": {
+    "now": "Research and Development Analyst, Vesuvius USA",
+    "story": "Lindsay received the Departmental General Excellence Award, the highest award given to a graduating senior in the Department. She was a Barry Goldwater Scholar, a Clare Boothe Luce Fellow, and a Deverse Scholar. Lindsay joined Vesuvius Incorporated USA as a Research and Development Analyst.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Angel Tamez",
+   "now": "Software Developer, Accendero Software, Austin, TX",
+   "story": "",
+   "website": "",
+   "base": {
+    "now": "Software Developer, Accendero Software, Austin, TX",
+    "story": "",
+    "website": ""
+   }
+  },
+  {
+   "name": "Kezia Jemison",
+   "now": "Graduate student, University of California, San Diego",
+   "story": "Kezia joined the ACS Scholars Program and is a graduate student at the University of California, San Diego.",
+   "website": "",
+   "base": {
+    "now": "Graduate student, University of California, San Diego",
+    "story": "Kezia joined the ACS Scholars Program and is a graduate student at the University of California, San Diego.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Mark Recznik",
+   "now": "Visiting Laboratory Instructor, University of Pittsburgh",
+   "story": "Mark is currently a visiting laboratory instructor at the University of Pittsburgh and is seeking a position in scientific writing.",
+   "website": "",
+   "base": {
+    "now": "Visiting Laboratory Instructor, University of Pittsburgh",
+    "story": "Mark is currently a visiting laboratory instructor at the University of Pittsburgh and is seeking a position in scientific writing.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Elisabeth Latawiec",
+   "now": "Chemistry Ph.D. program, Northwestern University",
+   "story": "Elisabeth received the Bayer School General Excellence Award (Commencement Speaker), the highest award given to a graduating senior in the School. She was a Barry Goldwater Scholar and a Deverse Scholar. Elisabeth joined the Chemistry Ph.D. program at Northwestern University.",
+   "website": "",
+   "base": {
+    "now": "Chemistry Ph.D. program, Northwestern University",
+    "story": "Elisabeth received the Bayer School General Excellence Award (Commencement Speaker), the highest award given to a graduating senior in the School. She was a Barry Goldwater Scholar and a Deverse Scholar. Elisabeth joined the Chemistry Ph.D. program at Northwestern University.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Brandon Vernier",
+   "now": "Assistant Professor of Chemistry, Bethune-Cookman University",
+   "story": "Brandon was a postdoctoral fellow with Prof. Ralph A. Wheeler at Northern Illinois University. He is now an Assistant Professor of Chemistry at Bethune-Cookman University in Daytona Beach, FL.",
+   "website": "",
+   "base": {
+    "now": "Assistant Professor of Chemistry, Bethune-Cookman University",
+    "story": "Brandon was a postdoctoral fellow with Prof. Ralph A. Wheeler at Northern Illinois University. He is now an Assistant Professor of Chemistry at Bethune-Cookman University in Daytona Beach, FL.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Gabrielle Pros",
+   "now": "Bureau of Engraving & Printing, Washington, D.C.",
+   "story": "Dr. Evanseck mentored Gabby and finalized the last year of her dissertation work. Gabby was first a Research Chemist III at Peration Inc. in Pittsburgh, PA, and is now employed at the Bureau of Engraving & Printing (BEP) in Washington, D.C.",
+   "website": "",
+   "base": {
+    "now": "Bureau of Engraving & Printing, Washington, D.C.",
+    "story": "Dr. Evanseck mentored Gabby and finalized the last year of her dissertation work. Gabby was first a Research Chemist III at Peration Inc. in Pittsburgh, PA, and is now employed at the Bureau of Engraving & Printing (BEP) in Washington, D.C.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Erin E. Castele",
+   "now": "Engineer I, Celadyne Technologies, Chicago, IL",
+   "story": "Erin was a Crable Scholar. She graduated from the Chemical Engineering program at Northwestern University in 2019 and is now an Engineer I at Celadyne Technologies in Chicago, IL.",
+   "website": "",
+   "base": {
+    "now": "Engineer I, Celadyne Technologies, Chicago, IL",
+    "story": "Erin was a Crable Scholar. She graduated from the Chemical Engineering program at Northwestern University in 2019 and is now an Engineer I at Celadyne Technologies in Chicago, IL.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Laura Andreola",
+   "now": "Chemistry Ph.D. program, University of Georgia",
+   "story": "Laura was a Deverse Scholar. She is in the Chemistry Ph.D. program at the University of Georgia with Prof. Fritz Schaefer.",
+   "website": "",
+   "base": {
+    "now": "Chemistry Ph.D. program, University of Georgia",
+    "story": "Laura was a Deverse Scholar. She is in the Chemistry Ph.D. program at the University of Georgia with Prof. Fritz Schaefer.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Ayan Ahmed",
+   "now": "Medical school, Temple University",
+   "story": "Ayan received an honorable mention for the Barry Goldwater Scholarship and was a Deverse Scholar. He is in medical school at Temple University.",
+   "website": "",
+   "base": {
+    "now": "Medical school, Temple University",
+    "story": "Ayan received an honorable mention for the Barry Goldwater Scholarship and was a Deverse Scholar. He is in medical school at Temple University.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Elise Jesikiewicz",
+   "now": "Litigation Paralegal, Schiffman Firm, LLC, Pittsburgh, PA",
+   "story": "",
+   "website": "",
+   "base": {
+    "now": "Litigation Paralegal, Schiffman Firm, LLC, Pittsburgh, PA",
+    "story": "",
+    "website": ""
+   }
+  },
+  {
+   "name": "Sadie Klena (Clifford)",
+   "now": "Mary Washington Healthcare",
+   "story": "",
+   "website": "",
+   "base": {
+    "now": "Mary Washington Healthcare",
+    "story": "",
+    "website": ""
+   }
+  },
+  {
+   "name": "Sarah Kochanek",
+   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
+   "story": "Sarah was a Barry Goldwater Scholar and a Deverse Scholar. She earned her Ph.D. at the University of California, San Diego in 2019 and is now Investigator II at the Novartis Institutes for BioMedical Research (NIBR) in San Francisco, CA.",
+   "website": "",
+   "base": {
+    "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
+    "story": "Sarah was a Barry Goldwater Scholar and a Deverse Scholar. She earned her Ph.D. at the University of California, San Diego in 2019 and is now Investigator II at the Novartis Institutes for BioMedical Research (NIBR) in San Francisco, CA.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Traci Clymer",
+   "now": "Computational Chemist, POLARISqb, Pittsburgh, PA",
+   "story": "Traci was a postdoctoral fellow with Prof. Jacob Kostal at George Washington University. She is now a Computational Chemist at POLARISqb in Pittsburgh, PA.",
+   "website": "",
+   "base": {
+    "now": "Computational Chemist, POLARISqb, Pittsburgh, PA",
+    "story": "Traci was a postdoctoral fellow with Prof. Jacob Kostal at George Washington University. She is now a Computational Chemist at POLARISqb in Pittsburgh, PA.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Jean C. Summerton",
+   "now": "Research Scientist, Gene Tools LLC, Corvallis, OR",
+   "story": "",
+   "website": "",
+   "base": {
+    "now": "Research Scientist, Gene Tools LLC, Corvallis, OR",
+    "story": "",
+    "website": ""
+   }
+  },
+  {
+   "name": "Sebastien Hebert",
+   "now": "Postdoctoral fellow, Rowan University",
+   "story": "Sebastien received his Ph.D. from Wayne State University in 2020 and is now a postdoctoral fellow at Rowan University in Philadelphia, Pennsylvania.",
+   "website": "",
+   "base": {
+    "now": "Postdoctoral fellow, Rowan University",
+    "story": "Sebastien received his Ph.D. from Wayne State University in 2020 and is now a postdoctoral fellow at Rowan University in Philadelphia, Pennsylvania.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Venkata Saichand Pakkala",
+   "now": "Director of AI & Machine Learning, Samsung, Dallas–Fort Worth, TX",
+   "story": "Sai was a staff scientist at Lockheed Martin. He is now Director of Artificial Intelligence & Machine Learning at Samsung in Dallas–Fort Worth, Texas.",
+   "website": "",
+   "base": {
+    "now": "Director of AI & Machine Learning, Samsung, Dallas–Fort Worth, TX",
+    "story": "Sai was a staff scientist at Lockheed Martin. He is now Director of Artificial Intelligence & Machine Learning at Samsung in Dallas–Fort Worth, Texas.",
+    "website": ""
+   }
+  },
+  {
+   "name": "John Matthis",
+   "now": "Business Development Manager, Calgon Carbon Corporation, Canonsburg, PA",
+   "story": "John received his MBA from the Katz School of Business and an M.S.Eng. from the Swanson School of Engineering at the University of Pittsburgh. He is currently the Business Development Manager at Calgon Carbon Corporation in Canonsburg, Pennsylvania.",
+   "website": "",
+   "base": {
+    "now": "Business Development Manager, Calgon Carbon Corporation, Canonsburg, PA",
+    "story": "John received his MBA from the Katz School of Business and an M.S.Eng. from the Swanson School of Engineering at the University of Pittsburgh. He is currently the Business Development Manager at Calgon Carbon Corporation in Canonsburg, Pennsylvania.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Laura Gable",
+   "now": "QA Associate, Krystal Biotech, Pittsburgh, PA",
+   "story": "Laura worked at UPMC and is now a QA Associate at Krystal Biotech, Inc. in Pittsburgh, Pennsylvania.",
+   "website": "",
+   "base": {
+    "now": "QA Associate, Krystal Biotech, Pittsburgh, PA",
+    "story": "Laura worked at UPMC and is now a QA Associate at Krystal Biotech, Inc. in Pittsburgh, Pennsylvania.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Kyle Reeping",
+   "now": "Scientist, Calgary, Alberta, Canada",
+   "story": "Kyle shared the Department's Senior Excellence Award for his thesis work and presentation. He worked in industry (PPG) for one year, then received a Ph.D. from Montana State University–Bozeman in 2016. Kyle was at the University of Calgary and is now a scientist in Calgary, Alberta, Canada.",
+   "website": "",
+   "base": {
+    "now": "Scientist, Calgary, Alberta, Canada",
+    "story": "Kyle shared the Department's Senior Excellence Award for his thesis work and presentation. He worked in industry (PPG) for one year, then received a Ph.D. from Montana State University–Bozeman in 2016. Kyle was at the University of Calgary and is now a scientist in Calgary, Alberta, Canada.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Josh Plumley",
+   "now": "Principal Software Engineer, RoadBotics, Cheswick, PA",
+   "story": "Josh was a postdoctoral fellow at CUNY Hunter College with Prof. Joe Dannenberg and later Senior Vice-President of Engineering at kWantera. He is now a Principal Software Engineer at RoadBotics in Cheswick, Pennsylvania.",
+   "website": "",
+   "base": {
+    "now": "Principal Software Engineer, RoadBotics, Cheswick, PA",
+    "story": "Josh was a postdoctoral fellow at CUNY Hunter College with Prof. Joe Dannenberg and later Senior Vice-President of Engineering at kWantera. He is now a Principal Software Engineer at RoadBotics in Cheswick, Pennsylvania.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Lauren M. Matoziuk",
+   "now": "Senior Scientist, Indigo, Portland, OR",
+   "story": "Lauren received the Bayer School General Excellence Award (Commencement Speaker), the highest award given to a graduating senior in the School, and was a Deverse Scholar. She completed her Ph.D. at Northwestern University in 2013 and was an NSF Postdoctoral Fellow at the University of Wisconsin. Lauren is now a Senior Scientist at Indigo in Portland, Oregon.",
+   "website": "",
+   "base": {
+    "now": "Senior Scientist, Indigo, Portland, OR",
+    "story": "Lauren received the Bayer School General Excellence Award (Commencement Speaker), the highest award given to a graduating senior in the School, and was a Deverse Scholar. She completed her Ph.D. at Northwestern University in 2013 and was an NSF Postdoctoral Fellow at the University of Wisconsin. Lauren is now a Senior Scientist at Indigo in Portland, Oregon.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Anne E. Loccisano",
+   "now": "Managing Scientist, Exponent, Alexandria, VA",
+   "story": "Anne was a postdoctoral fellow at the Hamner Institutes for the Health Sciences in Research Triangle Park, NC, and a chemist at R. J. Reynolds. She is now a Managing Scientist at Exponent in Alexandria, Virginia.",
+   "website": "",
+   "base": {
+    "now": "Managing Scientist, Exponent, Alexandria, VA",
+    "story": "Anne was a postdoctoral fellow at the Hamner Institutes for the Health Sciences in Research Triangle Park, NC, and a chemist at R. J. Reynolds. She is now a Managing Scientist at Exponent in Alexandria, Virginia.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Eliza A. Ruben",
+   "now": "Director, University of Oklahoma Protein Core Facility",
+   "story": "Eliza completed a postdoctoral position at Stanford University with Prof. Daniel Herschlag. She is now the Director of the University of Oklahoma Protein Core Facility.",
+   "website": "",
+   "base": {
+    "now": "Director, University of Oklahoma Protein Core Facility",
+    "story": "Eliza completed a postdoctoral position at Stanford University with Prof. Daniel Herschlag. She is now the Director of the University of Oklahoma Protein Core Facility.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Melinda Harrison",
+   "now": "Professor of Chemistry, Cabrini College, Radnor, PA",
+   "story": "",
+   "website": "",
+   "base": {
+    "now": "Professor of Chemistry, Cabrini College, Radnor, PA",
+    "story": "",
+    "website": ""
+   }
+  },
+  {
+   "name": "Edward G. Franklin",
+   "now": "Chromatography Applications Scientist, Regis Technologies, Chicago, IL",
+   "story": "Ed received the Bayer School General Excellence Award (Commencement Speaker), the highest award given to a graduating senior in the School. He completed his Ph.D. in analytical chemistry at the University of North Carolina, Chapel Hill, and is now a Chromatography Applications Scientist at Regis Technologies in Chicago, IL.",
+   "website": "",
+   "base": {
+    "now": "Chromatography Applications Scientist, Regis Technologies, Chicago, IL",
+    "story": "Ed received the Bayer School General Excellence Award (Commencement Speaker), the highest award given to a graduating senior in the School. He completed his Ph.D. in analytical chemistry at the University of North Carolina, Chapel Hill, and is now a Chromatography Applications Scientist at Regis Technologies in Chicago, IL.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Ryan Newton",
+   "now": "Director of Safety and Employee Development, Campbell Transportation Company",
+   "story": "Ryan first took a teaching position at the Ellis School in Pittsburgh, PA. He is now Director of Safety and Employee Development at Campbell Transportation Company, Inc.",
+   "website": "",
+   "base": {
+    "now": "Director of Safety and Employee Development, Campbell Transportation Company",
+    "story": "Ryan first took a teaching position at the Ellis School in Pittsburgh, PA. He is now Director of Safety and Employee Development at Campbell Transportation Company, Inc.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Stephen A. Arnstein",
+   "now": "Chemist, Centers for Disease Control and Prevention",
+   "story": "Stephen received a Presidential Fellowship to join the Chemistry Ph.D. program at Georgia Tech with Prof. C. David Sherrill. He is currently a chemist at the Centers for Disease Control and Prevention.",
+   "website": "",
+   "base": {
+    "now": "Chemist, Centers for Disease Control and Prevention",
+    "story": "Stephen received a Presidential Fellowship to join the Chemistry Ph.D. program at Georgia Tech with Prof. C. David Sherrill. He is currently a chemist at the Centers for Disease Control and Prevention.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Jason DeChancie",
+   "now": "Principal/Director, Booz Allen Hamilton, Washington, DC",
+   "story": "Jason received Bayer School Summer Research Fellowships in 2001 and 2002 and was an NSF-REU participant at UCLA in 2002. He co-authored two peer-reviewed papers with Dr. Evanseck, in the Journal of the American Chemical Society and the Journal of Molecular Graphics and Modelling. Jason received his Ph.D. at UCLA with Prof. Kendall N. Houk in 2010, did a short postdoc at the University of Pittsburgh, and worked as a consultant for the DoD. He is now Principal/Director for Business Development and Solutioning in the Booz Allen Hamilton Strategic Innovation Group, Washington, DC.",
+   "website": "",
+   "base": {
+    "now": "Principal/Director, Booz Allen Hamilton, Washington, DC",
+    "story": "Jason received Bayer School Summer Research Fellowships in 2001 and 2002 and was an NSF-REU participant at UCLA in 2002. He co-authored two peer-reviewed papers with Dr. Evanseck, in the Journal of the American Chemical Society and the Journal of Molecular Graphics and Modelling. Jason received his Ph.D. at UCLA with Prof. Kendall N. Houk in 2010, did a short postdoc at the University of Pittsburgh, and worked as a consultant for the DoD. He is now Principal/Director for Business Development and Solutioning in the Booz Allen Hamilton Strategic Innovation Group, Washington, DC.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Orlando Acevedo",
+   "now": "Professor, University of Miami",
+   "story": "Orlando was a postdoctoral fellow at Yale University with Prof. William L. Jorgensen. He started his academic career at Auburn University and is now a Professor at the University of Miami.",
+   "website": "",
+   "base": {
+    "now": "Professor, University of Miami",
+    "story": "Orlando was a postdoctoral fellow at Yale University with Prof. William L. Jorgensen. He started his academic career at Auburn University and is now a Professor at the University of Miami.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Alba Macias",
+   "now": "Director, Drug Design, Exscientia, Miami, FL",
+   "story": "Alba started as a postdoctoral fellow at the University of Maryland, Baltimore, with Prof. Alex MacKerell, and was a senior scientist at Vernalis Pharmaceuticals in Cambridge, England. She is now Director, Drug Design at Exscientia in Miami, Florida.",
+   "website": "",
+   "base": {
+    "now": "Director, Drug Design, Exscientia, Miami, FL",
+    "story": "Alba started as a postdoctoral fellow at the University of Maryland, Baltimore, with Prof. Alex MacKerell, and was a senior scientist at Vernalis Pharmaceuticals in Cambridge, England. She is now Director, Drug Design at Exscientia in Miami, Florida.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Joseph E. Norton",
+   "now": "Director of Offering Development and Advanced Analytics, LMI, Tysons, VA",
+   "story": "Joe received a 1999 UM Honors Scholarship and a 1999 Arts and Sciences Academic Fellowship, and was a Goldwater Scholar. He co-authored a paper in the Journal of the American Chemical Society with Dr. Evanseck. Joe finished his Ph.D. at UCLA with Prof. Kendall N. Houk in 2006 and was a postdoctoral fellow at Georgia Tech. He is now Director of Offering Development and Advanced Analytics at LMI, a management consulting firm in Tysons, VA.",
+   "website": "",
+   "base": {
+    "now": "Director of Offering Development and Advanced Analytics, LMI, Tysons, VA",
+    "story": "Joe received a 1999 UM Honors Scholarship and a 1999 Arts and Sciences Academic Fellowship, and was a Goldwater Scholar. He co-authored a paper in the Journal of the American Chemical Society with Dr. Evanseck. Joe finished his Ph.D. at UCLA with Prof. Kendall N. Houk in 2006 and was a postdoctoral fellow at Georgia Tech. He is now Director of Offering Development and Advanced Analytics at LMI, a management consulting firm in Tysons, VA.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Michael Gomez",
+   "now": "Surgeon, Jackson Memorial, Miami, FL",
+   "story": "Michael earned his M.D. at Tulane (2006) and completed residency at SW Texas Medical School. He is a surgeon at Jackson Memorial in Miami, FL.",
+   "website": "",
+   "base": {
+    "now": "Surgeon, Jackson Memorial, Miami, FL",
+    "story": "Michael earned his M.D. at Tulane (2006) and completed residency at SW Texas Medical School. He is a surgeon at Jackson Memorial in Miami, FL.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Sue Kong",
+   "now": "National Institutes of Health",
+   "story": "Sue took a postdoctoral position at the University of Cincinnati working in bioinformatics with Prof. Jim Ball. She is employed at the National Institutes of Health.",
+   "website": "",
+   "base": {
+    "now": "National Institutes of Health",
+    "story": "Sue took a postdoctoral position at the University of Cincinnati working in bioinformatics with Prof. Jim Ball. She is employed at the National Institutes of Health.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Thomas Patrick Jensen",
+   "now": "Physician, Person Family Medical Center, Roxboro, NC",
+   "story": "Thomas earned his M.D. at East Tennessee State University (2006) and completed a residency in psychiatry at Duke University. He is a physician at Person Family Medical Center in Roxboro, NC.",
+   "website": "",
+   "base": {
+    "now": "Physician, Person Family Medical Center, Roxboro, NC",
+    "story": "Thomas earned his M.D. at East Tennessee State University (2006) and completed a residency in psychiatry at Duke University. He is a physician at Person Family Medical Center in Roxboro, NC.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Andrew Nelson",
+   "now": "M.D./Ph.D., Johns Hopkins University",
+   "story": "Andrew was a Goldwater Scholar and a UM Honors Scholarship recipient. He completed his Ph.D./M.D. at Johns Hopkins University.",
+   "website": "",
+   "base": {
+    "now": "M.D./Ph.D., Johns Hopkins University",
+    "story": "Andrew was a Goldwater Scholar and a UM Honors Scholarship recipient. He completed his Ph.D./M.D. at Johns Hopkins University.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Brita Schulze-Fiehn",
+   "now": "Head of Pharmaceutical Development and Drug Supply, 4SC AG, Germany",
+   "story": "",
+   "website": "",
+   "base": {
+    "now": "Head of Pharmaceutical Development and Drug Supply, 4SC AG, Germany",
+    "story": "",
+    "website": ""
+   }
+  },
+  {
+   "name": "Ian Thorpe",
+   "now": "Scientific Review Officer, National Institutes of Health",
+   "story": "Ian was a 1998 UM Arts and Sciences Minority Fellow. He received his Ph.D. from the Scripps Research Institute with Prof. Charles Brooks III and was an Assistant Professor at the University of Maryland, Baltimore County. Ian is now a Scientific Review Officer at the National Institutes of Health.",
+   "website": "",
+   "base": {
+    "now": "Scientific Review Officer, National Institutes of Health",
+    "story": "Ian was a 1998 UM Arts and Sciences Minority Fellow. He received his Ph.D. from the Scripps Research Institute with Prof. Charles Brooks III and was an Assistant Professor at the University of Maryland, Baltimore County. Ian is now a Scientific Review Officer at the National Institutes of Health.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Carlos F. López",
+   "now": "Associate Professor, Vanderbilt University School of Medicine",
+   "story": "Carlos was a 1997 UM Arts and Sciences Minority Fellow. He defended his Ph.D. in 2004 at the University of Pennsylvania with Prof. Michael Klein, was a postdoctoral fellow at the University of Texas at Austin with Prof. Peter Rossky, and then at Harvard Medical School. Carlos is now an Associate Professor of Cancer Biology and of Bioengineering in the Department of Cancer Biology and Center for Quantitative Sciences at the Vanderbilt University School of Medicine.",
+   "website": "",
+   "base": {
+    "now": "Associate Professor, Vanderbilt University School of Medicine",
+    "story": "Carlos was a 1997 UM Arts and Sciences Minority Fellow. He defended his Ph.D. in 2004 at the University of Pennsylvania with Prof. Michael Klein, was a postdoctoral fellow at the University of Texas at Austin with Prof. Peter Rossky, and then at Harvard Medical School. Carlos is now an Associate Professor of Cancer Biology and of Bioengineering in the Department of Cancer Biology and Center for Quantitative Sciences at the Vanderbilt University School of Medicine.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Kayvan Armini",
+   "now": "Cardiologist, Pembroke Pines, FL",
+   "story": "Kayvan earned his M.D. at Nova Southeastern and completed residencies at Central Florida and USC. He is a cardiologist in Pembroke Pines, FL.",
+   "website": "",
+   "base": {
+    "now": "Cardiologist, Pembroke Pines, FL",
+    "story": "Kayvan earned his M.D. at Nova Southeastern and completed residencies at Central Florida and USC. He is a cardiologist in Pembroke Pines, FL.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Emilio Cordova",
+   "now": "Chief Executive Officer, SAMDI Tech, Inc.",
+   "story": "",
+   "website": "",
+   "base": {
+    "now": "Chief Executive Officer, SAMDI Tech, Inc.",
+    "story": "",
+    "website": ""
+   }
+  },
+  {
+   "name": "Pablo Davidov",
+   "now": "Director of Sales and TikTok Ads, The Influencer Marketing Factory, Fort Lauderdale, FL",
+   "story": "Pablo was a 1996 UM Arts and Sciences Minority Fellow and co-authored two peer-reviewed papers with Dr. Evanseck, in the Journal of Organic Chemistry and the Journal of Physical Organic Chemistry. He received his Ph.D. from UCLA with Prof. Michael Jung in 2001 and was a postdoctoral fellow with Prof. Peter Dervan at Caltech. Pablo is now Director of Sales and TikTok Ads at The Influencer Marketing Factory in Fort Lauderdale, FL.",
+   "website": "",
+   "base": {
+    "now": "Director of Sales and TikTok Ads, The Influencer Marketing Factory, Fort Lauderdale, FL",
+    "story": "Pablo was a 1996 UM Arts and Sciences Minority Fellow and co-authored two peer-reviewed papers with Dr. Evanseck, in the Journal of Organic Chemistry and the Journal of Physical Organic Chemistry. He received his Ph.D. from UCLA with Prof. Michael Jung in 2001 and was a postdoctoral fellow with Prof. Peter Dervan at Caltech. Pablo is now Director of Sales and TikTok Ads at The Influencer Marketing Factory in Fort Lauderdale, FL.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Rene Castro",
+   "now": "Director of Business Development, Harvard University",
+   "story": "Rene was a postdoctoral fellow at the Scripps Research Institute in San Diego with Prof. Dale Boger. He is now Director of Business Development at Harvard University.",
+   "website": "",
+   "base": {
+    "now": "Director of Business Development, Harvard University",
+    "story": "Rene was a postdoctoral fellow at the Scripps Research Institute in San Diego with Prof. Dale Boger. He is now Director of Business Development at Harvard University.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Matt Repasky",
+   "now": "Vice President, Life Sciences Products, Schrödinger, Beaverton, OR",
+   "story": "Matt received the 1995 UM Honors Scholarship and co-authored a book chapter with Dr. Evanseck. He earned his Ph.D. at Yale in 2002 with Prof. William L. Jorgensen and is now Vice President, Life Sciences Products at Schrödinger in Beaverton, Oregon.",
+   "website": "",
+   "base": {
+    "now": "Vice President, Life Sciences Products, Schrödinger, Beaverton, OR",
+    "story": "Matt received the 1995 UM Honors Scholarship and co-authored a book chapter with Dr. Evanseck. He earned his Ph.D. at Yale in 2002 with Prof. William L. Jorgensen and is now Vice President, Life Sciences Products at Schrödinger in Beaverton, Oregon.",
+    "website": ""
+   }
+  },
+  {
+   "name": "Miriam Richardson",
+   "now": "Industrial chemist, Boston",
+   "story": "Mimi was a 1995 UM Arts and Sciences Minority Fellow. She received her master's degree at Yale University and is now an industrial chemist in Boston.",
+   "website": "",
+   "base": {
+    "now": "Industrial chemist, Boston",
+    "story": "Mimi was a 1995 UM Arts and Sciences Minority Fellow. She received her master's degree at Yale University and is now an industrial chemist in Boston.",
+    "website": ""
+   }
+  }
+ ],
+ "collaborators": [
+  {
+   "show": "Yes",
+   "area": "Biophysical Chemistry",
+   "name": "Mihaela-Rita Mihailescu",
+   "affiliation": "Duquesne University",
+   "url": "https://duq.edu/faculty-and-staff/rita-mihailescu.php",
+   "base": {
+    "rna": {
+     "name": "Mihaela-Rita Mihailescu",
+     "affiliation": "Duquesne University",
+     "url": "https://duq.edu/faculty-and-staff/rita-mihailescu.php",
+     "source": "hand",
+     "show": "Yes"
+    }
+   }
+  },
+  {
+   "show": "Yes",
+   "area": "Biophysical Chemistry",
+   "name": "Erik D. Holmstrom",
+   "affiliation": "University of Kansas",
+   "url": "",
+   "base": {
+    "rna": {
+     "name": "Erik D. Holmstrom",
+     "affiliation": "University of Kansas",
+     "url": "",
+     "source": "hand",
+     "show": "Yes"
+    }
+   }
+  },
+  {
+   "show": "Yes",
+   "area": "Biophysical Chemistry",
+   "name": "Patrick E. Lackey",
+   "affiliation": "Westminster College - Pennsylvania",
+   "url": "https://orcid.org/0000-0003-2528-1147",
+   "base": {
+    "rna": {
+     "name": "Patrick E. Lackey",
+     "affiliation": "Westminster College - Pennsylvania",
+     "url": "https://orcid.org/0000-0003-2528-1147",
+     "source": "auto",
+     "show": "Yes"
+    }
+   }
+  },
+  {
+   "show": "Yes",
+   "area": "Biophysical Chemistry",
+   "name": "Harald Schwalbe",
+   "affiliation": "Goethe University Frankfurt",
+   "url": "https://orcid.org/0000-0001-5693-7909",
+   "base": {
+    "rna": {
+     "name": "Harald Schwalbe",
+     "affiliation": "Goethe University Frankfurt",
+     "url": "https://orcid.org/0000-0001-5693-7909",
+     "source": "auto",
+     "show": "Yes"
+    }
+   }
+  },
+  {
+   "show": "Yes",
+   "area": "Biophysical Chemistry",
+   "name": "Andreas Oxenfarth",
+   "affiliation": "Goethe University Frankfurt",
+   "url": "https://orcid.org/0000-0001-6859-6849",
+   "base": {
+    "rna": {
+     "name": "Andreas Oxenfarth",
+     "affiliation": "Goethe University Frankfurt",
+     "url": "https://orcid.org/0000-0001-6859-6849",
+     "source": "auto",
+     "show": "Yes"
+    }
+   }
+  },
+  {
+   "show": "Yes",
+   "area": "Biophysical Chemistry",
+   "name": "Anna Wacker",
+   "affiliation": "Goethe University Frankfurt",
+   "url": "https://orcid.org/0000-0001-5892-5661",
+   "base": {
+    "rna": {
+     "name": "Anna Wacker",
+     "affiliation": "Goethe University Frankfurt",
+     "url": "https://orcid.org/0000-0001-5892-5661",
+     "source": "auto",
+     "show": "Yes"
+    }
+   }
+  },
+  {
+   "show": "Yes",
+   "area": "Biophysical Chemistry",
+   "name": "Hendrik R. A. Jonker",
+   "affiliation": "Goethe University Frankfurt",
+   "url": "https://orcid.org/0000-0002-5582-3931",
+   "base": {
+    "rna": {
+     "name": "Hendrik R. A. Jonker",
+     "affiliation": "Goethe University Frankfurt",
+     "url": "https://orcid.org/0000-0002-5582-3931",
+     "source": "auto",
+     "show": "Yes"
+    }
+   }
+  },
+  {
+   "show": "No",
+   "area": "Biophysical Chemistry",
+   "name": "Caylee L. Cunningham",
+   "affiliation": "Duquesne University",
+   "url": "https://orcid.org/0000-0003-2716-4892",
+   "base": {}
+  },
+  {
+   "show": "No",
+   "area": "Biophysical Chemistry",
+   "name": "Caleb James Frye",
+   "affiliation": "Duquesne University",
+   "url": "https://orcid.org/0000-0003-1301-2695",
+   "base": {}
+  },
+  {
+   "show": "No",
+   "area": "Biophysical Chemistry",
+   "name": "Morgan Shine",
+   "affiliation": "Yale University",
+   "url": "https://orcid.org/0000-0002-8307-4210",
+   "base": {}
+  },
+  {
+   "show": "No",
+   "area": "Biophysical Chemistry",
+   "name": "Tobias Matzel",
+   "affiliation": "Goethe University Frankfurt",
+   "url": "https://orcid.org/0009-0008-6024-4062",
+   "base": {}
+  },
+  {
+   "show": "No",
+   "area": "Biophysical Chemistry",
+   "name": "Christian Paolo Richter",
+   "affiliation": "Goethe University Frankfurt",
+   "url": "https://orcid.org/0000-0002-5420-2826",
+   "base": {}
+  },
+  {
+   "show": "No",
+   "area": "Biophysical Chemistry",
+   "name": "Sarah Elizabeth Harris",
+   "affiliation": "Campbell University",
+   "url": "https://orcid.org/0000-0002-4807-2578",
+   "base": {}
+  },
+  {
+   "show": "No",
+   "area": "Biophysical Chemistry",
+   "name": "John P. Marino",
+   "affiliation": "National Institute of Standards and Technology",
+   "url": "https://orcid.org/0000-0002-6860-5853",
+   "base": {}
+  },
+  {
+   "show": "No",
+   "area": "Biophysical Chemistry",
+   "name": "Robert G. Brinson",
+   "affiliation": "National Institute of Standards and Technology",
+   "url": "https://orcid.org/0000-0001-5424-990X",
+   "base": {}
+  },
+  {
+   "show": "Yes",
+   "area": "Organic Chemistry",
+   "name": "Thomas Montgomery",
+   "affiliation": "Duquesne University",
+   "url": "https://duq.edu/faculty-and-staff/thomas-montgomery.php",
+   "base": {
+    "organic": {
+     "name": "Thomas Montgomery",
+     "affiliation": "Duquesne University",
+     "url": "https://duq.edu/faculty-and-staff/thomas-montgomery.php",
+     "source": "hand",
+     "show": "Yes"
+    }
+   }
+  },
+  {
+   "show": "Yes",
+   "area": "Organic Chemistry",
+   "name": "Jeffrey J. Rohde",
+   "affiliation": "Franciscan University of Steubenville",
+   "url": "",
+   "base": {
+    "organic": {
+     "name": "Jeffrey J. Rohde",
+     "affiliation": "Franciscan University of Steubenville",
+     "url": "",
+     "source": "auto",
+     "show": "Yes"
+    }
+   }
+  },
+  {
+   "show": "Yes",
+   "area": "Organic Chemistry",
+   "name": "Douglas J. Fox",
+   "affiliation": "Gaussian, Inc. (United States)",
+   "url": "",
+   "base": {
+    "organic": {
+     "name": "Douglas J. Fox",
+     "affiliation": "Gaussian, Inc. (United States)",
+     "url": "",
+     "source": "auto",
+     "show": "Yes"
+    }
+   }
+  },
+  {
+   "show": "Yes",
+   "area": "Organic Chemistry",
+   "name": "Peng Liu",
+   "affiliation": "University of Pittsburgh",
+   "url": "https://orcid.org/0000-0002-8188-632X",
+   "base": {
+    "organic": {
+     "name": "Peng Liu",
+     "affiliation": "University of Pittsburgh",
+     "url": "https://orcid.org/0000-0002-8188-632X",
+     "source": "auto",
+     "show": "Yes"
+    }
+   }
+  },
+  {
+   "show": "No",
+   "area": "Organic Chemistry",
+   "name": "Paul A. Lummis",
+   "affiliation": "Duquesne University",
+   "url": "https://orcid.org/0000-0002-9212-3678",
+   "base": {}
+  }
+ ]
+}
