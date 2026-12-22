@@ -8,8 +8,6 @@ collaborators:
     url: https://duq.edu/faculty-and-staff/rita-mihailescu.php
   - name: Erik D. Holmstrom
     affiliation: University of Kansas
-  - name: Brandon Vernier
-    affiliation: Bethune-Cookman University
 
 # Picture for this topic's tile on the Home page.
 figure: images/research/s2m-kissing-acsphyschemau-2025.png

@@ -1312,13 +1312,16 @@ def media_html(items, slug):
 
 def topic_collaborators(m, slug, path):
     """Hand-added collaborators (topic.md, with their own links) first, then those found from the papers
-    (data/collaborators.json, linked to ORCID). Names listed under collaborators.hide in config never show."""
+    (data/collaborators.json, linked to ORCID). Former group members (content/people/alumni) and names listed under
+    collaborators.hide in config never show."""
     def k(name):
         w = re.sub(r"[^a-z ]", " ", unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode().lower()
                    .replace("-", " ")).split()
         return (w[-1], w[0][0]) if len(w) >= 2 else str(name).lower()
     cfg = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("collaborators", {})
     hidden = {k(n) for n in cfg.get("hide", [])}
+    for p, pm, _ in items("people/alumni"):              # former group members are never collaborators
+        hidden |= {k(n) for n in [pm.get("name")] + list(pm.get("published_as") or []) if n}
     out, seen = [], set()
     for c in m.get("collaborators") or []:
         if isinstance(c, dict) and c.get("name") and k(c["name"]) not in hidden:
