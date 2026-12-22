@@ -13,7 +13,7 @@ const SITE = 'https://evanseck.github.io/evanseck-lab-website/people-list.json';
 
 // tab -> headings: field of the website's list. "info" columns are only for reference and always follow the website.
 const TABS = {
-  current: { tab: 'Current members', cols: { 'Name': 'name' }, info: { 'Role now': 'role' } },
+  current: { tab: 'Current members', cols: { 'Name': 'name', 'Bio': 'bio', 'Email': 'email' }, info: { 'Role now': 'role' } },
   members: { tab: 'Former members',
              cols: { 'Name': 'name', 'Current position': 'now', 'More about them': 'story', 'Web link': 'website' },
              info: { 'Degree and year': 'degree' } },
@@ -46,6 +46,7 @@ function sync() {
 }
 
 function clean(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+function text(v) { return String(v == null ? '' : v).trim(); }          // keeps the paragraphs of a bio
 function same(a, b) { const f = v => (clean(v) === '-' ? '' : clean(v)); return f(a) === f(b); }
 function nameKey(v) {
   return clean(v).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
@@ -79,7 +80,7 @@ function syncTab(key, entries, last, next) {
       // Not in the sheet. Seen before means somebody deleted the row here on purpose: leave it out.
       // Collaborators set to No are not worth a new row.
       if (!before && e.show !== 'No') {
-        const line = head.map(h => (all[h] ? clean(e[all[h]]) : ''));
+        const line = head.map(h => (all[h] ? text(e[all[h]]) : ''));
         const range = sheet.getRange(end + 1, 1, 1, head.length);
         if (end > 1) sheet.getRange(end, 1, 1, head.length).copyTo(range, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
         range.setValues([line]);
@@ -93,7 +94,7 @@ function syncTab(key, entries, last, next) {
           const f = conf.cols[h];
           if (f === 'name' || f === 'area' || same(now[f], before[f])) return;
           const cell = sheet.getRange(row + 1, at(h) + 1);
-          if (same(cell.getValue(), before[f])) cell.setValue(now[f]);      // unchanged here: follow the website
+          if (same(cell.getValue(), before[f])) cell.setValue(text(e[f]));      // unchanged here: follow the website
         });
       }
       Object.keys(conf.info).forEach(h => {
@@ -101,7 +102,7 @@ function syncTab(key, entries, last, next) {
         if (v && clean(values[row][at(h)]) !== v) sheet.getRange(row + 1, at(h) + 1).setValue(v);
       });
     }
-    const text = JSON.stringify(now);
-    if (last[id] !== text) next[id] = text;
+    const state = JSON.stringify(now);
+    if (last[id] !== state) next[id] = state;
   });
 }
