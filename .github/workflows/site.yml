@@ -76,11 +76,10 @@ jobs:
         if: github.event_name != 'push'
         run: |
           python scripts/update_people_sheet.py
-          git add -N data 2>/dev/null || true
-          if ! git diff --quiet -- data/people_sheet.json; then
+          if [ -n "$(git status --porcelain -- data/people_sheet.json content/people)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
-            git add data/people_sheet.json
+            git add -A data content/people
             git commit -m "Automatic update: people and collaborators from the shared sheet"
             git pull --rebase --quiet && git push || echo "::warning::Could not save the sheet's copy; the next run will redo it."
           fi

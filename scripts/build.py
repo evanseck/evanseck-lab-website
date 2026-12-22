@@ -1310,80 +1310,129 @@ def media_html(items, slug):
             f'</figure>')
 
 
+# ---------- The shared sheet (Former members, Current members, Collaborators) ----------
+# scripts/update_people_sheet.py saves the sheet's cells in data/people_sheet.json, each with the value the
+# files here had when that cell was last changed ("base"). A cell wins while the file still has that value;
+# if the file was changed afterwards, the file wins. So the newest change wins, on either side.
+
 def people_sheet(tab):
-    """Rows of the group's shared sheet (data/people_sheet.json, saved by scripts/update_people_sheet.py)."""
     f = ROOT / "data" / "people_sheet.json"
     return json.loads(f.read_text(encoding="utf-8")).get(tab) or [] if f.exists() else []
 
 
+def one_line(text):
+    return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+def sheet_name(name):
+    return re.sub(r"[^a-z]+", " ", plain(name)).strip()
+
+
+def is_link(url):
+    return bool(re.match(r"(https?://|www\.)\S+$", str(url or "")))
+
+
+def member_values(m, b):
+    return {"now": one_line(m.get("now")), "story": one_line(b), "website": one_line(m.get("website"))}
+
+
 def apply_member_sheet(alumni):
-    """Former members' current position, story and link from the shared sheet, over their own files.
-    An empty cell changes nothing; a dash clears the entry."""
-    def norm(n):
-        return re.sub(r"[^a-z]+", " ", plain(n)).strip()
-    rows = {norm(r["name"]): r for r in people_sheet("members")}
+    """Former members with the sheet's newer entries. Empty cell: nothing changes; a dash clears the entry."""
+    rows = {sheet_name(r["name"]): r for r in people_sheet("members")}
     out = []
     for path, m, b in alumni:
-        r = rows.pop(norm(m["name"]), None)
-        if r:
-            m = dict(m)
-            for field in ("now", "website"):
-                v = r.get(field, "")
-                if v and (field == "now" or v == "-" or re.match(r"(https?://|www\.)\S+$", v)):
-                    m[field] = "" if v == "-" else v
-            if r.get("story"):
-                b = "" if r["story"] == "-" else html.escape(r["story"], quote=False)
+        m = dict(m)
+        if str(m.get("email", "")).lower().endswith("duq.edu"):
+            m.pop("email")                                 # university addresses stop working after graduation
+        r = rows.pop(sheet_name(m["name"]), None)
+        for field, here in member_values(m, b).items() if r else ():
+            v = one_line(r.get(field))
+            if not v or v == here or here != r.get("base", {}).get(field, here):
+                continue
+            if field == "website" and v != "-" and not is_link(v):
+                continue
+            if field == "story":
+                b = "" if v == "-" else html.escape(r["story"], quote=False)
+            else:
+                m[field] = "" if v == "-" else v
         out.append((path, m, b))
     for r in rows.values():
         warn(ROOT / "data" / "people_sheet.json", f"shared sheet: no former member called '{r['name']}'; check the spelling.")
     return out
 
 
-def topic_collaborators(m, slug, path):
-    """The shared sheet's choices first (Yes shows, No hides), then hand-added collaborators (topic.md, with their own links) first, then those found from the papers
-    (data/collaborators.json, linked to ORCID). Former group members (content/people/alumni) and names listed under
-    collaborators.hide in config never show."""
-    def k(name):
-        w = re.sub(r"[^a-z ]", " ", unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode().lower()
-                   .replace("-", " ")).split()
-        return (w[-1], w[0][0]) if len(w) >= 2 else str(name).lower()
+def collab_key(name):
+    w = re.sub(r"[^a-z ]", " ", unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode().lower()
+               .replace("-", " ")).split()
+    return f"{w[-1]} {w[0][0]}" if len(w) >= 2 else str(name).lower()
+
+
+def former_keys():
+    return {collab_key(n) for _, pm, _ in items("people/alumni")
+            for n in [pm.get("name")] + list(pm.get("published_as") or []) if n}
+
+
+def collaborators_here(m, slug):
+    """A topic's collaborators from the files: hand-added ones (topic.md) first, then those found from the papers
+    (data/collaborators.json, linked to ORCID). Names under collaborators.hide in config are marked No.
+    Former group members (content/people/alumni) are never collaborators."""
     cfg = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("collaborators", {})
-    hidden = {k(n) for n in cfg.get("hide", [])}
-    former = set()
-    for p, pm, _ in items("people/alumni"):              # former group members are never collaborators
-        former |= {k(n) for n in [pm.get("name")] + list(pm.get("published_as") or []) if n}
-    hidden |= former
-    out, seen = [], set()
-    for r in people_sheet("collaborators"):
-        area, title = r.get("area", "").lower(), str(m.get("title", "")).lower()
-        if area not in ("both", title) or k(r["name"]) in former:
-            continue
-        kk, link = k(r["name"]), r.get("url", "")
-        if kk in seen:
-            continue
-        if r.get("show", "").strip().lower() in ("no", "n", "false"):
-            hidden.add(kk)
-        else:
-            hidden.discard(kk); seen.add(kk)
-            out.append({"name": r["name"], "affiliation": r.get("affiliation", ""),
-                        "url": link if re.match(r"(https?://|www\.)\S+$", link) else ""})
-    for c in m.get("collaborators") or []:
-        if isinstance(c, dict) and c.get("name") and k(c["name"]) not in hidden | seen:
-            out.append(c); seen.add(k(c["name"]))
+    hide, former, out = {collab_key(n) for n in cfg.get("hide", [])}, former_keys(), {}
     f = ROOT / "data" / "collaborators.json"
     auto = json.loads(f.read_text(encoding="utf-8")).get("topics", {}).get(slug, []) if f.exists() else []
+    for c in m.get("collaborators") or []:
+        if isinstance(c, dict) and c.get("name"):
+            out[collab_key(c["name"])] = {"name": c["name"], "affiliation": one_line(c.get("affiliation")),
+                                          "url": one_line(c.get("url")), "source": "hand"}
     for c in auto:
-        kk = k(c.get("name", ""))
-        if kk in seen and c.get("orcid"):                 # listed by hand without a link: use their ORCID
-            for o in out:
-                if k(o["name"]) == kk and not o.get("url"):
-                    o["url"] = f"https://orcid.org/{c['orcid']}"
-        if not c.get("name") or kk in seen or kk in hidden:
+        if c.get("name"):
+            orcid = f"https://orcid.org/{c['orcid']}" if c.get("orcid") else ""
+            e = out.setdefault(collab_key(c["name"]), {"name": c["name"], "affiliation": one_line(c.get("institution")),
+                                                       "url": orcid, "source": "auto"})
+            e["url"] = e["url"] or orcid
+    for k, e in out.items():
+        e["show"] = "No" if k in hide else "Yes"
+    return {k: e for k, e in out.items() if k not in former}
+
+
+def topic_collaborators(m, slug, everyone=False):
+    """The files' collaborators with the shared sheet's newer choices. everyone: include those set to No."""
+    here, former, title = collaborators_here(m, slug), former_keys(), str(m.get("title", "")).lower()
+    out = {}
+    for r in people_sheet("collaborators"):
+        k = collab_key(r["name"])
+        if r.get("area", "").strip().lower() not in ("both", title) or k in former or k in out:
             continue
-        seen.add(kk)
-        out.append({"name": c["name"], "affiliation": c.get("institution", ""),
-                    "url": f"https://orcid.org/{c['orcid']}" if c.get("orcid") else ""})
-    return out
+        cur, base = here.pop(k, None), (r.get("base") or {}).get(slug)
+        show = "No" if r.get("show", "").strip().lower() in ("no", "n", "false") else "Yes"
+        if cur is None:
+            if base and base["source"] == "hand":
+                show = "No"                                # removed from the files since
+        elif (base["show"] != cur["show"]) if base else cur["source"] == "hand":
+            show = cur["show"]                             # changed in the files since
+        e = {"name": r["name"], "show": show}
+        for f in ("affiliation", "url"):
+            v = one_line(r.get(f))
+            if f == "url" and v and not is_link(v):
+                v = ""
+            if cur and (not v or (base and cur[f] != base[f] and (cur["source"] == "hand" or v == base[f]))):
+                v = cur[f]
+            e[f] = v
+        out[k] = e
+    for k, e in here.items():
+        out[k] = e
+    return [e for e in out.values() if everyone or e["show"] == "Yes"]
+
+
+def people_list(people, alumni, topics):
+    """What the website shows now, for the shared sheet's own helper (tools/people-sheet/sync.gs) to copy back."""
+    current = [{"name": m["name"], "role": one_line(current_role(m, p))} for p, m, _ in people
+               if str(m.get("group", "")).strip().lower() not in ("pi", "alumni")]
+    members = [{"name": m["name"], "degree": f'{m.get("degree", "")} {m.get("end", "")}'.strip(), **member_values(m, html.unescape(b))}
+               for _, m, b in alumni]
+    collabs = [{"show": e["show"], "area": m["title"], "name": e["name"], "affiliation": e["affiliation"], "url": e["url"]}
+               for _, m, _, slug, _ in topics for e in topic_collaborators(m, slug, everyone=True)]
+    return {"current": current, "members": members, "collaborators": collabs}
 
 
 def build_research_topics(topics, pubs_by_doi, assigned):
@@ -1417,7 +1466,7 @@ def build_research_topics(topics, pubs_by_doi, assigned):
             f'<img src="{esc(c["src"])}" alt="{esc(c["label"])}" loading="lazy"></a>' for c in covers)
         covers_box = f'<div class="aside-covers"><h4>Journal covers</h4><div class="cov-row">{cover_cards}</div></div>' \
             if covers else ""
-        collab = collaborators_html(topic_collaborators(m, slug, path))
+        collab = collaborators_html(topic_collaborators(m, slug))
         aside = f'<aside class="topic-aside" aria-label="{esc(m["title"])}: video, covers and collaborators">' \
                 f'{player}{covers_box}{collab}</aside>' if (player or covers_box or collab) else ""
         intro = md(b) if b.strip() else ""
@@ -2468,6 +2517,8 @@ function coverFailed(img) {{
         if (ROOT / folder).exists():
             shutil.copytree(ROOT / folder, OUT / folder, dirs_exist_ok=True)
     (OUT / ".nojekyll").write_text("")
+    (OUT / "people-list.json").write_text(
+        json.dumps(people_list(people, alumni, topics), indent=1, ensure_ascii=False), encoding="utf-8")
 
     print(f"Built _site/index.html: {len(people)} people, {len(pubs)} publications.")
     if warnings:
