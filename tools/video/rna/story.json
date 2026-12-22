@@ -1,0 +1,41 @@
+[
+ [
+  "Some RNA molecules fold into hairpins.",
+  "When the loops of two hairpins match, they can pair up, and join as a dimer.",
+  "This is called a kissing complex."
+ ],
+ [
+  "What often makes the kiss possible is a palindrome in the loop.",
+  "When two hairpins meet, one copy is inverted against the other, and the two pair base by base."
+ ],
+ [
+  "But the partners can change form.",
+  "In an extended duplex, similar base pairs run along a double helix, instead of between two hairpins.",
+  "Structures like these play essential roles in the life cycles of various viruses."
+ ],
+ [
+  "SARS Co V, SARS Co V two, and its Delta variant all carry a hairpin element called s two m.",
+  "Experiments show that it pairs up.",
+  "But no high-resolution, three-dimensional structure of the pair had been reported."
+ ],
+ [
+  "So the researchers first tested their prediction method on H I V one, where crystal structures already exist.",
+  "Their top-ranked predictions differed from the crystals by only about three point three angstroms, on average."
+ ],
+ [
+  "Then they turned to the coronaviruses, and built the first structural models of these s two m pairs.",
+  "The kissing complexes came out more kinked, and the extended duplexes more linear."
+ ],
+ [
+  "Next, they set the kissing complexes in motion, with computer simulations.",
+  "In SARS Co V, something unexpected happened.",
+  "Each of the four palindrome base pairs took on a third partner: a purine from alongside the palindrome.",
+  "Those triplets brought twenty additional stabilizing hydrogen bonds.",
+  "In SARS Co V two and Delta, they did not appear."
+ ],
+ [
+  "This fits with the gel experiments.",
+  "SARS Co V seems to favor a stable pair, while SARS Co V two and Delta exist mostly as single molecules.",
+  "And knowing how these hairpins pair up could help identify targets, for disrupting the RNA steps of viral life cycles."
+ ]
+]

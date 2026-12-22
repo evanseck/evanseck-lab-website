@@ -1,0 +1,44 @@
+[
+ [
+  "Chemists use computers to work out how reactions happen.",
+  "But the answer can depend on what goes into the model.",
+  "Not just the molecule itself, but also the solvent around it."
+ ],
+ [
+  "This reaction has three players.",
+  "An N-oxide.",
+  "A solvent, called THF.",
+  "And LDA, the base that pulls protons off the N-oxide.",
+  "Together, they form an [[ˌæzoʊmˈɛθiːn]] ylide, a reactive piece that can be used to build nitrogen rings."
+ ],
+ [
+  "In THF, LDA does not like to be alone.",
+  "Experiments show that it prefers to pair up, with two LDA molecules bridging two lithium atoms."
+ ],
+ [
+  "How does the reaction get there?",
+  "In path A, the bond between nitrogen and oxygen breaks first, leaving an iminium.",
+  "That was the original proposal, but later experiments made it look unlikely.",
+  "In path B, a second proton comes off first, and a bridge of several ions forms."
+ ],
+ [
+  "So, which path wins?",
+  "That depends on the model.",
+  "With just one LDA and one THF, breaking the nitrogen oxygen bond costs forty-four point six kilocalories per mole.",
+  "Add a second LDA, and the barrier drops to twenty-eight point seven."
+ ],
+ [
+  "A bigger model even pointed to the wrong path, because THF was sitting where LDA should be, bridging the lithium atoms.",
+  "With LDA in the bridge, as experiments had seen, path B came out ahead, by three point four kilocalories per mole.",
+  "Theory and experiment agreed again."
+ ],
+ [
+  "The chemist John Pople taught that a good calculation rests on two things: the level of theory, and the basis set.",
+  "This study adds a third: how realistic the chemical model is, with the solvent included."
+ ],
+ [
+  "The lesson is simple.",
+  "When a reaction runs through polarized molecules, the solvent is not just background.",
+  "To get the right mechanism, you have to account for the solvent molecules, and for how they gather."
+ ]
+]

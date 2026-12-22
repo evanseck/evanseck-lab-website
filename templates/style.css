@@ -779,6 +779,14 @@ a.th-quote:hover p { color: var(--gold-text); }
 .rot-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .rot-stage a, .rot-stage span { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center;
   background: #f6f7f8; }
+.rot-sound { position: absolute; top: 0.5rem; right: 0.5rem; display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.5rem; border: 1px solid var(--gold-text); border-radius: 999px; background: rgba(255, 255, 255, 0.94);
+  color: #1c1f24; font: inherit; font-size: 0.8rem; line-height: 1.2; cursor: pointer; }
+.rot-sound[hidden] { display: none; }
+.rot-sound:hover { background: var(--gold); }
+.rot-sound:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
+.rot-sound svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.rot-sound .wv { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .rot-cap { display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-top: 0.45rem;
   font-size: 0.82rem; color: var(--muted); font-style: italic; }
 .rot-dots { display: flex; gap: 0.35rem; flex: none; }

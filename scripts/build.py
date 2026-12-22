@@ -1475,21 +1475,14 @@ def build_research_topics(topics, pubs_by_doi, assigned):
             cards.append(f'<article class="sub" id="area-{esc(sslug)}">'
                          f'<p class="sub-num">{esc(m["title"])} \u00b7 {i}</p>'
                          f'<h4>{esc(sm["title"])}</h4>{text_}{key_papers_html(dois, pubs_by_doi, sp)}</article>')
-        playlist = []                                   # video 1, cover, video 2, cover, ...
-        for j, v in enumerate(media):
-            playlist.append(v)
-            if covers:
-                playlist.append(covers[j % len(covers)])
-        if not media:
-            playlist = covers
-        player = media_html(playlist, slug)
+        player = media_html(media, slug)                # videos only; the journal covers have their own row below
         cover_cards = "".join(
             f'<a class="cov" href="{esc(c["href"] or c.get("issue") or "#")}" target="_blank" rel="noopener">'
             f'<img src="{esc(c["src"])}" alt="{esc(c["label"])}" loading="lazy"></a>' for c in covers)
         covers_box = f'<div class="aside-covers"><h4>Journal covers</h4><div class="cov-row">{cover_cards}</div></div>' \
             if covers else ""
         collab = collaborators_html(topic_collaborators(m, slug))
-        aside = f'<aside class="topic-aside" aria-label="{esc(m["title"])}: video, covers and collaborators">' \
+        aside = f'<aside class="topic-aside" aria-label="{esc(m["title"])}: videos, journal covers and collaborators">' \
                 f'{player}{covers_box}{collab}</aside>' if (player or covers_box or collab) else ""
         intro = md(b) if b.strip() else ""
         out.append(f'<section class="topic" id="topic-{esc(slug)}" aria-labelledby="topic-h-{esc(slug)}">'
@@ -2449,7 +2442,17 @@ function setupRot(fig) {{
   const stage = fig.querySelector('.rot-stage'), label = fig.querySelector('.rot-label');
   const dots = [...fig.querySelectorAll('.rot-dot')];
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, timer = null, visible = false, started = false;
+  let i = 0, timer = null, visible = false, started = false, resume = true;
+  // Browsers only let videos start by themselves without sound, so a button turns the voice on.
+  const start = v => {{ v.muted = !fig.sound; v.play().catch(() => {{ v.muted = true; v.play().catch(() => {{}}); }}); }};
+  const sound = document.createElement('button');
+  sound.type = 'button'; sound.className = 'rot-sound';
+  sound.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z"/>'
+    + '<path class="wv" d="M16 9 Q18 12 16 15 M18.6 6.8 Q22 12 18.6 17.2"/></svg>Play with sound';
+  sound.addEventListener('click', () => {{
+    const v = stage.querySelector('video'); if (!v) return;
+    fig.sound = true; v.currentTime = 0; start(v);
+  }});
   function show(k, play) {{
     clearTimeout(timer);
     i = (k + items.length) % items.length;
@@ -2463,10 +2466,19 @@ function setupRot(fig) {{
       v.muted = true; v.playsInline = true; v.controls = true; v.preload = 'metadata';
       v.setAttribute('aria-label', it.title || it.label);
       v.addEventListener('ended', () => {{
-        if (items.length > 1) show(i + 1, true); else {{ v.currentTime = 0; v.play().catch(() => {{}}); }}
+        if (items.length > 1) show(i + 1, !(fig.sound && i === items.length - 1));   // with sound: stop after the last one
+        else if (!fig.sound) {{ v.currentTime = 0; start(v); }}
       }});
-      stage.appendChild(v);
-      if (play && visible && !still) v.play().catch(() => {{}});
+      v.addEventListener('volumechange', () => {{
+        const on = !v.muted && v.volume > 0;
+        sound.hidden = on;
+        if (v.isConnected) fig.sound = on;
+        if (on) document.querySelectorAll('.rot').forEach(f => {{         // one voice at a time
+          if (f !== fig) {{ f.sound = false; const o = f.querySelector('video'); if (o) o.muted = true; }} }});
+      }});
+      sound.hidden = !!fig.sound;
+      stage.append(v, sound);
+      if (play && visible && !still) start(v);
     }} else {{
       const wrap = document.createElement(it.href ? 'a' : 'span');
       if (it.href) {{ wrap.href = it.href; wrap.target = '_blank'; wrap.rel = 'noopener'; }}
@@ -2481,7 +2493,8 @@ function setupRot(fig) {{
     visible = e.isIntersecting;
     const v = stage.querySelector('video');
     if (visible && !started) {{ started = true; show(0, true); }}
-    else if (v) {{ if (visible && !still) v.play().catch(() => {{}}); else v.pause(); }}
+    else if (v && visible) {{ if (resume && !still) start(v); }}
+    else if (v) {{ resume = !v.paused; v.pause(); }}
   }}), {{ threshold: 0.35 }}).observe(fig);
 }}
 document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('.rot').forEach(setupRot));

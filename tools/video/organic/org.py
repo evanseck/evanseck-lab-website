@@ -11,6 +11,9 @@ import cairocffi as cairo
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "rna"))
+sys.path.insert(0, os.path.join(HERE, ".."))
+import narrate
+T = narrate.Timing(HERE)            # when the voice says what (cues.json)
 import ballstick as bs
 from rna import (W, H, FPS, INK, TEXT, MUTED, LINE, STRONG, GOLD, GOLDT, ramp, text, font, wrap, frame_chrome, headline)
 
@@ -98,7 +101,7 @@ def s1(ctx, t, d):
 def s2(ctx, t, d):
     frame_chrome(ctx, KICK)
     headline(ctx, "Three players", t, 0.1)
-    a1, a2, a3 = ramp(t, 0.3, 1.0), ramp(t, 0.8, 1.5), ramp(t, 1.3, 2.0)
+    a1, a2, a3 = (ramp(t, T.at(2, n) - 0.2, T.at(2, n) + 0.5) for n in (2, 3, 4))
     bs.draw(ctx, NOX, 250, 620, 330, yaw=0.5 + 0.45 * t, alpha=a1)
     bs.draw(ctx, THF, 820, 620, 260, yaw=1.0 + 0.45 * t, alpha=a2)
     bs.draw(ctx, LDA, W / 2, 1020, 560, yaw=0.4 + 0.35 * t, pitch=0.5, alpha=a3)
@@ -106,7 +109,7 @@ def s2(ctx, t, d):
     text(ctx, "THF (solvent)", 820, 820, 32, INK, a2, bold=True, align="center")
     text(ctx, "LDA dimer, with THF on each lithium", W / 2, 1320, 32, INK, a3, bold=True, align="center")
     quote(ctx, "\u2026we examine the mechanistic consequences of an explicit LDA dimer, THF, and N-oxide aggregate "
-               "formation at the rate-limiting step for two competing reaction pathways\u2026", t, 2.2, y=1440, size=40)
+               "formation at the rate-limiting step for two competing reaction pathways\u2026", t, T.at(2, 5), y=1440, size=40)
 
 
 def s3(ctx, t, d):
@@ -121,7 +124,7 @@ def s3(ctx, t, d):
         text(ctx, name, x0 + i * 215 + 24, 1265, 28, MUTED, a)
     label(ctx, "a four-membered ring of two lithiums and two nitrogens; " + NOTE.lower(), t, 1.2, 1310, size=26)
     quote(ctx, "It has been shown by experiment that LDA has an important aggregate role in mechanisms and that "
-               "LDA in THF prefers to exist in a dimerized form with bridging LDA molecules.", t, 1.8, y=1440, size=40)
+               "LDA in THF prefers to exist in a dimerized form with bridging LDA molecules.", t, T.at(3, 2), y=1440, size=40)
 
 
 def s4(ctx, t, d):
@@ -131,7 +134,7 @@ def s4(ctx, t, d):
     label(ctx, "after the paper's Figure 4 (redrawn)", t, 1.2, 1260, size=26)
     quote(ctx, "Path A involves the dissociation of the nitrogen\u2013oxygen bond, forming both the lithium oxide "
                "anion (LiO\u2212) and an iminium cation. Alternatively, Path B involves a second directed "
-               "deprotonation, generating a multi-ion bridged intermediate.", t, 1.8, y=1360, size=38)
+               "deprotonation, generating a multi-ion bridged intermediate.", t, T.at(4, 2), y=1360, size=38)
 
 
 def s5(ctx, t, d):
@@ -148,8 +151,8 @@ def s5(ctx, t, d):
         ctx.move_to(x_axis + 2, yy); ctx.line_to(950, yy); ctx.stroke()
     ctx.save(); ctx.translate(120, y_base - 25 * scale); ctx.rotate(-math.pi / 2)
     text(ctx, "free energy barrier, kcal/mol", 0, 0, 28, MUTED, a, align="center"); ctx.restore()
-    for (x, v, name, sub, col, start) in ((420, 44.6, "3a", "one LDA + one THF", STRONG, 0.8),
-                                           (720, 28.7, "4a", "a second LDA added", GOLD, 1.8)):
+    for (x, v, name, sub, col, start) in ((420, 44.6, "3a", "one LDA + one THF", STRONG, T.at(5, 3) + 3.0),
+                                           (720, 28.7, "4a", "a second LDA added", GOLD, T.at(5, 4) + 1.0)):
         k = ramp(t, start, start + 1.0)
         hgt = v * scale * k
         ctx.set_source_rgba(*col, a); ctx.rectangle(x - 80, y_base - hgt, 160, hgt); ctx.fill()
@@ -157,16 +160,16 @@ def s5(ctx, t, d):
         text(ctx, name, x, y_base + 48, 34, INK, a, bold=True, align="center")
         text(ctx, sub, x, y_base + 88, 28, MUTED, a, italic=True, align="center")
     quote(ctx, "Comparison of the dissociation activation free energies of 3a (44.6 kcal/mol) and 4a "
-               "(28.7 kcal/mol) demonstrates the impact of the explicit solvent model.", t, 3.0, y=1420, size=40)
+               "(28.7 kcal/mol) demonstrates the impact of the explicit solvent model.", t, T.at(5, 4) + 0.8, y=1420, size=40)
 
 
 def s6(ctx, t, d):
     frame_chrome(ctx, KICK)
     headline(ctx, "Back in line with experiment", t, 0.1)
-    paths(ctx, t, ramp(t, 0.3, 1.0), favor="B" if t > 1.4 else None)
-    label(ctx, "Path B, the second deprotonation, is favored", t, 1.6, 1260, GOLDT, 30)
+    paths(ctx, t, ramp(t, 0.3, 1.0), favor="B" if t > T.at(6, 2) + 3.0 else None)
+    label(ctx, "Path B, the second deprotonation, is favored", t, T.at(6, 2) + 3.2, 1260, GOLDT, 30)
     quote(ctx, "When the activation energies were calculated, the second deprotonation was the more energetically "
-               "favorable transition by 3.4 kcal/mol, bringing this back in line with experiment.", t, 2.2, y=1420, size=40)
+               "favorable transition by 3.4 kcal/mol, bringing this back in line with experiment.", t, T.at(6, 2) + 1.0, y=1420, size=40)
 
 
 def s7(ctx, t, d):
@@ -180,7 +183,7 @@ def s7(ctx, t, d):
     text(ctx, "level of theory", ox + 300, oy + 50, 32, INK, a, align="center")
     ctx.save(); ctx.translate(ox - 40, oy - 230); ctx.rotate(-math.pi / 2)
     text(ctx, "basis set", 0, 0, 32, INK, a, align="center"); ctx.restore()
-    k = ramp(t, 1.8, 3.2)
+    k = ramp(t, T.at(7, 2), T.at(7, 2) + 1.4)
     ex, ey = ox - 210 * k, oy + 170 * k                          # third axis, toward the viewer
     if k > 0.02:
         arrow(ctx, ox, oy, ex, ey, k, GOLD, 7)
@@ -194,7 +197,7 @@ def s7(ctx, t, d):
     label(ctx, "drawing", t, 1.0, 560, size=26)
     quote(ctx, "Our results identify a unique aggregate that incorporates the N-oxide, THF, and LDA for azomethine "
                "ylide formation, which suggests a third dimension to the John Pople diagram to enhance the accuracy "
-               "through model sophistication.", t, 3.0, y=1400, size=38)
+               "through model sophistication.", t, T.at(7, 2) + 1.0, y=1425, size=38)
 
 
 def s8(ctx, t, d):
@@ -203,9 +206,9 @@ def s8(ctx, t, d):
     quote(ctx, "When studying the mechanism of polarized intermediates, it is important to account for the role "
                "explicit solvation plays within the quantum system and how solvent aggregates in order to draw "
                "accurate structural, energetic, and mechanistic conclusions.", t, 0.5, y=520, size=46, cite=False)
-    a = ramp(t, 3.8, 4.6)
+    a = ramp(t, T.credits, T.credits + 0.8)
     yy = text(ctx, "Neal, M. J.; Chartier, E. J.; Lane, A. M.; Hejnosz, S. L.; Jesikiewicz, L. T.; Liu, P.; Rohde, J. J.; "
-                   "Lummis, P.; Fox, D. J.; Evanseck, J. D.; Montgomery, T. D.", W / 2, 1150, 28, INK, a, align="center",
+                   "Lummis, P.; Fox, D. J.; Evanseck, J. D.; Montgomery, T. D.", W / 2, 1090, 28, INK, a, align="center",
               maxw=W - 180)
     yy = text(ctx, "N-Oxide Insertion into LDA Dimeric Aggregates for Azomethine Ylide Formation: Explicit Solvation "
                    "in Quantum Mechanical Treatment of Polarized Intermediates.", W / 2, yy, 28, INK, a, italic=True,
@@ -213,11 +216,11 @@ def s8(ctx, t, d):
     yy = text(ctx, "J. Org. Chem. 2025, 90, 3673\u20133683. doi:10.1021/acs.joc.4c03090", W / 2, yy, 28, INK, a,
               align="center", maxw=W - 160)
     text(ctx, "Molecules are 3D models built from their chemical structures, not the computed geometries; "
-              "the pathway and Pople diagrams are drawings. Energies are quoted from the paper.",
-         W / 2, yy + 40, 26, MUTED, ramp(t, 4.8, 5.6), italic=True, align="center", maxw=W - 200)
+              "the pathway and Pople diagrams are drawings. Energies are quoted from the paper. " + narrate.CREDIT,
+         W / 2, yy + 34, 24, MUTED, ramp(t, T.credits + 0.6, T.credits + 1.4), italic=True, align="center", maxw=W - 200)
 
 
-SCENES = [(s1, 9.5), (s2, 12.0), (s3, 11.5), (s4, 13.0), (s5, 12.0), (s6, 10.5), (s7, 13.0), (s8, 12.0)]
+SCENES = [(f, T.end[i]) for i, f in enumerate((s1, s2, s3, s4, s5, s6, s7, s8), 1)]
 FADE = 0.35
 
 
@@ -259,4 +262,5 @@ if __name__ == "__main__":
         with open(f"{HERE}/list.txt", "w") as f:
             f.writelines(f"file 'scene{i + 1}.mp4'\n" for i in range(len(SCENES)))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{HERE}/list.txt",
-                        "-c", "copy", "-movflags", "+faststart", f"{HERE}/organic-aggregation.mp4"], check=True)
+                        "-c", "copy", "-movflags", "+faststart", f"{HERE}/silent.mp4"], check=True)
+        T.add_sound(f"{HERE}/silent.mp4", f"{HERE}/organic-aggregation.mp4")
