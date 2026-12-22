@@ -115,6 +115,9 @@ def pick(items, shown, today, key, require=()):
 
 
 def main():
+    if not CONFIG.get("show", True):
+        print("'Advancements in the field' is switched off (field_news.show in scripts/config.json).")
+        return
     today = datetime.date.today()
     state = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     setup = hashlib.md5(json.dumps(CONFIG, sort_keys=True).encode()).hexdigest()[:10]   # journals/topics changed: choose again

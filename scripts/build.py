@@ -295,8 +295,11 @@ def field_news_html():
     f = ROOT / "data" / "field_news.json"
     if not f.exists():
         return ""
+    cfg = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("field_news", {})
+    if not cfg.get("show", True):          # switched off in scripts/config.json
+        return ""
     data = json.loads(f.read_text(encoding="utf-8"))
-    tracks = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("field_news", {}).get("tracks", {})
+    tracks = cfg.get("tracks", {})
     picks = [(k, tracks.get(k, {}).get("label", k.title()), p) for k, p in data.get("picks", {}).items() if p]
     if not picks:
         return ""

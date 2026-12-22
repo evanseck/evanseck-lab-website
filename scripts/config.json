@@ -121,6 +121,8 @@
     "hide_years": []
   },
   "field_news": {
+    "_help_show": "true shows 'Advancements in the field' on the Home page and looks for papers each day; false turns both off.",
+    "show": false,
     "_help": "Home page 'Advancements in the field' (scripts/update_field_news.py). Each tab searches the journals (ISSNs, print and online) for the topics, over the last 'days' days, and shows one paper a day.",
     "days": 30,
     "tracks": {
