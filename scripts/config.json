@@ -210,6 +210,6 @@
     "min_works": 20,
     "_help_hide": "Co-authors who should not be listed as collaborators, such as former students from other groups.",
     "hide": ["Caylee L. Cunningham", "Caleb James Frye", "Morgan Shine",
-             "Christian Paolo Richter", "Tobias Matzel", "Robert G. Brinson", "Sarah Elizabeth Harris", "John P. Marino"]
+             "Christian Paolo Richter", "Tobias Matzel", "Robert G. Brinson", "Sarah Elizabeth Harris", "John P. Marino", "Paul A. Lummis"]
   }
 }
