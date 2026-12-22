@@ -328,9 +328,11 @@ def field_news_html():
 
 
 def tile_subs(subs):
-    # the subtopic names under a Home tile, skipping placeholders whose title is still "(title to come)"
-    names = [m["title"] for _, m, _, _ in subs or [] if "to come" not in str(m["title"]).lower()]
-    return f'<span class="tile-subs">{" \u00b7 ".join(esc(n) for n in names)}</span>' if names else ""
+    # the subtopics on a Home research card, each a link to its place on the Research tab;
+    # placeholders whose title is still "(title to come)" are skipped
+    items = "".join(f'<li><a href="#research" data-target="area-{esc(slug)}">{esc(m["title"])}</a></li>'
+                    for _, m, _, slug in subs or [] if "to come" not in str(m["title"]).lower())
+    return f'<ul class="tile-subs">{items}</ul>' if items else ""
 
 
 def build_home(site, pubs, areas, topic_tiles=False, subtopics=None):
@@ -342,10 +344,10 @@ def build_home(site, pubs, areas, topic_tiles=False, subtopics=None):
         for p in [q for q in pubs if is_paper(q)][:4]
     )
     tiles = "".join(
-        f'<a class="tile" href="#research" data-target="{"topic" if topic_tiles else "area"}-{esc(slug)}">'
-        f'<div class="tile-fig">{figure_html(pick_figure(m)[0], path, pick_figure(m)[1]) if pick_figure(m)[0] else ""}</div>'
-        f'<span class="tile-title">{esc(m["title"])}</span>'
-        f'{tile_subs(subtopics.get(slug))}</a>'
+        f'<article class="tile"><div class="tile-text">'
+        f'<h3 class="tile-title"><a href="#research" data-target="{"topic" if topic_tiles else "area"}-{esc(slug)}">{esc(m["title"])}</a></h3>'
+        f'{tile_subs(subtopics.get(slug))}</div>'
+        f'<div class="tile-fig">{figure_html(pick_figure(m)[0], path, pick_figure(m)[1]) if pick_figure(m)[0] else ""}</div></article>'
         for path, m, b, slug in areas
     )
     news_html = latest_news_html(news_items())

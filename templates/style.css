@@ -156,22 +156,28 @@ main.wrap { padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: 5rem; min-hei
 .latest .src { display: block; color: var(--muted); font-size: 0.86rem; margin-top: 0.2rem; }
 .more-link { font-weight: 500; font-size: 0.95rem; }
 
-/* Research tiles on Home */
+/* Research cards on Home: title and subtopics on top, the drawing underneath, all in one panel.
+   The whole card opens the topic (the title's link is stretched over it); each subtopic is its own link. */
 .tiles { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 1.25rem; }
-/* every tile figure sits in the same-shaped panel, so the tiles line up whatever the drawing's shape */
-.tile-fig { aspect-ratio: 16 / 7; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.tile-fig > *, .tile-fig figure, .tile-fig svg, .tile-fig img { max-width: 100%; max-height: 100%; margin: 0; }
-.tile-fig figure { height: 100%; display: flex; align-items: center; justify-content: center; }
-.tile-fig svg, .tile-fig img { height: 100%; width: auto; object-fit: contain; }
 @media (max-width: 960px) { .tiles { grid-template-columns: repeat(min(var(--n, 4), 2), minmax(0, 1fr)); } }
-@media (max-width: 520px) { .tiles { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .tiles { gap: 1rem 0.75rem; } .tile-fig { padding: 0.4rem; } .tile-title { font-size: 1rem; } }
-.tile { display: flex; flex-direction: column; gap: 0.75rem; text-decoration: none; color: var(--ink); }
-.tile-fig { background: var(--panel); border-radius: 6px; padding: 0.75rem; border: 1px solid transparent; transition: border-color 0.15s; }
-.tile:hover .tile-fig { border-color: var(--gold); }
-.tile-title { font-family: var(--serif); font-size: 1.15rem; line-height: 1.25; }
-.tile:hover .tile-title { color: var(--gold-text); }
-.tile-subs { margin-top: -0.45rem; font-size: 0.92rem; line-height: 1.4; color: var(--muted, #6b6f76); }
+@media (max-width: 700px) { .tiles { grid-template-columns: 1fr; } }
+.tile { position: relative; display: flex; flex-direction: column; background: var(--panel); border-radius: 8px;
+  border: 1px solid transparent; border-top: 4px solid var(--gold); transition: border-color 0.15s; }
+.tile:hover, .tile:focus-within { border-color: var(--gold); }
+.tile-text { padding: 1.6rem 1.75rem 0; }
+.tile-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.55rem, 2.6vw, 2.1rem); line-height: 1.15; }
+.tile-title a { color: var(--ink); text-decoration: none; }
+.tile-title a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.tile:hover .tile-title a { color: var(--gold-text); }
+.tile-subs { list-style: none; margin: 0.9rem 0 0; padding: 0; }
+.tile-subs li { margin: 0; padding: 0.3rem 0; font-size: 1.08rem; line-height: 1.35; }
+.tile-subs a { position: relative; z-index: 1; color: var(--text); text-decoration: none; }
+.tile-subs a:hover, .tile-subs a:focus-visible { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
+/* every drawing gets the same-shaped space at the foot of its card, so the cards line up */
+.tile-fig { margin-top: auto; padding: 1.25rem 1.75rem 1.5rem; }
+.tile-fig figure { margin: 0; aspect-ratio: 2 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tile-fig svg, .tile-fig img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 520px) { .tile-text { padding: 1.25rem 1.25rem 0; } .tile-fig { padding: 1rem 1.25rem 1.25rem; } }
 .tile .sx text, .tile .sx .leg { display: none; }
 
 /* Research page */
