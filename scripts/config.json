@@ -204,6 +204,10 @@
     "years": 12,
     "key_papers": 6
   },
+  "people_sheet": {
+    "_help": "Google Sheet where former members' jobs and the collaborators can be updated without GitHub (scripts/update_people_sheet.py). id: the sheet's address, or the long code in it. Empty: not used. While it is set, its filled cells win over the files here.",
+    "id": ""
+  },
   "collaborators": {
     "_help": "Research tab collaborators, found from each topic's papers of the last 'years' years (scripts/update_collaborators.py). A co-author is listed if they were the last author on a shared paper or have at least 'min_works' papers of their own (to leave out students). Group members are never listed. hide: names never to show. To add someone by hand, list them under collaborators: in the topic's topic.md.",
     "years": 10,

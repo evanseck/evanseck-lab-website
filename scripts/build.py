@@ -1310,8 +1310,37 @@ def media_html(items, slug):
             f'</figure>')
 
 
+def people_sheet(tab):
+    """Rows of the group's Google Sheet (data/people_sheet.json, saved by scripts/update_people_sheet.py)."""
+    f = ROOT / "data" / "people_sheet.json"
+    return json.loads(f.read_text(encoding="utf-8")).get(tab) or [] if f.exists() else []
+
+
+def apply_member_sheet(alumni):
+    """Former members' current position, story and link from the Google Sheet, over their own files.
+    An empty cell changes nothing; a dash clears the entry."""
+    def norm(n):
+        return re.sub(r"[^a-z]+", " ", plain(n)).strip()
+    rows = {norm(r["name"]): r for r in people_sheet("members")}
+    out = []
+    for path, m, b in alumni:
+        r = rows.pop(norm(m["name"]), None)
+        if r:
+            m = dict(m)
+            for field in ("now", "website"):
+                v = r.get(field, "")
+                if v and (field == "now" or v == "-" or re.match(r"(https?://|www\.)\S+$", v)):
+                    m[field] = "" if v == "-" else v
+            if r.get("story"):
+                b = "" if r["story"] == "-" else html.escape(r["story"], quote=False)
+        out.append((path, m, b))
+    for r in rows.values():
+        warn(ROOT / "data" / "people_sheet.json", f"Google Sheet: no former member called '{r['name']}'; check the spelling.")
+    return out
+
+
 def topic_collaborators(m, slug, path):
-    """Hand-added collaborators (topic.md, with their own links) first, then those found from the papers
+    """The Google Sheet's choices first (Yes shows, No hides), then hand-added collaborators (topic.md, with their own links) first, then those found from the papers
     (data/collaborators.json, linked to ORCID). Former group members (content/people/alumni) and names listed under
     collaborators.hide in config never show."""
     def k(name):
@@ -1320,16 +1349,35 @@ def topic_collaborators(m, slug, path):
         return (w[-1], w[0][0]) if len(w) >= 2 else str(name).lower()
     cfg = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("collaborators", {})
     hidden = {k(n) for n in cfg.get("hide", [])}
+    former = set()
     for p, pm, _ in items("people/alumni"):              # former group members are never collaborators
-        hidden |= {k(n) for n in [pm.get("name")] + list(pm.get("published_as") or []) if n}
+        former |= {k(n) for n in [pm.get("name")] + list(pm.get("published_as") or []) if n}
+    hidden |= former
     out, seen = [], set()
+    for r in people_sheet("collaborators"):
+        area, title = r.get("area", "").lower(), str(m.get("title", "")).lower()
+        if area not in ("both", title) or k(r["name"]) in former:
+            continue
+        kk, link = k(r["name"]), r.get("url", "")
+        if kk in seen:
+            continue
+        if r.get("show", "").strip().lower() in ("no", "n", "false"):
+            hidden.add(kk)
+        else:
+            hidden.discard(kk); seen.add(kk)
+            out.append({"name": r["name"], "affiliation": r.get("affiliation", ""),
+                        "url": link if re.match(r"(https?://|www\.)\S+$", link) else ""})
     for c in m.get("collaborators") or []:
-        if isinstance(c, dict) and c.get("name") and k(c["name"]) not in hidden:
+        if isinstance(c, dict) and c.get("name") and k(c["name"]) not in hidden | seen:
             out.append(c); seen.add(k(c["name"]))
     f = ROOT / "data" / "collaborators.json"
     auto = json.loads(f.read_text(encoding="utf-8")).get("topics", {}).get(slug, []) if f.exists() else []
     for c in auto:
         kk = k(c.get("name", ""))
+        if kk in seen and c.get("orcid"):                 # listed by hand without a link: use their ORCID
+            for o in out:
+                if k(o["name"]) == kk and not o.get("url"):
+                    o["url"] = f"https://orcid.org/{c['orcid']}"
         if not c.get("name") or kk in seen or kk in hidden:
             continue
         seen.add(kk)
@@ -2200,6 +2248,7 @@ def main():
             warn(path, "skipped: needs a 'name:' line.")
             continue
         alumni.append((path, m, b))
+    alumni = apply_member_sheet(alumni)
 
     people = []
     for path, m, b in items("people"):
