@@ -2231,6 +2231,8 @@ def main():
             with Image.open(ROOT / (uni_dark or uni_light)) as im:
                 if 0.9 < im.width / im.height < 1.1:
                     round_cls = " round"                   # a round seal sits on a round white card
+                elif im.width / im.height > 2:
+                    round_cls = " wide"                    # a wide wordmark: the card hugs it
         except Exception:
             pass
         uni_img = (f'<img src="{esc(uni_dark)}" alt="{esc(site.get("university_name", "Duquesne University"))}">' if uni_dark else
