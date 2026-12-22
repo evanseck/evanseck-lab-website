@@ -1311,13 +1311,13 @@ def media_html(items, slug):
 
 
 def people_sheet(tab):
-    """Rows of the group's Google Sheet (data/people_sheet.json, saved by scripts/update_people_sheet.py)."""
+    """Rows of the group's shared sheet (data/people_sheet.json, saved by scripts/update_people_sheet.py)."""
     f = ROOT / "data" / "people_sheet.json"
     return json.loads(f.read_text(encoding="utf-8")).get(tab) or [] if f.exists() else []
 
 
 def apply_member_sheet(alumni):
-    """Former members' current position, story and link from the Google Sheet, over their own files.
+    """Former members' current position, story and link from the shared sheet, over their own files.
     An empty cell changes nothing; a dash clears the entry."""
     def norm(n):
         return re.sub(r"[^a-z]+", " ", plain(n)).strip()
@@ -1335,12 +1335,12 @@ def apply_member_sheet(alumni):
                 b = "" if r["story"] == "-" else html.escape(r["story"], quote=False)
         out.append((path, m, b))
     for r in rows.values():
-        warn(ROOT / "data" / "people_sheet.json", f"Google Sheet: no former member called '{r['name']}'; check the spelling.")
+        warn(ROOT / "data" / "people_sheet.json", f"shared sheet: no former member called '{r['name']}'; check the spelling.")
     return out
 
 
 def topic_collaborators(m, slug, path):
-    """The Google Sheet's choices first (Yes shows, No hides), then hand-added collaborators (topic.md, with their own links) first, then those found from the papers
+    """The shared sheet's choices first (Yes shows, No hides), then hand-added collaborators (topic.md, with their own links) first, then those found from the papers
     (data/collaborators.json, linked to ORCID). Former group members (content/people/alumni) and names listed under
     collaborators.hide in config never show."""
     def k(name):

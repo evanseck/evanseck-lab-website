@@ -56,8 +56,8 @@ year and where they are now; clicking it opens their thesis, a short story of th
 a list of their papers with the group, found automatically by name. Update `now:` whenever
 you hear news. The full list of fields is in `content/people/alumni/_TEMPLATE.md`.
 
-**Without GitHub:** former members' jobs and the collaborators can also be edited in the group's Google
-Sheet (`people_sheet` in `scripts/config.json`; how it works: `scripts/update_people_sheet.py`). Its
+**Without GitHub:** former members' jobs and the collaborators can also be edited in the group's
+shared Excel file (`people_sheet` in `scripts/config.json`; how it works: `scripts/update_people_sheet.py`). Its
 filled cells win over the files here, so once the sheet is in use, make those changes there.
 
 **What updates by itself after the move:** their papers with the group, their ORCID link, and

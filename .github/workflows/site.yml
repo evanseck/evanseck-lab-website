@@ -5,7 +5,7 @@ on:
     branches: [main]        # rebuild whenever anyone changes a file
   schedule:
     - cron: "0 10 * * *"    # every day: fetch new publications, news and Instagram posts, then rebuild
-    - cron: "17 14,18,22 * * *"   # three more times a day: only read the Google Sheet (people_sheet), then rebuild
+    - cron: "17 14,18,22 * * *"   # three more times a day: only read the shared sheet (people_sheet), then rebuild
   workflow_dispatch:         # "Run workflow" button on the Actions tab
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install markdown pyyaml pillow pillow-heif pypdf pypdfium2
+      - run: pip install markdown pyyaml pillow pillow-heif pypdf pypdfium2 openpyxl
 
       - name: Fetch publications, dissertations, covers, Duquesne news, GRS, ACS meetings and Instagram (daily and manual runs)
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 10 * * *'
@@ -72,7 +72,7 @@ jobs:
             git pull --rebase --quiet && git push || echo "::warning::Could not save the paper lookup; the daily run will redo it."
           fi
 
-      - name: Read the Google Sheet (former members' jobs, collaborators)
+      - name: Read the shared sheet (former members' jobs, collaborators)
         if: github.event_name != 'push'
         run: |
           python scripts/update_people_sheet.py
@@ -81,7 +81,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
             git add data/people_sheet.json
-            git commit -m "Automatic update: people and collaborators from the Google Sheet"
+            git commit -m "Automatic update: people and collaborators from the shared sheet"
             git pull --rebase --quiet && git push || echo "::warning::Could not save the sheet's copy; the next run will redo it."
           fi
 
