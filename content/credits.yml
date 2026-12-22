@@ -9,6 +9,10 @@ credits:
     link: https://github.com/sumaiya-tasnim-97
     bee: true     # a tiny bee flies out from this name now and then
 
+  - what: Coding assistance
+    who: Claude (Anthropic)
+    link: https://claude.ai
+
   - what: Website content and excerpts 
     who: ERG group
     link: "#people"     # opens the People tab
@@ -16,10 +20,6 @@ credits:
   - what: ERG logo
     who: Dr. Adam Kensinger
     link: https://www.instagram.com/biomoleculemonday?cplk=NnRoeThpOWh6N2J0
-
-  - what: Publication list
-    who: OpenAlex, Crossref
-    link: https://openalex.org, https://www.crossref.org
 
   - what: Dissertation records
     who: Duquesne Scholarship Collection
@@ -29,9 +29,9 @@ credits:
     who: American Chemical Society
     link: https://pubs.acs.org/
 
-  - what: Typeface
-    who: CMU Serif by Andrey V. Panov (SIL Open Font License)
-    link: https://cm-unicode.sourceforge.io
+  - what: Publication list
+    who: OpenAlex, Crossref
+    link: https://openalex.org, https://www.crossref.org
 
   - what: Hosting
     who: GitHub Pages
