@@ -206,7 +206,7 @@
   },
   "people_sheet": {
     "_help": "Excel file on OneDrive (or a Google Sheet) where former members' jobs and the collaborators can be updated without GitHub (scripts/update_people_sheet.py). link: a view-only link that opens without signing in; never a link that can edit, because this file is public. Empty: not used. While it is set, its filled cells win over the files here.",
-    "link": ""
+    "link": "https://docs.google.com/spreadsheets/d/1ufBPPyVyABVUXJvTRIQP0cF9uodsvVj6Zj-e6E4DlOI/edit"
   },
   "collaborators": {
     "_help": "Research tab collaborators, found from each topic's papers of the last 'years' years (scripts/update_collaborators.py). A co-author is listed if they were the last author on a shared paper or have at least 'min_works' papers of their own (to leave out students). Group members are never listed. hide: names never to show. To add someone by hand, list them under collaborators: in the topic's topic.md.",
