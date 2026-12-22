@@ -1332,32 +1332,54 @@ def is_link(url):
     return bool(re.match(r"(https?://|www\.)\S+$", str(url or "")))
 
 
+def paragraphs(text):
+    """The text with one blank line between paragraphs and no line breaks inside them."""
+    return "\n\n".join(one_line(p) for p in re.split(r"\n[ \t]*\n", str(text or "").replace("\r", "")) if p.strip())
+
+
 def member_values(m, b):
-    return {"now": one_line(m.get("now")), "story": one_line(b), "website": one_line(m.get("website"))}
+    return {"now": one_line(m.get("now")), "story": paragraphs(b), "website": one_line(m.get("website"))}
 
 
-def apply_member_sheet(alumni):
-    """Former members with the sheet's newer entries. Empty cell: nothing changes; a dash clears the entry."""
-    rows = {sheet_name(r["name"]): r for r in people_sheet("members")}
+def current_values(m, b):
+    return {"bio": paragraphs(b), "email": one_line(m.get("email"))}
+
+
+def sheet_entry(row, field, here):
+    """The sheet's text for this field when it is newer than the file's; None when the file's counts."""
+    v = one_line(row.get(field))
+    if not v or v == one_line(here) or one_line(here) != one_line((row.get("base") or {}).get(field, here)):
+        return None
+    if v == "-":
+        return ""
+    if (field == "website" and not is_link(v)) or (field == "email" and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", v)):
+        return None
+    if field in ("story", "bio"):
+        return html.escape(re.sub(r"\s*\n\s*", "\n\n", row[field].strip()), quote=False)    # Enter = new paragraph
+    return v
+
+
+def apply_sheet(entries, tab, values, body_field):
+    """People with the sheet's newer entries. Empty cell: nothing changes; a dash clears the entry."""
+    rows = {sheet_name(r["name"]): r for r in people_sheet(tab)}
     out = []
-    for path, m, b in alumni:
+    for path, m, b in entries:
         m = dict(m)
-        if str(m.get("email", "")).lower().endswith("duq.edu"):
+        if tab == "members" and str(m.get("email", "")).lower().endswith("duq.edu"):
             m.pop("email")                                 # university addresses stop working after graduation
         r = rows.pop(sheet_name(m["name"]), None)
-        for field, here in member_values(m, b).items() if r else ():
-            v = one_line(r.get(field))
-            if not v or v == here or here != r.get("base", {}).get(field, here):
+        for field, here in values(m, b).items() if r else ():
+            v = sheet_entry(r, field, here)
+            if v is None:
                 continue
-            if field == "website" and v != "-" and not is_link(v):
-                continue
-            if field == "story":
-                b = "" if v == "-" else html.escape(r["story"], quote=False)
+            if field == body_field:
+                b = v
             else:
-                m[field] = "" if v == "-" else v
+                m[field] = v
         out.append((path, m, b))
-    for r in rows.values():
-        warn(ROOT / "data" / "people_sheet.json", f"shared sheet: no former member called '{r['name']}'; check the spelling.")
+    if tab == "members":
+        for r in rows.values():
+            warn(ROOT / "data" / "people_sheet.json", f"shared sheet: no former member called '{r['name']}'; check the spelling.")
     return out
 
 
@@ -1426,8 +1448,8 @@ def topic_collaborators(m, slug, everyone=False):
 
 def people_list(people, alumni, topics):
     """What the website shows now, for the shared sheet's own helper (tools/people-sheet/sync.gs) to copy back."""
-    current = [{"name": m["name"], "role": one_line(current_role(m, p))} for p, m, _ in people
-               if str(m.get("group", "")).strip().lower() not in ("pi", "alumni")]
+    current = [{"name": m["name"], "role": one_line(current_role(m, p)), **current_values(m, html.unescape(b))} for p, m, b in people
+               if str(m.get("group", "")).strip().lower() != "alumni"]
     members = [{"name": m["name"], "degree": f'{m.get("degree", "")} {m.get("end", "")}'.strip(), **member_values(m, html.unescape(b))}
                for _, m, b in alumni]
     collabs = [{"show": e["show"], "area": m["title"], "name": e["name"], "affiliation": e["affiliation"], "url": e["url"]}
@@ -2297,7 +2319,7 @@ def main():
             warn(path, "skipped: needs a 'name:' line.")
             continue
         alumni.append((path, m, b))
-    alumni = apply_member_sheet(alumni)
+    alumni = apply_sheet(alumni, "members", member_values, "story")
 
     people = []
     for path, m, b in items("people"):
@@ -2305,6 +2327,7 @@ def main():
             warn(path, "skipped: needs a 'name:' line.")
             continue
         people.append((path, m, b))
+    people = apply_sheet(people, "current", current_values, "bio")
 
     site_file = CONTENT / "site.yml"
     logo = image(site.get("logo"), site_file)
