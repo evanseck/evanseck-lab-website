@@ -10,13 +10,6 @@
     "last_year": 2025
    },
    {
-    "name": "Caylee L. Cunningham",
-    "institution": "Duquesne University",
-    "orcid": "0000-0003-2716-4892",
-    "shared_papers": 5,
-    "last_year": 2023
-   },
-   {
     "name": "Patrick E. Lackey",
     "institution": "Westminster College - Pennsylvania",
     "orcid": "0000-0003-2528-1147",
@@ -24,30 +17,9 @@
     "last_year": 2023
    },
    {
-    "name": "Caleb James Frye",
-    "institution": "Duquesne University",
-    "orcid": "0000-0003-1301-2695",
-    "shared_papers": 4,
-    "last_year": 2023
-   },
-   {
-    "name": "Morgan Shine",
-    "institution": "Yale University",
-    "orcid": "0000-0002-8307-4210",
-    "shared_papers": 4,
-    "last_year": 2023
-   },
-   {
     "name": "Harald Schwalbe",
     "institution": "Goethe University Frankfurt",
     "orcid": "0000-0001-5693-7909",
-    "shared_papers": 2,
-    "last_year": 2025
-   },
-   {
-    "name": "Tobias Matzel",
-    "institution": "Goethe University Frankfurt",
-    "orcid": "0009-0008-6024-4062",
     "shared_papers": 2,
     "last_year": 2025
    },
@@ -66,39 +38,11 @@
     "last_year": 2025
    },
    {
-    "name": "Christian Paolo Richter",
-    "institution": "Goethe University Frankfurt",
-    "orcid": "0000-0002-5420-2826",
-    "shared_papers": 1,
-    "last_year": 2025
-   },
-   {
     "name": "Hendrik R. A. Jonker",
     "institution": "Goethe University Frankfurt",
     "orcid": "0000-0002-5582-3931",
     "shared_papers": 1,
     "last_year": 2025
-   },
-   {
-    "name": "Sarah Elizabeth Harris",
-    "institution": "Campbell University",
-    "orcid": "0000-0002-4807-2578",
-    "shared_papers": 1,
-    "last_year": 2023
-   },
-   {
-    "name": "John P. Marino",
-    "institution": "National Institute of Standards and Technology",
-    "orcid": "0000-0002-6860-5853",
-    "shared_papers": 1,
-    "last_year": 2021
-   },
-   {
-    "name": "Robert G. Brinson",
-    "institution": "National Institute of Standards and Technology",
-    "orcid": "0000-0001-5424-990X",
-    "shared_papers": 1,
-    "last_year": 2021
    }
   ],
   "organic": [
@@ -114,13 +58,6 @@
     "institution": "Duquesne University",
     "orcid": "0000-0002-6526-8564",
     "shared_papers": 3,
-    "last_year": 2025
-   },
-   {
-    "name": "Paul A. Lummis",
-    "institution": "Duquesne University",
-    "orcid": "0000-0002-9212-3678",
-    "shared_papers": 2,
     "last_year": 2025
    },
    {
