@@ -2,7 +2,7 @@
  "current": [
   {
    "name": "Jeffrey D. Evanseck, PhD",
-   "bio": "Professor Evanseck studied computer science and chemistry at Purdue University, where he did undergraduate research with W. L. Jorgensen. He earned his PhD at UCLA with K. N. Houk in computational organic chemistry, then moved into biophysical chemistry as a postdoctoral fellow with Martin Karplus at Harvard. He began his independent career at the University of Miami in 1994 and came to Duquesne in 2000 to lead the Center for Computational Sciences.\n\nHe is a Fellow of the American Chemical Society, a past chair of the ACS Computers in Chemistry division, and the founder of Duquesne's NSF REU site for summer undergraduate research. His scholarship, teaching, and service has been recognized with Duquesne's Presidential Awards of Excellence. Howdee",
+   "bio": "Professor Evanseck studied computer science and chemistry at Purdue University, where he did undergraduate research with W. L. Jorgensen. He earned his PhD at UCLA with K. N. Houk in computational organic chemistry, then moved into biophysical chemistry as a postdoctoral fellow with Martin Karplus at Harvard. He began his independent career at the University of Miami in 1994 and came to Duquesne in 2000 to lead the Center for Computational Sciences.\n\nHe is a Fellow of the American Chemical Society, a past chair of the ACS Computers in Chemistry division, and the founder of Duquesne's NSF REU site for summer undergraduate research. His scholarship, teaching, and service has been recognized with Duquesne's Presidential Awards of Excellence.",
    "email": "evanseck@duq.edu",
    "joining": "",
    "joinyear": "",
@@ -72,7 +72,7 @@
   },
   {
    "name": "Sumaiya Tasnim",
-   "bio": "Sumaiya studied Chemistry at St. Xavier's College (Autonomous) in Kolkata, India, where her dissertation recast reaction-path finding on Lennard-Jones and LEPS potential energy surfaces as a stochastic optimization problem. She went on to the Indian Institute of Science in Bangalore for an M.Sc., working with Prof. Elangannan Arunan on hydrogen bonds with sulfur as donor or acceptor in the solid state and holding an Institute Scholarship. Before joining Duquesne she completed a second master's degree, an M.S. in Chemistry at the University of Pittsburgh in 2024, with a thesis computing the zero-field splitting parameters of the triplet excited states of benzophenone by TDDFT and CASSCF.\n\nIn the Evanseck group, she studies how divalent ions shape viral RNA, using molecular dynamics and machine learning. She also designed this website and its Theoretician’s Toolkit pages, and volunteers with Women in STEM. she cool",
+   "bio": "Sumaiya studied Chemistry at St. Xavier's College (Autonomous) in Kolkata, India, where her dissertation recast reaction-path finding on Lennard-Jones and LEPS potential energy surfaces as a stochastic optimization problem. She went on to the Indian Institute of Science in Bangalore for an M.Sc., working with Prof. Elangannan Arunan on hydrogen bonds with sulfur as donor or acceptor in the solid state and holding an Institute Scholarship. Before joining Duquesne she completed a second master's degree, an M.S. in Chemistry at the University of Pittsburgh in 2024, with a thesis computing the zero-field splitting parameters of the triplet excited states of benzophenone by TDDFT and CASSCF.\n\nIn the Evanseck group, she studies how divalent ions shape viral RNA, using molecular dynamics and machine learning. She also designed this website and its Theoretician’s Toolkit pages, and volunteers with Women in STEM.",
    "email": "tasnims@duq.edu",
    "joining": "",
    "joinyear": "",
@@ -185,7 +185,7 @@
   },
   {
    "name": "Angel Tamez",
-   "now": "Software Developer, Accendero Software, Austin, TX",
+   "now": "VeriSIM Life, Inc. Sr. Computational Chemist II",
    "story": "",
    "website": "",
    "base": {
@@ -915,6 +915,22 @@
    "name": "Paul A. Lummis",
    "affiliation": "Duquesne University",
    "url": "https://orcid.org/0000-0002-9212-3678",
+   "base": {}
+  },
+  {
+   "show": "Yes",
+   "area": "Biophysical Chemistry",
+   "name": "Lennart Nilsson",
+   "affiliation": "Karolinska Institutet",
+   "url": "https://orcid.org/0000-0002-5067-6397",
+   "base": {}
+  },
+  {
+   "show": "Yes",
+   "area": "Biophysical Chemistry",
+   "name": "Evangelia Kotsikorou",
+   "affiliation": "University of Texas Rio Grande Valley",
+   "url": "https://www.researchgate.net/profile/Evangelia-Kotsikorou",
    "base": {}
   }
  ]
