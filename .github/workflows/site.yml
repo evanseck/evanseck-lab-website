@@ -76,7 +76,8 @@ jobs:
         if: github.event_name != 'push'
         run: |
           python scripts/update_people_sheet.py
-          if [ -n "$(git status --porcelain -- data/people_sheet.json content/people content/research)" ]; then
+          python scripts/update_links.py
+          if [ -n "$(git status --porcelain -- data content/people content/research)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
             git add -A data content/people content/research

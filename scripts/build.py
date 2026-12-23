@@ -1419,8 +1419,18 @@ def collaborators_here(m, slug):
     return {k: e for k, e in out.items() if k not in former}
 
 
-def topic_collaborators(m, slug, everyone=False):
-    """The files' collaborators with the shared sheet's newer choices. everyone: include those set to No."""
+def place_key(place):
+    """An institution's name for comparing: no accents, brackets or punctuation, no "the"."""
+    return re.sub(r"[^a-z0-9]+", " ", re.sub(r"^\s*the\s+", "", plain(re.sub(r"\(.*?\)", " ", str(place or ""))))).strip()
+
+
+def link_key(e):
+    return f"{sheet_name(e['name'])} | {place_key(e['affiliation'])}"
+
+
+def topic_collaborators(m, slug, everyone=False, found_links=True):
+    """The files' collaborators with the shared sheet's newer choices. everyone: include those set to No.
+    Someone without a link gets the one found by scripts/update_links.py, if there is one."""
     here, former, title = collaborators_here(m, slug), former_keys(), str(m.get("title", "")).lower()
     out = {}
     for r in people_sheet("collaborators"):
@@ -1437,6 +1447,10 @@ def topic_collaborators(m, slug, everyone=False):
         e = {"name": r["name"], "show": show}
         for f in ("affiliation", "url"):
             v = one_line(r.get(f))
+            if v == "-":                                   # a dash: leave it empty
+                e[f] = ""
+                e["no_link"] = e.get("no_link") or f == "url"
+                continue
             if f == "url" and v and not is_link(v):
                 v = ""
             if cur and (not v or (base and cur[f] != base[f] and (cur["source"] == "hand" or v == base[f]))):
@@ -1445,6 +1459,11 @@ def topic_collaborators(m, slug, everyone=False):
         out[k] = e
     for k, e in here.items():
         out[k] = e
+    f = ROOT / "data" / "collaborator_links.json"
+    links = json.loads(f.read_text(encoding="utf-8")) if found_links and f.exists() else {}
+    for e in out.values():
+        if not e["url"] and not e.get("no_link"):
+            e["url"] = links.get(link_key(e), {}).get("url", "")
     return [e for e in out.values() if everyone or e["show"] == "Yes"]
 
 
