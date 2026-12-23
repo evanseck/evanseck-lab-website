@@ -1,5 +1,5 @@
 ---
-lede: We use Quantum Mechanics and Molecular Dynamics to explain why molecules react, fold, and bind the way they do.
+lede: Our research efforts take advantage of high-performance computing and advanced algorithms to bridge theoretical chemistry with experimental observation to interpret and predict organic and biophysical phenomena.
 ---
 
 We specifically couple quantum computations, classical simulations, Markov modeling, and machine learning at the boundaries of molecular mechanism, structure, dynamics, and kinetics to turn computational insights into experimental breakthroughs.

@@ -1253,7 +1253,7 @@ def build_research(areas, pubs_by_doi):
     return f'''
   <section class="page" id="research">
     <h2 class="sr-only">{esc(meta.get("title", "Research"))}</h2>
-    <div class="page-intro">{md(body)}</div>
+    {f'<div class="page-intro">{md(body)}</div>' if body.strip() else ""}
     {"".join(out)}
   </section>'''
 
@@ -1549,7 +1549,7 @@ def build_research_topics(topics, pubs_by_doi, assigned):
     return f'''
   <section class="page" id="research">
     <h2 class="sr-only">{esc(meta.get("title", "Research"))}</h2>
-    <div class="page-intro">{md(body)}</div>
+    {f'<div class="page-intro">{md(body)}</div>' if body.strip() else ""}
     <nav class="topic-nav" aria-label="Research topics">{nav}</nav>
     {"".join(out)}
   </section>'''
