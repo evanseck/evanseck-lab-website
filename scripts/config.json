@@ -55,8 +55,9 @@
     "seconds_between_requests": 2.0
   },
   "duquesne_news": {
-    "_help": "Weekly search of Duquesne's own news for stories that mention Dr. Evanseck or a current group member (see scripts/update_news.py). To hide a story, add its web address, or a few words from it, to 'hide'.",
+    "_help": "Weekly search of Duquesne's own news for stories that mention Dr. Evanseck or a current group member (see scripts/update_news.py). Stories come down after 'years', but the 'keep_newest' newest ones always stay until newer ones replace them. To hide a story, add its web address, or a few words from it, to 'hide'.",
     "years": 3,
+    "keep_newest": 3,
     "names": [
       "Evanseck"
     ],

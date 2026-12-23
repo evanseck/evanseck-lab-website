@@ -760,16 +760,17 @@ def duquesne_news_items():
     if not f.exists():
         return []
     out = []
-    years = int(json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8"))
-                .get("duquesne_news", {}).get("years", 3))
+    cfg = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("duquesne_news", {})
+    years, newest = int(cfg.get("years", 3)), int(cfg.get("keep_newest", 3))
     since = datetime.date.today() - datetime.timedelta(days=round(365.25 * years))
-    for i in json.loads(f.read_text(encoding="utf-8")).get("items", []):
+    stories = sorted(json.loads(f.read_text(encoding="utf-8")).get("items", []), key=lambda i: i.get("date", ""), reverse=True)
+    for n, i in enumerate(stories):
         try:
             d = datetime.date.fromisoformat(i["date"])
         except (KeyError, ValueError):
             continue
-        if d < since:
-            continue                                    # older than the window (default 3 years)
+        if d < since and n >= newest:
+            continue                                    # over 3 years old, and newer ones have taken its place
         times = "Times" in i.get("source", "")
         m = {"title": i["title"], "link": i["url"],
              "link_text": "Read it in the Duquesne Times" if times else
