@@ -46,7 +46,7 @@ def load_topics(content_dir):
             if p.name.startswith("_") or p.name == "topic.md":
                 continue
             rr = read_front(p)
-            if rr and rr[0].get("title"):
+            if rr and rr[0].get("title") and not rr[0].get("hidden"):
                 subs.append({"path": p, "meta": rr[0], "body": rr[1], "slug": re.sub(r"^\d+-", "", p.stem)})
         topics.append({"path": d / "topic.md", "meta": r[0], "body": r[1], "slug": re.sub(r"^\d+-", "", d.name),
                        "subs": subs})

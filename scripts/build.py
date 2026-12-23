@@ -245,7 +245,7 @@ def research_areas():
     return areas
 
 
-def research_topics():
+def research_topics(hidden=False):
     """The two-level Research tab: each folder in content/research/ is a broad topic (its topic.md holds
     the title, intro and collaborators) and the numbered .md files inside it are its subtopics.
     Returns [] when there are no topic folders, and the older flat list of areas is used instead."""
@@ -266,6 +266,8 @@ def research_topics():
             if not rr or not rr[0].get("title"):
                 if rr is not None:
                     warn(p, "skipped: needs a 'title:' line.")
+                continue
+            if rr[0].get("hidden") and not hidden:          # "hidden: true" keeps a subtopic off the site
                 continue
             subs.append((p, rr[0], rr[1], re.sub(r"^\d+-", "", p.stem)))
         topics.append((d / "topic.md", m, b, re.sub(r"^\d+-", "", d.name), subs))
@@ -1446,6 +1448,23 @@ def topic_collaborators(m, slug, everyone=False):
     return [e for e in out.values() if everyone or e["show"] == "Yes"]
 
 
+def subtopic_code(topic_path, sub_path):
+    """1a, 1b, 2a ...: the topic folder's number and the subtopic file's, as a letter (for the shared sheet)."""
+    t, s = re.match(r"(\d+)", topic_path.parent.name), re.match(r"(\d+)", sub_path.stem)
+    return f"{t.group(1)}{chr(96 + int(s.group(1)))}" if t and s and 1 <= int(s.group(1)) <= 26 else ""
+
+
+def subtopic_values(m, b):
+    return {"show": "No" if m.get("hidden") else "Yes", "title": one_line(m.get("title")),
+            "text": html.unescape(paragraphs(b)), "keywords": "; ".join(str(k) for k in m.get("keywords") or [])}
+
+
+def research_list():
+    """The research subtopics as they are in the files, hidden ones too, for the shared sheet."""
+    return [{"code": subtopic_code(tp, sp), "area": one_line(tm["title"]), **subtopic_values(sm, sb)}
+            for tp, tm, _, _, subs in research_topics(hidden=True) for sp, sm, sb, _ in subs if subtopic_code(tp, sp)]
+
+
 def people_list(people, alumni, topics):
     """What the website shows now, for the shared sheet's own helper (tools/people-sheet/sync.gs) to copy back."""
     current = [{"name": m["name"], "role": one_line(current_role(m, p)), **current_values(m, html.unescape(b))} for p, m, b in people
@@ -1454,7 +1473,7 @@ def people_list(people, alumni, topics):
                for _, m, b in alumni]
     collabs = [{"show": e["show"], "area": m["title"], "name": e["name"], "affiliation": e["affiliation"], "url": e["url"]}
                for _, m, _, slug, _ in topics for e in topic_collaborators(m, slug, everyone=True)]
-    return {"current": current, "members": members, "collaborators": collabs}
+    return {"current": current, "members": members, "collaborators": collabs, "research": research_list()}
 
 
 def build_research_topics(topics, pubs_by_doi, assigned):

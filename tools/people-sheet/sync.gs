@@ -4,7 +4,7 @@
  * Paste into Extensions > Apps Script, press Save, choose "setup" and press Run once.
  *
  * Every hour it reads what the website shows and
- *   - adds new members, graduates and collaborators as new rows at the bottom of their tab;
+ *   - adds new members, graduates, collaborators and research subtopics as new rows at the bottom of their tab;
  *   - updates a cell when it was changed on the website and nobody has changed it here since.
  * It never deletes a row and never overwrites something typed here.
  * (The other direction, sheet to website, is done by the website itself.)
@@ -20,7 +20,20 @@ const TABS = {
   collaborators: { tab: 'Collaborators',
              cols: { 'Show on website': 'show', 'Research area': 'area', 'Name': 'name', 'Affiliation': 'affiliation', 'Web link': 'url' },
              info: {} },
+  // This tab is made by the helper itself the first time.
+  research: { tab: 'Research', main: 'Title',
+             cols: { 'Show on website': 'show', 'Title': 'title', 'Description': 'text', 'Keywords for papers': 'keywords' },
+             info: { 'Code': 'code', 'Research area': 'area' },
+             make: { heads: ['Code', 'Research area', 'Show on website', 'Title', 'Description', 'Keywords for papers'],
+                     widths: [60, 190, 120, 280, 640, 340], fixed: 1, lists: { 'Show on website': ['Yes', 'No'] } } },
 };
+const RESEARCH_HELP = [
+  ['Research tab', true],
+  ['Change a subtopic\'s title or description. In the description, start a new paragraph with Ctrl+Enter (Mac: Command+Enter).', false],
+  ['To take a subtopic off the website, choose No in the "Show on website" column. Please do not delete the row.', false],
+  ['To add a subtopic, use the next empty row: choose the research area and type a title. Leave Code empty; it fills in by itself. If you leave the description empty, the website says "Description coming soon."', false],
+  ['Keywords for papers: a new paper is listed under a subtopic when its title contains one of these words. Separate them with semicolons.', false],
+];
 
 function setup() {
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
@@ -38,10 +51,32 @@ function sync() {
     const store = PropertiesService.getDocumentProperties();
     const last = store.getProperties();                 // what the website showed at the previous run
     const next = {};
+    if ((site.research || []).length) makeResearchTab(site.research);
     Object.keys(TABS).forEach(key => syncTab(key, site[key] || [], last, next));
     if (Object.keys(next).length) store.setProperties(next);
   } finally {
     lock.releaseLock();
+  }
+}
+
+function makeResearchTab(entries) {
+  const book = SpreadsheetApp.getActiveSpreadsheet(), conf = TABS.research, make = conf.make;
+  if (book.getSheetByName(conf.tab)) return;
+  const sheet = book.insertSheet(conf.tab, book.getSheets().length), n = make.heads.length;
+  sheet.getRange(1, 1, 1, n).setValues([make.heads]).setBackground('#1C1F24').setFontColor('#FFFFFF').setFontWeight('bold');
+  sheet.getRange(1, 1, 60, n).setFontFamily('Arial').setVerticalAlignment('top').setWrap(true);
+  sheet.getRange(2, 1, 59, make.fixed).setBackground('#F1F2F4');
+  sheet.getRange(2, make.fixed + 1, 59, n - make.fixed).setBackground('#FFF9E0');
+  make.widths.forEach((w, i) => sheet.setColumnWidth(i + 1, w));
+  sheet.setFrozenRows(1);
+  const lists = Object.assign({ 'Research area': entries.map(e => e.area).filter((a, i, all) => all.indexOf(a) === i) }, make.lists);
+  Object.keys(lists).forEach(h => sheet.getRange(2, make.heads.indexOf(h) + 1, 59, 1).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(lists[h], true).build()));
+  const help = book.getSheetByName('How to use');
+  if (help) {
+    const row = help.getLastRow() + 2;
+    RESEARCH_HELP.forEach((h, i) => help.getRange(row + i, 1).setValue(h[0]).setWrap(true).setFontFamily('Arial')
+      .setFontSize(h[1] ? 12 : 11).setFontWeight(h[1] ? 'bold' : 'normal'));
   }
 }
 
@@ -61,28 +96,34 @@ function syncTab(key, entries, last, next) {
   const all = Object.assign({}, conf.cols, conf.info);
   if (Object.keys(all).some(h => head.indexOf(h) < 0)) { console.log(conf.tab + ': a heading is missing'); return; }
   const at = h => head.indexOf(h);
-  const nameCol = at('Name'), areaCol = at('Research area');
+  const byCode = !!conf.info['Code'];
+  const nameCol = at(conf.main || 'Name'), areaCol = at('Research area'), codeCol = at('Code');
+  const label = e => (byCode ? e.title : e.name);
   let end = 1;                                          // the first free row, as an index into values
   values.forEach((r, i) => { if (i && clean(r[nameCol])) end = i + 1; });
 
   entries.forEach(e => {
-    const id = key + '|' + (e.area ? clean(e.area).toLowerCase() + '|' : '') + nameKey(e.name);
+    const id = key + '|' + (byCode ? e.code : (e.area ? clean(e.area).toLowerCase() + '|' : '') + nameKey(e.name));
     const now = {};
     Object.keys(conf.cols).forEach(h => { now[conf.cols[h]] = clean(e[conf.cols[h]]); });
     const before = last[id] ? JSON.parse(last[id]) : null;
     let row = -1;
     for (let i = 1; i < values.length && row < 0; i++) {
-      if (nameKey(values[i][nameCol]) !== nameKey(e.name)) continue;
+      if (byCode && clean(values[i][codeCol])) {
+        if (clean(values[i][codeCol]).toLowerCase() === e.code) row = i;
+        continue;
+      }
+      if (nameKey(values[i][nameCol]) !== nameKey(label(e))) continue;
       const area = areaCol < 0 ? '' : clean(values[i][areaCol]).toLowerCase();
       if (areaCol < 0 || area === clean(e.area).toLowerCase() || area === 'both') row = i;
     }
     if (row < 0) {
       // Not in the sheet. Seen before means somebody deleted the row here on purpose: leave it out.
       // Collaborators set to No are not worth a new row.
-      if (!before && e.show !== 'No') {
+      if (!before && (byCode || e.show !== 'No')) {
         const line = head.map(h => (all[h] ? text(e[all[h]]) : ''));
         const range = sheet.getRange(end + 1, 1, 1, head.length);
-        if (end > 1) sheet.getRange(end, 1, 1, head.length).copyTo(range, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+        if (end > 1 && !byCode) sheet.getRange(end, 1, 1, head.length).copyTo(range, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
         range.setValues([line]);
         values[end] = line;
         end++;
