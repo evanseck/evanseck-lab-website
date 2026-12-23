@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "papers": [
   {
    "person": "Sarah Kochanek",
@@ -141,6 +141,63 @@
    ]
   },
   {
+   "person": "Elisabeth Latawiec",
+   "now": "Chemistry Ph.D. program, Northwestern University",
+   "title": "Enhancing Spectral Resolution for Detecting Chirality-Induced Spin Selectivity in DNA Hairpins Using Photogenerated Radical Pairs",
+   "date": "2026-06-23",
+   "venue": "The Journal of Physical Chemistry Letters",
+   "doi": "https://doi.org/10.1021/acs.jpclett.6c01694",
+   "authors": [
+    "Elisabeth I. Latawiec",
+    "Graeme Copley",
+    "Yunfan Qiu",
+    "Matthew D. Krzyaniak",
+    "Michael R. Wasielewski"
+   ],
+   "type": "article",
+   "people": [
+    "Elisabeth Latawiec"
+   ]
+  },
+  {
+   "person": "Laura Andreola",
+   "now": "Chemistry Ph.D. program, University of Georgia",
+   "title": "Revisiting the Mechanism and Origin of Selectivity in Pd(II) Catalyzed Conjugate Additions of Arylboronic Acids",
+   "date": "2026-05-27",
+   "venue": "ChemRxiv",
+   "doi": "https://doi.org/10.26434/chemrxiv.15003947/v1",
+   "authors": [
+    "Laura R. Andreola",
+    "Olaf Wiest",
+    "Steven E. Wheeler"
+   ],
+   "type": "preprint",
+   "people": [
+    "Laura Andreola"
+   ]
+  },
+  {
+   "person": "Laura Andreola",
+   "now": "Chemistry Ph.D. program, University of Georgia",
+   "title": "Dynamic Kinetic Resolution of Spirocyclopropyl Allenes in a (4+3)-Cycloaddition Approach Toward Cyclohepta[cd]indolones",
+   "date": "2026-05-27",
+   "venue": "ChemRxiv",
+   "doi": "https://doi.org/10.26434/chemrxiv.15003975/v1",
+   "authors": [
+    "Jiyoon Kim",
+    "Laura R. Andreola",
+    "Reinhard C. L. Bartsch",
+    "Kuang Gu",
+    "Allen G. Oliver",
+    "Olaf Wiest",
+    "Brandon L. Ashfeld"
+   ],
+   "type": "preprint",
+   "people": [
+    "Laura Andreola"
+   ]
+  },
+  {
    "person": "Sarah Kochanek",
    "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
    "title": "Targeting Multiple KRAS Mutations with High-Affinity Macrocyclic Inhibitors: From Discovery to Preclinical Validation",
@@ -249,6 +306,33 @@
    ]
   },
   {
+   "person": "Elisabeth Latawiec",
+   "now": "Chemistry Ph.D. program, Northwestern University",
+   "title": "Exploring allomelanin: A comparative analysis via natural product extraction and synthesis",
+   "date": "2026-02-13",
+   "venue": "Science Advances",
+   "doi": "https://doi.org/10.1126/sciadv.ady4848",
+   "authors": [
+    "Sofia Åman",
+    "Lauren M. Irie",
+    "Shengyi Su",
+    "Zofia E. Siwicka",
+    "James J. La Clair",
+    "Brianna N. Kalaj",
+    "Elisabeth I. Latawiec",
+    "P H Karanjkar",
+    "Michael R. Wasielewski",
+    "Ali Dhinojwala",
+    "Michael D. Burkart",
+    "Omar K. Farha",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Elisabeth Latawiec"
+   ]
+  },
+  {
    "person": "Eliza A. Ruben",
    "now": "Director, University of Oklahoma Protein Core Facility",
    "title": "Cryo-EM structures reveal the molecular mechanism of SUMO E1–E2 thioester transfer",
@@ -273,6 +357,51 @@
    "type": "article",
    "people": [
     "Eliza A. Ruben"
+   ]
+  },
+  {
+   "person": "Elisabeth Latawiec",
+   "now": "Chemistry Ph.D. program, Northwestern University",
+   "title": "Detecting chirality-induced spin selectivity in chromophore-linked DNA hairpins using photogenerated radical pairs",
+   "date": "2025-08-05",
+   "venue": "Proceedings of the National Academy of Sciences",
+   "doi": "https://doi.org/10.1073/pnas.2515120122",
+   "authors": [
+    "Elisabeth I. Latawiec",
+    "Alessandro Chiesa",
+    "Yunfan Qiu",
+    "Nikolai A. Tcyrulnikov",
+    "Ryan Michael Young",
+    "Stefano Carretta",
+    "Matthew D. Krzyaniak",
+    "Michael R. Wasielewski"
+   ],
+   "type": "article",
+   "people": [
+    "Elisabeth Latawiec"
+   ]
+  },
+  {
+   "person": "Elisabeth Latawiec",
+   "now": "Chemistry Ph.D. program, Northwestern University",
+   "title": "Allomelanin-Inspired Polyurethane Nanocomposites with Multi-Radiation Resistance and Enhanced Mechanical Properties",
+   "date": "2025-06-30",
+   "venue": "ACS Applied Materials & Interfaces",
+   "doi": "https://doi.org/10.1021/acsami.5c05674",
+   "authors": [
+    "Lauren M. Irie",
+    "Broderick Lewis",
+    "Ashley K. Nensel",
+    "Elisabeth I. Latawiec",
+    "Anni J. Kuningas",
+    "Michael R. Wasielewski",
+    "Zheng Wang",
+    "Kenneth R. Shull",
+    "Nathan C. Gianneschi"
+   ],
+   "type": "article",
+   "people": [
+    "Elisabeth Latawiec"
    ]
   },
   {
@@ -387,6 +516,31 @@
    ]
   },
   {
+   "person": "Elisabeth Latawiec",
+   "now": "Chemistry Ph.D. program, Northwestern University",
+   "title": "Enhancing Photogenerated Radical Pair Properties in Donor-Chromophore-Acceptor Systems for Quantum Information Applications",
+   "date": "2024-10-16",
+   "venue": "The Journal of Physical Chemistry A",
+   "doi": "https://doi.org/10.1021/acs.jpca.4c05015",
+   "authors": [
+    "Paige J. Brown",
+    "Yunfan Qiu",
+    "Elisabeth I. Latawiec",
+    "Brian T. Phelan",
+    "Nikolai A. Tcyrulnikov",
+    "Jonathan R. Palmer",
+    "Matthew D. Krzyaniak",
+    "Sebastian M. Kopp",
+    "Yuheng Huang",
+    "Ryan Michael Young",
+    "Michael R. Wasielewski"
+   ],
+   "type": "article",
+   "people": [
+    "Elisabeth Latawiec"
+   ]
+  },
+  {
    "person": "Orlando Acevedo",
    "now": "Professor, University of Miami",
    "title": "Monte Carlo QM/MM simulation studies of the Cannizzaro reaction in ionic liquids for improved biofuel production",
@@ -462,7 +616,7 @@
     "Eliza A. Ruben",
     "Zongyang Lv",
     "Patrick Sung",
-    "Robert Hromas",
+    "Robert A. Hromas",
     "Guangrong Zheng",
     "Daohong Zhou",
     "et al."
