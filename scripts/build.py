@@ -228,6 +228,11 @@ def lattice_svg():
     visible_hexes = [d for cx, cy, d in hex_paths if cx > 800 and -20 < cy < 480]
     for d in rnd.sample(visible_hexes, min(6, len(visible_hexes))):
         pulses.append(f'<path class="pl ring" pathLength="100" style="--pd:{rnd.uniform(0, 12):.1f}s;--pt:{rnd.uniform(9, 14):.1f}s" d="{d}"/>')
+    # The same slow signals for the part that shows faintly behind the text (its own random numbers, so the right side stays as it was).
+    more = random.Random(11)
+    middle_traces = [d for x, d in trace_paths if 480 < x <= 760]
+    for d in more.sample(middle_traces, min(9, len(middle_traces))):
+        pulses.append(f'<path class="pl" pathLength="100" style="--pd:{more.uniform(0, 9):.1f}s;--pt:{more.uniform(5, 9):.1f}s" d="{d}"/>')
     return (f'<svg class="lattice" viewBox="0 0 1100 460" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">'
             f'<path class="hx" d="{" ".join(hexes)}"/>{"".join(traces)}{"".join(pulses)}{"".join(nodes)}{"".join(gold)}</svg>')
 
