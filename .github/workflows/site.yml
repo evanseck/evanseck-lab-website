@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install markdown pyyaml pillow pillow-heif pypdf pypdfium2 openpyxl
+      - run: pip install markdown pyyaml pillow pillow-heif pypdf pypdfium2 openpyxl "opencv-python-headless>=4.10,<5"
 
       - name: Fetch publications, dissertations, covers, Duquesne news, GRS, ACS meetings and Instagram (daily and manual runs)
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 10 * * *'
