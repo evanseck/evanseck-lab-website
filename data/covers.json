@@ -1,5 +1,14 @@
 {
  "updated": "2026-12-23",
  "covers": [],
+ "waiting": {
+  "10.1002/jmv.28141": {
+   "record": "Inside Front Cover Image, Volume 95, Number 1, January 2023",
+   "venue": "Journal of Medical Virology",
+   "title": "Bioinformatics analysis of the s2m mutations within the SARS‐CoV‐2 Omicron lineages",
+   "source": "https://doi.org/10.1002/jmv.28467",
+   "issue": 23
+  }
+ },
  "checked": {}
 }
