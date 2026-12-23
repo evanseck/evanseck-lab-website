@@ -57,7 +57,7 @@ def square(im, by_hand=""):
         face = find_face(im)
         if face:
             x, y, w = face
-            side = w * FACE
+            side = max(min(w * FACE, 2 * min(x, W - x)), w * 1.55)      # tighter near the photo's edge, to stay centred
             top = y - side * UP
         else:
             x, side, top = W / 2, min(W, H), 0
