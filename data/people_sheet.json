@@ -933,5 +933,55 @@
    "url": "https://www.researchgate.net/profile/Evangelia-Kotsikorou",
    "base": {}
   }
+ ],
+ "research": [
+  {
+   "code": "1a",
+   "area": "Biophysical Chemistry",
+   "show": "Yes",
+   "title": "Structure and Dynamics",
+   "text": "RNA displays a dynamic nature and overall high flexibility compared to proteins, making the study of its structure and dynamics essential for understanding its behavior in the solution phase and across ionic environments. We employ atomistic unbiased molecular dynamics to study the impact of magnesium ions and various mutation profiles on the structure and dynamics of RNA.\n\nOutside of magnesium, monovalent ions and pH effects on genomic oligonucleotides are also of interest to the group. When investigating pH effects and non-canonical protonation states, we employ parameter generation and validation pipelines.",
+   "keywords": "s2m; RNA; magnesium; Mg2+; molecular dynamics; entropy; entropic; mutation; stem loop; stem-loop; hairpin; ion; protonation; pH"
+  },
+  {
+   "code": "1b",
+   "area": "Biophysical Chemistry",
+   "show": "Yes",
+   "title": "Dimerization",
+   "text": "Dimerization of viral gRNA is crucial to the retroviral life cycle. In the Evanseck lab, we leverage enhanced and traditional sampling techniques to create atomistic models of viral gRNA dimerization pathways. These high-resolution models open the door for future experimental and pharmaceutical research on stubborn, endemic diseases, which may lead to new treatment options for those suffering with such diseases.",
+   "keywords": "dimer; kissing; extended duplex; homodimer; dimerization initiation"
+  },
+  {
+   "code": "1c",
+   "area": "Biophysical Chemistry",
+   "show": "Yes",
+   "title": "Secondary Structure Transitions",
+   "text": "Transitions from one distinct RNA secondary structure to another, and the formation of secondary structures from single-stranded RNA, are ubiquitous in biological systems and present attractive pharmaceutical targets. However, the study of these transitions using conventional unbiased MD methods is intractable due to the long timescales (> seconds) of these transitions. We use nudged elastic band, umbrella sampling and Markov state modeling to discover viable transition pathways at atomistic resolution and offer novel metastable intermediate states as potential pharmaceutical targets.",
+   "keywords": "secondary structure; folding; refolding; conformational transition; nudged elastic band; umbrella sampling; Markov state; metastable"
+  },
+  {
+   "code": "2a",
+   "area": "Organic Chemistry",
+   "show": "Yes",
+   "title": "Aggregation",
+   "text": "One of the research topics we investigate is the role of the physical model in our QM systems. In particular, we investigate the role of solute–solvent interactions and aggregation in the context of different reaction steps. This often involves investigating new or alternative pathways where explicit solvent and other reactant interactions are necessary to fully understand what actually occurs. In particular, we have found that modeling explicit interactions, such as lithium and solvent interactions, in key steps alters the pathway, and therefore the selectivity, of azomethine ylide formation from N-oxides.",
+   "keywords": "aggregat; LDA; lithium; explicit solv; solvation; N-oxide; ylide; multi-ion"
+  },
+  {
+   "code": "2b",
+   "area": "Organic Chemistry",
+   "show": "Yes",
+   "title": "Reaction Pathways: Expanding the Scope of N-Oxide Chemistry",
+   "text": "Two competing mechanisms have been proposed for forming 1,3-dipoles from N-oxides: one through an iminium ion and one through a multi-ion bridged intermediate. Our previous studies showed that the multi-ion bridged pathway is energetically preferred.\n\nHowever, our understanding of the complex ionic atmosphere created by lithium diisopropylamide (LDA) and tetrahydrofuran (THF) aggregation, and of its impact along the reaction path, is still in its infancy, especially across ylide precursors with different substituents and heteroatoms. We therefore examine the mechanistic, structural, and energetic consequences of aggregation and charge in the immediate ionic atmosphere as 1,3-dipoles are generated for [3+2] cycloadditions. This work aims to expand the scope of N-oxide chemistry and to support feasible syntheses of novel pharmaceutical compounds.",
+   "keywords": "cycloaddition; [3 + 2]; [3+2]; 1,3-dipole; dipolar; azanorbornane; iminium; S-oxide; sulfoxonium"
+  },
+  {
+   "code": "2c",
+   "area": "Organic Chemistry",
+   "show": "Yes",
+   "title": "Subtopic 3 (title to come)",
+   "text": "",
+   "keywords": ""
+  }
  ]
 }

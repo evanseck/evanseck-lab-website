@@ -1,0 +1,20 @@
+{
+ "erik d holmstrom | university of kansas": {
+  "name": "Erik D. Holmstrom",
+  "url": "https://orcid.org/0000-0003-2624-0806",
+  "how": "ORCID",
+  "checked": "2026-12-23"
+ },
+ "jeffrey j rohde | franciscan university of steubenville": {
+  "name": "Jeffrey J. Rohde",
+  "url": "https://orcid.org/0000-0002-4473-305X",
+  "how": "ORCID",
+  "checked": "2026-12-23"
+ },
+ "douglas j fox | gaussian inc": {
+  "name": "Douglas J. Fox",
+  "url": "https://openalex.org/authors/A5054580155",
+  "how": "OpenAlex",
+  "checked": "2026-12-23"
+ }
+}
