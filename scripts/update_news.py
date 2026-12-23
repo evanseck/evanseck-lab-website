@@ -384,7 +384,7 @@ def main():
                     if not any(h in i["url"].lower() or h in (i["title"] + " " + i["excerpt"]).lower() for h in hide)),
                    key=lambda i: i["date"], reverse=True)
     # The newest few stay however old they are, until newer ones replace them; the rest go after `years`.
-    newest = int(CONFIG.get("keep_newest", 3))
+    newest = int(CONFIG.get("keep_newest", 4))
     kept = [i for n, i in enumerate(shown) if n < newest or i["date"] >= since.isoformat()]
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({

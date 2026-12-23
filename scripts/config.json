@@ -54,10 +54,14 @@
     "check_acs_pages": true,
     "seconds_between_requests": 2.0
   },
+  "news": {
+    "_help": "The News part of the Announcements tab shows only this many items, newest first. An item stays until a newer one takes its place, however old it is.",
+    "max_shown": 4
+  },
   "duquesne_news": {
     "_help": "Weekly search of Duquesne's own news for stories that mention Dr. Evanseck or a current group member (see scripts/update_news.py). Stories come down after 'years', but the 'keep_newest' newest ones always stay until newer ones replace them. To hide a story, add its web address, or a few words from it, to 'hide'.",
     "years": 3,
-    "keep_newest": 3,
+    "keep_newest": 4,
     "names": [
       "Evanseck"
     ],
