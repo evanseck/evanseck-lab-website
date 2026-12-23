@@ -1,5 +1,5 @@
 {
-  "_help": "One entry per research video. The monthly task picks the next published paper that has no entry here. topic: rna or organic; subtopic: one of the Research tab's six.",
+  "_help": "One entry per research video. The monthly task picks the next published paper that has no entry here. topic: rna or organic; subtopic: one of the Research tab's six. caption: the Instagram caption (must contain the DOI). instagram: post = goes to Instagram when merged, if that is switched on; hold = only by the button. instagram_link: filled in once posted.",
   "videos": [
     {
       "doi": "10.1021/acsphyschemau.5c00031",
@@ -10,7 +10,9 @@
       "script": "tools/video/rna/rna2.py",
       "file": "rna-kissing-complexes",
       "made": "2026-12-20",
-      "status": "narrated 2026-12-22; awaiting Dr. Evanseck's review before posting"
+      "status": "narrated 2026-12-22; awaiting Dr. Evanseck's review before posting",
+      "caption": "When two RNA hairpins meet, they can kiss.\n\nIf the loops of two hairpins match, they can pair up and join as a dimer, called a kissing complex. This paper builds the first structural models of these pairs for the s2m element of SARS-CoV, SARS-CoV-2 and its Delta variant.\n\nStructural Prediction of Coronavirus s2m Kissing Complexes and Extended Duplexes\nACS Phys. Chem. Au 2025\ndoi.org/10.1021/acsphyschemau.5c00031\n\n#RNA #CompChem #Biophysics",
+      "instagram": "hold"
     },
     {
       "doi": "10.1021/acs.joc.4c03090",
@@ -21,7 +23,9 @@
       "script": "tools/video/organic/org.py",
       "file": "organic-aggregation",
       "made": "2026-12-20",
-      "status": "narrated 2026-12-22; molecules are RDKit models, redo with the Supporting Information coordinates once readable; awaiting Dr. Evanseck's review before posting"
+      "status": "narrated 2026-12-22; molecules are RDKit models, redo with the Supporting Information coordinates once readable; awaiting Dr. Evanseck's review before posting",
+      "caption": "How does a reaction happen? The answer can depend on what goes into the model.\n\nThis paper follows an N-oxide as it reacts with LDA in THF to form an azomethine ylide. With one LDA and one THF in the model, breaking the nitrogen-oxygen bond costs 44.6 kcal/mol. Add a second LDA, and the barrier drops to 28.7.\n\nN-Oxide Insertion into LDA Dimeric Aggregates for Azomethine Ylide Formation\nJ. Org. Chem. 2025\ndoi.org/10.1021/acs.joc.4c03090\n\n#OrganicChemistry #CompChem #Chemistry",
+      "instagram": "hold"
     },
     {
       "doi": "10.1261/rna.080576.125",
@@ -32,7 +36,9 @@
       "script": "tools/video/rna-omicron/omicron.py",
       "file": "rna-s2m-omicron",
       "made": "2026-12-21",
-      "status": "narrated 2026-12-22 with the NMR structure PDB 9QZJ in scenes 3 and 7; awaiting Dr. Evanseck's review before posting"
+      "status": "narrated 2026-12-22 with the NMR structure PDB 9QZJ in scenes 3 and 7; awaiting Dr. Evanseck's review before posting",
+      "caption": "Omicron lost a large piece of a small RNA element called s2m. What does the rest look like, and how does it move?\n\nNMR measurements and computer simulations show a stem that holds fairly still, and a loop where most of the bases keep moving.\n\nIntegrated NMR and MD structure and dynamics of the stem–loop-II motif (s2m) from the Omicron variant of SARS-CoV-2\nRNA 2025\ndoi.org/10.1261/rna.080576.125\n\n#RNA #NMR #CompChem",
+      "instagram": "hold"
     }
   ]
 }

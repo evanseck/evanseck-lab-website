@@ -92,7 +92,10 @@
   "instagram": {
     "_help": "The lab's Instagram posts (scripts/update_instagram.py). Needs the INSTAGRAM_TOKEN secret. To hide a post, add its link to 'hide'.",
     "max_posts": 60,
-    "hide": []
+    "hide": [],
+    "_help_posting": "post_on_merge: true = a new video is posted to Instagram as soon as its pull request is merged (scripts/post_instagram.py). ai_label: true = Instagram's 'AI info' label, for the computer voice.",
+    "post_on_merge": false,
+    "ai_label": true
   },
   "hall_of_fame": {
     "_note": "Slides in content/hall-of-fame are shown only if their text contains 'require'. 'fix' corrects spelling on the slides.",
