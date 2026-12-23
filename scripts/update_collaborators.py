@@ -165,6 +165,8 @@ def main():
         per_topic[t["slug"]] = people
         cand_ids |= set(people)
     records = author_records(cand_ids) if cand_ids else {}
+    from keep_missing import keep_missing
+    before = json.loads(OUT.read_text(encoding="utf-8")).get("topics", {}) if OUT.exists() else {}
     for slug, people in per_topic.items():
         keep, seen = [], set()
         for aid, e in people.items():
@@ -181,6 +183,9 @@ def main():
                          "institution": inst[0] if inst else e["institution"],
                          "orcid": (rec.get("orcid") or e["orcid"] or "").replace("https://orcid.org/", ""),
                          "shared_papers": len(e["papers"]), "last_year": e["year"]})
+        keep = keep_missing(f"collaborators, {slug}", before.get(slug, []), keep, key=lambda x: " ".join(key(x["name"]) or [x["name"]]),
+                            wanted=lambda x: key(x["name"]) not in ours and key(x["name"]) not in hide
+                            and int(x.get("last_year") or 0) >= since)
         keep.sort(key=lambda x: (-x["shared_papers"], -x["last_year"], x["name"]))
         result[slug] = keep
         print(f"{slug}: {len(keep)} collaborators from {len(topic_dois[slug])} papers")

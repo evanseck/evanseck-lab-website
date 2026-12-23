@@ -304,6 +304,25 @@ def collect(people, pis, co, start_for, label, cache):
     return sorted(merged.values(), key=lambda x: x["date"], reverse=True)
 
 
+def not_lost(path, label, papers, people, start_for):
+    """Keep a paper that is suddenly missing for two weeks (keep_missing.py), as long as its author is
+    still on that list, it is recent enough and it is not hidden."""
+    from keep_missing import keep_missing
+    try:
+        old = json.loads(path.read_text(encoding="utf-8")).get("papers", [])
+    except Exception:
+        old = []
+    who = {p["name"]: start_for(p) for p in people}
+    hide = {d.lower().replace("https://doi.org/", "") for d in SETTINGS.get("hide_dois", [])}
+    known = group_dois()
+    title = lambda x: re.sub(r"[^a-z0-9]", "", x["title"].lower())
+    bare = lambda x: x.get("doi", "").lower().replace("https://doi.org/", "")
+    out = keep_missing(label, old, papers, key=title, wanted=lambda x: x["person"] in who
+                       and (not who[x["person"]] or x["date"] >= who[x["person"]][: len(x["date"])])
+                       and not (bare(x) and (bare(x) in hide or bare(x) in known)))
+    return sorted(out, key=lambda x: x["date"], reverse=True)
+
+
 def save(path, papers):
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps({"updated": datetime.date.today().isoformat(), "papers": papers}, indent=1,
@@ -325,10 +344,14 @@ def main():
         cache = json.loads(FOUND.read_text(encoding="utf-8"))
     except Exception:
         cache = {}
-    papers = collect(alumni(), pis, co, after_leaving, "Alumnus", cache)[: int(SETTINGS.get("max", 40))]
+    past, most = alumni(), int(SETTINGS.get("max", 40))
+    papers = collect(past, pis, co, after_leaving, "Alumnus", cache)[:most]
+    papers = not_lost(OUT, "papers by past members", papers, past, after_leaving)[:most]
     save(OUT, papers)
     print(f"Saved {len(papers)} recent papers by past members.")
-    members = collect(current_members(), pis, co, lambda p: "", "Member", cache)   # current members: any year
+    now = current_members()
+    members = collect(now, pis, co, lambda p: "", "Member", cache)   # current members: any year
+    members = not_lost(MEMBERS_OUT, "papers by current members", members, now, lambda p: "")
     save(MEMBERS_OUT, members)
     print(f"Saved {len(members)} papers by current members with other groups.")
     FOUND.write_text(json.dumps(dict(sorted(cache.items())), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
