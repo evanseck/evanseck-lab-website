@@ -26,13 +26,14 @@ for the lab Instagram and the Research tab of the website. One new video is made
 - Check every number, label, residue range and palindrome against the paper before rendering.
 
 ## The voice (narrate.py)
+0. Once per session: `python3 tools/video/narrate.py get-voice /tmp/voice` (a folder outside the repository).
 1. Write `story.json` in the video's folder: one list of sentences per scene.
 2. `python3 tools/video/narrate.py speak tools/video/<folder> --voice <folder with the voice files>`. It prints how each
    sentence is pronounced: read that and respell what is wrong ("s two m", "SARS Co V", or `[[phonemes]]`).
 3. The script takes its timing from `cues.json` (`T = narrate.Timing(HERE)`, `T.at(scene, sentence)`, `T.end`, `T.credits`),
    and adds the sound after drawing. The last scene shows `narrate.CREDIT`.
-The voice is Piper's en_US-ryan-high (huggingface.co/rhasspy/piper-voices, folder en/en_US/ryan/high). Its recordings
-are CC BY-NC-ND: credit it, and never put the voice files in this repository.
+The voice is Piper's en_US-ryan-high, from Piper's GitHub release. It is for non-commercial use with credit:
+show `narrate.CREDIT`, and never put the voice files in this repository.
 
 ## Setup in a fresh session
 ```
