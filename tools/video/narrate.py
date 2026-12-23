@@ -2,12 +2,14 @@
 Voiceover for the research videos. Each video folder has a story.json: one list of sentences per scene,
 in plain words, saying only what the paper says.
 
+    python3 tools/video/narrate.py get-voice DIR                           # once: downloads the voice into DIR
     python3 tools/video/narrate.py speak tools/video/organic --voice DIR   # speaks story.json
     python3 tools/video/organic/org.py                                     # draws the scenes, timed to the voice, adds the sound
 
-speak needs Piper (pip install --break-system-packages piper-tts) and the voice en_US-ryan-high
-(.onnx and .onnx.json) from huggingface.co/rhasspy/piper-voices. The voice's recordings (RyanSpeech) are
-CC BY-NC-ND: credit it in the last scene, and never put the voice files in this repository.
+speak needs Piper (pip install --break-system-packages piper-tts) and the voice en_US-ryan-high, which
+get-voice takes from Piper's own GitHub release (the same file as on huggingface.co/rhasspy/piper-voices).
+The voice is for non-commercial use with credit (its model card says CC BY-NC-SA, the RyanSpeech paper
+CC BY-NC-ND): credit it in the last scene, and never put the voice files in this repository.
 It writes voice/scene<n>.wav (not in the repository) and cues.json (when each sentence starts and ends).
 The scripts take their timing from cues.json, so stills can be drawn without the voice.
 """
@@ -21,6 +23,30 @@ PAUSE = 0.42          # seconds between sentences
 RATE = 1.04           # above 1: slower
 CREDIT = ("Narration: our plain-language summary of the paper, AI-generated voice (Piper, \u201cryan\u201d; "
           "RyanSpeech corpus, Zandie et al., 2021).")
+
+
+VOICE_URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-ryan-high.tar.gz"
+VOICE_SHA256 = "b3990d7606e183ec8dbfba70a4607074f162de1a0c412e0180d1ff60bb154eca"
+
+
+def get_voice(folder):
+    """Download the voice (about 105 MB) and check that it is the one the other videos use."""
+    import hashlib
+    import tarfile
+    os.makedirs(folder, exist_ok=True)
+    pack = os.path.join(folder, "voice.tar.gz")
+    subprocess.run(["curl", "-fsSL", "--retry", "3", "-o", pack, VOICE_URL], check=True)
+    with tarfile.open(pack) as t:
+        for m in t.getmembers():
+            if m.isfile() and m.name.endswith((".onnx", ".onnx.json")):
+                name = "en_US-ryan-high.onnx" + (".json" if m.name.endswith(".json") else "")
+                with open(os.path.join(folder, name), "wb") as f:
+                    f.write(t.extractfile(m).read())
+    os.remove(pack)
+    got = hashlib.sha256(open(os.path.join(folder, "en_US-ryan-high.onnx"), "rb").read()).hexdigest()
+    if got != VOICE_SHA256:
+        sys.exit("This is not the expected voice file; do not use it.")
+    print("Voice ready in", folder)
 
 
 def speak(folder, voice_dir):
@@ -93,6 +119,9 @@ class Timing:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "get-voice":
+        get_voice(sys.argv[2])
+        sys.exit()
     if len(sys.argv) < 5 or sys.argv[1] != "speak" or sys.argv[3] != "--voice":
         sys.exit(__doc__)
     speak(sys.argv[2], sys.argv[4])
