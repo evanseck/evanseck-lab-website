@@ -380,13 +380,17 @@ def main():
         time.sleep(DELAY)
 
     hide = [h.lower() for h in CONFIG.get("hide", [])]
-    kept = [i for i in items.values() if i["date"] >= since.isoformat()
-            and not any(h in i["url"].lower() or h in (i["title"] + " " + i["excerpt"]).lower() for h in hide)]
+    shown = sorted((i for i in items.values()
+                    if not any(h in i["url"].lower() or h in (i["title"] + " " + i["excerpt"]).lower() for h in hide)),
+                   key=lambda i: i["date"], reverse=True)
+    # The newest few stay however old they are, until newer ones replace them; the rest go after `years`.
+    newest = int(CONFIG.get("keep_newest", 4))
+    kept = [i for n, i in enumerate(shown) if n < newest or i["date"] >= since.isoformat()]
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({
         "updated": today.isoformat(),
         "names": names,
-        "items": sorted(kept, key=lambda i: i["date"], reverse=True),
+        "items": kept,
         "checked": checked,
     }, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{new} new; {len(kept)} Duquesne stories mention the group.")

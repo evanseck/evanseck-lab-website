@@ -760,16 +760,17 @@ def duquesne_news_items():
     if not f.exists():
         return []
     out = []
-    years = int(json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8"))
-                .get("duquesne_news", {}).get("years", 3))
+    cfg = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("duquesne_news", {})
+    years, newest = int(cfg.get("years", 3)), int(cfg.get("keep_newest", 4))
     since = datetime.date.today() - datetime.timedelta(days=round(365.25 * years))
-    for i in json.loads(f.read_text(encoding="utf-8")).get("items", []):
+    stories = sorted(json.loads(f.read_text(encoding="utf-8")).get("items", []), key=lambda i: i.get("date", ""), reverse=True)
+    for n, i in enumerate(stories):
         try:
             d = datetime.date.fromisoformat(i["date"])
         except (KeyError, ValueError):
             continue
-        if d < since:
-            continue                                    # older than the window (default 3 years)
+        if d < since and n >= newest:
+            continue                                    # over 3 years old, and newer ones have taken its place
         times = "Times" in i.get("source", "")
         m = {"title": i["title"], "link": i["url"],
              "link_text": "Read it in the Duquesne Times" if times else
@@ -1103,7 +1104,8 @@ def hall_of_fame_html(items):
 
 def build_news(news, site=None):
     seminars = [n for n in news if n["cat"] == "seminar"]
-    news = [n for n in news if n["cat"] != "seminar"]
+    shown = int(json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("news", {}).get("max_shown", 4))
+    news = [n for n in news if n["cat"] != "seminar"][:shown]      # newest first; an item leaves only when a newer one comes
     for n in news:
         n["_photo"] = announcement_photo(n)
     used = [c for c, _ in NEWS_CATEGORIES if any(n["cat"] == c for n in news)]

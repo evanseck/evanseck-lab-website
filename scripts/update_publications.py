@@ -381,6 +381,19 @@ def main():
         sys.exit(f"Publication count dropped from {len(old_pubs)} to {len(pubs)}; "
                  "leaving the existing file unchanged. Check the log above.")
 
+    # A paper that is suddenly missing stays for two weeks (keep_missing.py), unless it is hidden on purpose.
+    from keep_missing import keep_missing
+    titles = {title_key(p["title"]) for p in pubs}
+    hidden = {d.lower().replace("https://doi.org/", "") for d in CONFIG.get("hide_dois", [])}
+    hidden_titles = [t.lower() for t in CONFIG.get("hide_titles_containing", [])]
+    include = set(CONFIG.get("include_types") or [])
+    pubs = keep_missing("publications", old_pubs, pubs, key=lambda p: (p.get("doi") or title_key(p["title"])).lower(),
+                        wanted=lambda p: old.get("source") == "OpenAlex" and title_key(p["title"]) not in titles
+                        and (p.get("doi") or "").lower().replace("https://doi.org/", "") not in hidden
+                        and not any(t in p["title"].lower() for t in hidden_titles)
+                        and (not include or p.get("type") in include))
+    pubs.sort(key=lambda e: (e["date"], e["title"]), reverse=True)
+
     same_check = {k: v for k, v in CHECK.items() if k != "date"} == \
         {k: v for k, v in (old.get("last_check") or {}).items() if k != "date"}
     if pubs == old_pubs and old.get("highlight") == CONFIG.get("highlight_names") and \

@@ -55,7 +55,7 @@ jobs:
             git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
             git add -A data images/covers/auto images/instagram images/grs images/acs images/bps
             git commit -m "Automatic update: publications, news, GRS, ACS meetings and Instagram"
-            git push
+            git pull --rebase --quiet && git push || echo "::warning::Could not save today's update; the next daily run will redo it."
           fi
 
       - name: Look up papers and collaborators when profiles or research files change

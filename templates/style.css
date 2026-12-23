@@ -441,6 +441,7 @@ address { font-style: normal; line-height: 1.8; }
 @media (max-width: 640px) { .logo-pair .wire { width: 3.75rem; } .uni-logo img { height: 4.5rem; } .uni-chip img { height: 3.75rem; } .uni-chip.round img { height: 4.5rem; } }
 @media (max-width: 1000px) { .footer-grid:has(.uni-chip.wide) { grid-template-columns: 1fr auto; } .footer-grid:has(.uni-chip.wide) .footer-logo { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .footer-grid:has(.uni-chip.wide) { grid-template-columns: 1fr; } .uni-chip.wide { padding: 0.55rem 0.6rem; } .uni-chip.wide img { width: 9.5rem; height: auto; } }
+@media (max-width: 370px) { .uni-chip.wide img { width: 7rem; } .section-head { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { .wire .ws { display: none; } }
 
 /* Instagram links (News) */
