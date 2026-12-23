@@ -33,6 +33,10 @@ university_logo: images/duquesne-university-logo.png
 university_logo_dark: ""
 university_url: https://www.duq.edu
 
+# Copyright line at the bottom of every page: the name after the © sign. The year updates itself.
+# Leave it empty ("") to hide the line.
+copyright: Evanseck Research Group
+
 contact:
   name: Jeffrey D. Evanseck
   address:
