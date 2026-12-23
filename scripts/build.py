@@ -2160,7 +2160,7 @@ def build_join(site):
 SCRIPT = """
   const pages = [...document.querySelectorAll('.page')];
   const links = [...document.querySelectorAll('.tabs a')];
-  const siteName = document.body.dataset.siteName;
+  const siteName = document.body.dataset.siteName, homeTitle = document.title;
   function show() {
     const id = (location.hash || '#home').slice(1).replace(/^news$/, 'announcements');
     const target = pages.find(p => p.id === id) || pages[0];
@@ -2170,7 +2170,7 @@ SCRIPT = """
       else a.removeAttribute('aria-current');
     });
     const h = target.querySelector('h2');
-    document.title = (target.id === 'home' || !h ? '' : h.textContent + ' | ') + siteName;
+    document.title = target.id === 'home' || !h ? homeTitle : h.textContent + ' | ' + siteName;
   }
   let pendingTarget = null;
   document.querySelectorAll('[data-target]').forEach(a => a.addEventListener('click', () => {
@@ -2419,7 +2419,9 @@ def main():
     home_meta = (read_md(CONTENT / "home.md") or ({}, ""))[0]
     lede = home_meta.get("lede", "")
     url = str(site.get("url", "")).rstrip("/") + "/" if site.get("url") else ""
-    description = lede or f'{name}: {site.get("tagline", "")}.'
+    search = site.get("search") or {}
+    description = search.get("description") or lede or f'{name}: {site.get("tagline", "")}.'
+    page_title = search.get("title") or name
 
     mark = image(site.get("mark"), site_file)
     mark_dark = image(site.get("mark_dark"), site_file) or mark
@@ -2459,7 +2461,17 @@ def main():
                        f'{uni}</div>')
     social = ""
     if url:
-        social = (f'<link rel="canonical" href="{esc(url)}">\n'
+        about = {"@context": "https://schema.org", "@type": "ResearchOrganization", "name": name, "url": url,
+                 "description": description, "parentOrganization": {"@type": "CollegeOrUniversity",
+                 "name": "Duquesne University", "url": site.get("university_url", "")},
+                 "knowsAbout": list(search.get("topics") or [])}
+        if logo:
+            about["logo"] = url + logo
+        code = str(search.get("google_code") or "").strip()
+        code = (re.search(r'content="([^"]+)"', code) or [None, code])[1]     # the code alone, or Google's whole tag
+        social = ((f'<meta name="google-site-verification" content="{esc(code)}">\n' if code else "")
+                  + '<script type="application/ld+json">' + json.dumps(about, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+                  + f'<link rel="canonical" href="{esc(url)}">\n'
                   f'<meta property="og:type" content="website">\n'
                   f'<meta property="og:url" content="{esc(url)}">\n'
                   f'<meta property="og:title" content="{esc(name)}">\n'
@@ -2520,7 +2532,7 @@ def main():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(name)}</title>
+<title>{esc(page_title)}</title>
 <meta name="description" content="{esc(description)}">
 {social}{f'<link rel="icon" href="{esc(icon)}">' if icon else ""}
 <link rel="preload" href="fonts/cmu-serif/cmu-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -2650,6 +2662,11 @@ function coverFailed(img) {{
         if (ROOT / folder).exists():
             shutil.copytree(ROOT / folder, OUT / folder, dirs_exist_ok=True)
     (OUT / ".nojekyll").write_text("")
+    if url:                                                # for Google Search Console
+        (OUT / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f'  <url><loc>{esc(url)}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n</urlset>\n',
+            encoding="utf-8")
     (OUT / "people-list.json").write_text(
         json.dumps(people_list(people, alumni, topics), indent=1, ensure_ascii=False), encoding="utf-8")
 

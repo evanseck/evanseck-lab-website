@@ -33,6 +33,15 @@ university_logo: images/duquesne-university-logo.png
 university_logo_dark: ""
 university_url: https://www.duq.edu
 
+# What Google shows and reads. title: the blue link in search results. description: the grey text under it.
+# topics: what the group works on. google_code: the code from Google Search Console that proves the site is yours
+# (not a secret; keep it here, or Google stops showing you the reports).
+search:
+  title: "Evanseck Research Group | Computational Chemistry at Duquesne University"
+  description: "Dr. Jeffrey Evanseck's group at Duquesne University uses quantum chemistry, molecular dynamics and machine learning to study RNA and organic reactions."
+  topics: ["computational chemistry", "theoretical chemistry", "biophysical chemistry", "organic chemistry", "RNA structure and dynamics", "molecular dynamics", "quantum chemistry", "Markov state models", "reaction mechanisms"]
+  google_code: ""
+
 # Copyright line at the bottom of every page: the name after the © sign. The year updates itself.
 # Leave it empty ("") to hide the line.
 copyright: Evanseck Research Group
