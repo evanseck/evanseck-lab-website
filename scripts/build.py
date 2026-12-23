@@ -2621,6 +2621,7 @@ function coverFailed(img) {{
   </div>
   <div class="wrap">{credits_html()}</div>
   <div class="wrap"><div class="footer-base">
+    {f'<span>&copy; {datetime.date.today().year} {esc(site["copyright"])}</span>' if site.get("copyright") else ""}
     <span>{" · ".join(dept_html(d) for d in depts)}</span>
     <span>Updated {datetime.date.today().strftime("%B %-d, %Y")}</span>
   </div></div>
