@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write              # asks for a journal cover's picture when it cannot be downloaded
   pages: write
   id-token: write
 
@@ -33,6 +34,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 10 * * *'
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
         run: |
           python scripts/update_publications.py || echo "::warning::Publication update skipped; the site uses the existing list."

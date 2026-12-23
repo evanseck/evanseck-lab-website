@@ -11,14 +11,19 @@ Two sources:
      are re-read monthly for a year) and searched for wording such as "featured on the cover"
      or "supplementary cover". If found, the cover image is taken from the page or its issue.
 
+Journal websites often refuse automated downloads. A cover found in source 1 whose picture cannot
+be downloaded is kept under "waiting" in data/covers.json, and a GitHub issue asks for the picture.
+A picture uploaded to images/covers/ under the paper's DOI (10.1002_jmv.28141.jpg) shows by itself.
+
 Cover images are saved in images/covers/auto/ and listed in data/covers.json. To remove a
 wrong one, add the paper's DOI to "covers" -> "hide" in scripts/config.json.
-Uses only the Python standard library.
+Uses the Python standard library and pyyaml.
 """
 import datetime
 import hashlib
 import html
 import json
+import os
 import pathlib
 import re
 import sys
@@ -89,6 +94,72 @@ def find_image(page, base):
     return urllib.parse.urljoin(base, html.unescape(m.group(1))) if m else ""
 
 
+def article_for(item, papers):
+    """The group's paper a cover record belongs to: same title, or (when the record is only called
+    "Cover Image, Volume 95 ...") the same journal and nearly the same authors, published in the
+    18 months before."""
+    same = [p for p in papers if title_key(p["title"]) == title_key(item["title"])]
+    if same:
+        return same[0]
+    who = set(item.get("authors") or [])
+    when = str(item.get("date") or f"{item.get('year')}-12-31")[:10]
+    best = None
+    for p in papers:
+        if not who or str(p.get("venue", "")).lower() != str(item.get("venue", "")).lower():
+            continue
+        names = set(p.get("authors") or [])
+        share = len(who & names) / max(len(who | names), 1)
+        date = str(p.get("date") or f"{p['year']}-01-01")[:10]
+        age = (datetime.date.fromisoformat(when) - datetime.date.fromisoformat(date)).days
+        if share >= 0.7 and -31 <= age <= 550 and (best is None or share > best[0]):
+            best = (share, p)
+    return best[1] if best else None
+
+
+def on_the_site(papers):
+    """DOIs whose cover is already here: listed in a research file, or uploaded under its DOI."""
+    import yaml
+    files = {f.stem.lower() for f in (ROOT / "images" / "covers").glob("10.*")}
+    have = {doi_of(p.get("doi")) for p in papers if doi_of(p.get("doi")).replace("/", "_") in files}
+    for f in (ROOT / "content" / "research").glob("*/*.md"):
+        parts = f.read_text(encoding="utf-8").split("---", 2)
+        meta = (yaml.safe_load(parts[1]) if len(parts) == 3 else None) or {}
+        have |= {doi_of(c.get("doi")) for c in meta.get("covers") or [] if isinstance(c, dict)}
+    return have
+
+
+def github(method, path, **body):
+    req = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}", method=method,
+                                 data=json.dumps(body).encode(),
+                                 headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+                                          "Accept": "application/vnd.github+json", "User-Agent": UA["User-Agent"]})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def ask_for_picture(waiting, have):
+    """A cover was found but the journal's website does not let the picture be downloaded: open one
+    GitHub issue asking for it, and close it once the picture is here."""
+    if not (os.environ.get("GITHUB_TOKEN") and os.environ.get("GITHUB_REPOSITORY")):
+        return
+    for doi, w in waiting.items():
+        try:
+            if doi in have and w.get("issue") and not w.get("closed"):
+                github("PATCH", f"issues/{w['issue']}", state="closed")
+                w["closed"] = True
+            elif doi not in have and not w.get("issue"):
+                name = doi.replace("/", "_")
+                w["issue"] = github("POST", "issues", title=f"New journal cover: please add the picture ({w['venue']})",
+                                    body=f"**{w['record']}** ({w['venue']}) features the group's paper:\n\n> {w['title']}\n\n"
+                                         f"The journal does not let the website download the picture, so please:\n"
+                                         f"1. Open {w['source']} and save the cover picture.\n"
+                                         f"2. Name it `{name}.jpg` (or `.png`).\n"
+                                         f"3. Upload it to [images/covers](https://github.com/{os.environ['GITHUB_REPOSITORY']}/upload/main/images/covers).\n\n"
+                                         "It then shows on the Research tab by itself, and this issue closes at the next daily update.")["number"]
+        except Exception as e:
+            print(f"  could not update the issue for {doi}: {e}")
+
+
 def save_image(url, key):
     data, _ = fetch(url, binary=True)
     if len(data) < 2000:
@@ -110,15 +181,21 @@ def main():
     checked = state.get("checked", {})
     hide = {doi_of(d) for d in CONFIG.get("hide", [])}
     today = datetime.date.today()
-    by_title = {title_key(p["title"]): p for p in papers}
+    waiting = state.get("waiting", {})
+    have = on_the_site(papers)
 
     # 1. Publisher cover records
     for it in items:
         key = doi_of(it.get("doi")) or title_key(it["title"])
         if key in checked:
             continue
-        article = by_title.get(title_key(it["title"]))
+        article = article_for(it, papers)
         target = doi_of(article["doi"]) if article else doi_of(it.get("doi"))
+        if target in have or target in covers or target in hide:
+            continue
+        if article:
+            waiting.setdefault(target, {"record": it["title"], "venue": it.get("venue", ""), "title": article["title"],
+                                        "source": it.get("doi", "")})
         try:
             if it.get("doi"):
                 page, final = fetch(it["doi"])
@@ -131,7 +208,6 @@ def main():
             checked[key] = today.isoformat()
         except Blocked as e:
             print(f"  Journal site not allowing automated reading right now ({e}); will try again next week.")
-            break
         except Exception as e:
             print(f"  could not read {it.get('doi')}: {e}")
         time.sleep(DELAY)
@@ -171,10 +247,17 @@ def main():
 
     for d in hide:
         covers.pop(d, None)
+        waiting.pop(d, None)
+    have |= set(covers)
+    ask_for_picture(waiting, have)
+    for d, w in waiting.items():
+        if d not in have:
+            print(f"::warning::Journal cover found, picture needed: {w['record']} ({w['venue']}). Upload it to "
+                  f"images/covers/ as {d.replace('/', '_')}.jpg")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({"updated": today.isoformat(),
                                "covers": sorted(covers.values(), key=lambda c: c["doi"]),
-                               "checked": checked}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+                               "waiting": waiting, "checked": checked}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(covers)} journal cover(s) on file.")
 
 
