@@ -442,10 +442,29 @@ def web_copy(img, width=600):
     if not dst.exists():
         dst.parent.mkdir(parents=True, exist_ok=True)
         with Image.open(src) as im:
+            icc = im.info.get("icc_profile")                # keeps an iPhone photo's colours right
             im = ImageOps.exif_transpose(im).convert("RGB")
             im.thumbnail((width, width * 2))
-            im.save(dst, "JPEG", quality=85, optimize=True, progressive=True)
+            im.save(dst, "JPEG", quality=85, optimize=True, progressive=True, **({"icc_profile": icc} if icc else {}))
     return rel
+
+
+def face_icon(img, by_hand=""):
+    """A square copy of a profile photo, centred on the face (scripts/photo_focus.py)."""
+    try:
+        import photo_focus
+        rel = f"images/web/{re.sub(r'[^A-Za-z0-9._-]+', '-', pathlib.Path(img).stem)}-face.jpg"
+        photo_focus.save_icon(ROOT / img, OUT / rel, by_hand)
+        return rel
+    except Exception as e:
+        print(f"  {img}: not centred on the face ({e})")
+        return web_copy(img, 500)
+
+
+def photo_link(name, icon, full, style=""):
+    """The picture; clicking it opens the whole photo."""
+    return (f'<a class="photo-open" href="{esc(full)}" data-name="{esc(name)}" aria-label="See {esc(name)}\u2019s photo larger">'
+            f'<img class="photo" src="{esc(icon)}" alt="{esc(name)}"{style}></a>')
 
 
 def cover_card(img, label, backup, parent, paper_url):
@@ -1852,12 +1871,13 @@ def build_people(people, alumni, pubs):
     pi_keys = set()
     for path, m, b in people:
         g = str(m.get("group", "")).strip().lower()
-        photo = image(m.get("photo"), path)
+        photo = full = image(m.get("photo"), path)
         if photo and not photo.startswith("http"):
-            photo = web_copy(photo, 500)        # .heic (iPhone) becomes .jpg; big photos get a smaller copy
+            full = web_copy(photo, 1100)        # .heic (iPhone) becomes .jpg; big photos get a smaller copy
+            photo = web_copy(photo, 500) if g == "pi" and not m.get("photo_focus") else face_icon(photo, m.get("photo_focus"))
         if g == "pi":
             pi_keys.add(name_keys(m["name"]))
-            img = (f'<img class="photo" src="{esc(photo)}" alt="{esc(m["name"])}" style="aspect-ratio:4/5">' if photo
+            img = (photo_link(m["name"], photo, full, ' style="aspect-ratio:4/5"') if photo
                    else f'<div class="photo" aria-hidden="true" style="aspect-ratio:4/5">{initials(m["name"])}</div>')
             role = "<br>".join(esc(x) for x in str(m.get("role", "")).strip().splitlines())
             links = person_links(m)
@@ -1874,7 +1894,7 @@ def build_people(people, alumni, pubs):
         elif g == "alumni":
             alumni.append((path, m, b))  # older style: alumni marked in the main folder
         elif g in groups:
-            img = (f'<img class="photo" src="{esc(photo)}" alt="{esc(m["name"])}">' if photo
+            img = (photo_link(m["name"], photo, full) if photo
                    else f'<div class="photo" aria-hidden="true">{initials(m["name"])}</div>')
             role = esc(current_role(m, path))
             since = f' <span class="since">(joined {esc(m["start"])})</span>' if m.get("start") else ""
@@ -1897,6 +1917,10 @@ def build_people(people, alumni, pubs):
   <section class="page" id="people">
     <h2>People</h2>
     {"".join(out)}
+    <dialog class="photo-dialog" id="photo-dialog" aria-label="Photo">
+      <form method="dialog"><button class="photo-close" aria-label="Close">&times;</button></form>
+      <figure><img alt=""><figcaption></figcaption></figure>
+    </dialog>
   </section>'''
 
 
@@ -2225,6 +2249,20 @@ SCRIPT = """
 
 
   // Announcements: tiles open the full announcement in a pop-up
+  // People: a click on a picture opens the whole photo (without JavaScript the link shows the picture file)
+  const pd = document.getElementById('photo-dialog');
+  if (pd && pd.showModal) {
+    const big = pd.querySelector('img');
+    document.querySelectorAll('.photo-open').forEach(a => a.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      big.src = a.getAttribute('href'); big.alt = a.dataset.name;
+      pd.querySelector('figcaption').textContent = a.dataset.name;
+      pd.showModal();
+    }));
+    pd.addEventListener('click', e => { if (e.target === pd || e.target === big) pd.close(); });
+    pd.addEventListener('close', () => big.removeAttribute('src'));
+  }
   const dlg = document.getElementById('an-dialog');
   if (dlg && dlg.showModal) {
     document.body.appendChild(dlg);
