@@ -1266,9 +1266,9 @@ def build_research(areas, pubs_by_doi):
 ROTATE_SECONDS = 7   # how long a journal cover stays up between videos
 
 
-def media_items(m, path, pubs_by_doi):
-    """A subtopic's videos and journal covers, in playing order: video 1, cover, video 2, cover, ...
-    With no videos, the covers take turns; with no covers, the videos follow one another."""
+def media_items(m, path, pubs_by_doi, papers=()):
+    """A subtopic's videos, then all of its journal covers: the ones listed in its file, and the ones
+    found or uploaded for any paper that belongs to it (papers)."""
     vids = []
     for v in m.get("videos") or []:
         v = v if isinstance(v, dict) else {"file": v}
@@ -1288,7 +1288,7 @@ def media_items(m, path, pubs_by_doi):
         vids.append({"t": "v", "src": f, "poster": poster, "label": label, "href": url, "title": v.get("title", "")})
     covers = list(m.get("covers") or [])
     listed = {doi_url(c.get("doi", ""))[1].lower() for c in covers if isinstance(c, dict)}
-    sub_dois = {doi_url(d)[1].lower() for d in (m.get("papers") or [])}
+    sub_dois = {doi_url(d)[1].lower() for d in list(m.get("papers") or []) + [p["doi"] for p in papers if p.get("doi")]}
     covers += [{"image": c["image"], "doi": c["doi"], "label": c.get("label", "")}
                for c in AUTO_COVERS if c["doi"] in sub_dois and c["doi"] not in listed]
     cov = []
@@ -1305,15 +1305,9 @@ def media_items(m, path, pubs_by_doi):
         p = pubs_by_doi.get(bare.lower()) if bare else None
         label = c.get("label") or (", ".join(x for x in [p.get("venue", ""), str(p.get("year", ""))] if x) if p else "")
         cov.append({"t": "c", "src": img, "label": f"Journal cover \u00b7 {label}" if label else "Journal cover",
-                    "href": url, "issue": web(c.get("link") or c.get("issue") or "")})
-    if not vids:
-        return cov
-    out = []
-    for i, v in enumerate(vids):
-        out.append(v)
-        if cov:
-            out.append(cov[i % len(cov)])
-    return out
+                    "href": url, "issue": web(c.get("link") or c.get("issue") or ""),
+                    "date": str((p or {}).get("date") or (p or {}).get("year") or "")})
+    return vids + cov
 
 
 def media_html(items, slug):
@@ -1529,7 +1523,7 @@ def build_research_topics(topics, pubs_by_doi, assigned):
     for path, m, b, slug, subs in topics:
         cards, media, covers = [], [], []
         for i, (sp, sm, sb, sslug) in enumerate(subs, 1):
-            items = media_items(sm, sp, pubs_by_doi)
+            items = media_items(sm, sp, pubs_by_doi, assigned.get((slug, sslug), []))
             media += [x for x in items if x["t"] == "v"]
             covers += [x for x in items if x["t"] == "c" and x["src"] not in {c["src"] for c in covers}]
             dois = [p["doi"] for p in assigned.get((slug, sslug), []) if p.get("doi")][:shown]
@@ -1538,10 +1532,13 @@ def build_research_topics(topics, pubs_by_doi, assigned):
                          f'<p class="sub-num">{esc(m["title"])} \u00b7 {i}</p>'
                          f'<h4>{esc(sm["title"])}</h4>{text_}{key_papers_html(dois, pubs_by_doi, sp)}</article>')
         player = media_html(media, slug)                # videos only; the journal covers have their own row below
-        cover_cards = "".join(
+        covers.sort(key=lambda c: c["date"], reverse=True)      # newest first; three in view, the rest under "More"
+        cards_ = [
             f'<a class="cov" href="{esc(c["href"] or c.get("issue") or "#")}" target="_blank" rel="noopener">'
-            f'<img src="{esc(c["src"])}" alt="{esc(c["label"])}" loading="lazy"></a>' for c in covers)
-        covers_box = f'<div class="aside-covers"><h4>Journal covers</h4><div class="cov-row">{cover_cards}</div></div>' \
+            f'<img src="{esc(c["src"])}" alt="{esc(c["label"])}" loading="lazy"></a>' for c in covers]
+        more = f'<details class="cov-more"><summary>More</summary><div class="cov-row">{"".join(cards_[3:])}</div></details>' \
+            if len(cards_) > 3 else ""
+        covers_box = f'<div class="aside-covers"><h4>Journal covers</h4><div class="cov-row">{"".join(cards_[:3])}</div>{more}</div>' \
             if covers else ""
         collab = collaborators_html(topic_collaborators(m, slug))
         aside = f'<aside class="topic-aside" aria-label="{esc(m["title"])}: videos, journal covers and collaborators">' \
@@ -1967,6 +1964,17 @@ def cite(p, matchers):
         if doi_url(p["doi"])[1].lower() in SHOWN_COVERS:
             c += ' <span class="cover-badge">Cover</span>'
     return f"<li>{c}</li>"
+
+
+def uploaded_covers(pubs):
+    """Cover pictures in images/covers/ named after the paper's DOI, with _ for every /
+    (10.1002_jmv.28141.jpg). Each shows by itself in the topic its paper belongs to."""
+    names = {doi_url(p["doi"])[1].lower().replace("/", "_"): doi_url(p["doi"])[1].lower() for p in pubs if p.get("doi")}
+    out = []
+    for f in sorted((ROOT / "images" / "covers").glob("10.*")):
+        if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp") and "_" in f.stem:
+            out.append({"doi": names.get(f.stem.lower(), f.stem.lower()), "image": str(f.relative_to(ROOT)), "label": ""})
+    return out
 
 
 def register_auto_covers(pubs):
@@ -2464,6 +2472,7 @@ def main():
     cf = ROOT / "data" / "covers.json"
     AUTO_COVERS = [c for c in (json.loads(cf.read_text(encoding="utf-8")).get("covers", []) if cf.exists() else [])
                    if (ROOT / c.get("image", "")).is_file()]
+    AUTO_COVERS = uploaded_covers(pubs) + AUTO_COVERS
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
@@ -2480,6 +2489,12 @@ def main():
         for p in recent:
             print(f"  Research: not in any subtopic yet (add a keyword, or its DOI under papers:): {p['title'][:90]}")
         research_html = build_research_topics(topics, by_doi, assigned)
+        placed = {doi_url(p["doi"])[1].lower() for ps in assigned.values() for p in ps if p.get("doi")} | {
+            doi_url(d)[1].lower() for t in topics for s in t[4] for d in (s[1].get("papers") or [])}
+        for c in AUTO_COVERS:
+            if c["doi"] not in placed:
+                warn(ROOT / c["image"], f"this cover is not shown: {c['doi']} is not in any research subtopic "
+                                        "(check the file name, or add the DOI under papers: in a subtopic).")
     else:
         areas = research_areas()
         research_html = build_research(areas, by_doi)
@@ -2487,7 +2502,7 @@ def main():
         build_home(site, pubs, areas, topic_tiles=bool(topics), subtopics={t[3]: t[4] for t in topics}),
         research_html,
         build_people(people, alumni, pubs),
-        register_auto_covers(pubs),
+        "" if topics else register_auto_covers(pubs),
         build_publications(pubs, name_matchers(people + alumni, config)),
         build_news(news_items(), site),
         build_teaching(),

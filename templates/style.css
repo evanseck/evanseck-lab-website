@@ -811,7 +811,10 @@ a.th-quote:hover p { color: var(--gold-text); }
 .rot-dot[aria-current="true"] { background: var(--gold); border-color: var(--gold); }
 .rot-dot:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
 .aside-covers { flex: none; }
-.cov-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.cov-row { display: grid; grid-template-columns: repeat(3, max-content); gap: 0.5rem; }
+.cov-more { margin-top: 0.4rem; }
+.cov-more summary { cursor: pointer; color: var(--gold-text); font-size: 0.88rem; width: max-content; }
+.cov-more .cov-row { margin-top: 0.5rem; }
 .cov img { height: 92px; width: auto; border: 1px solid var(--line); border-radius: 3px; display: block; }
 .cov:hover img { border-color: var(--gold); }
 .topic-aside .collab { min-height: 0; overflow-y: auto; padding-right: 0.3rem; }

@@ -1,5 +1,12 @@
 # Journal covers
 
+**Easiest way to add a cover:** upload the picture to this folder, named after the paper's DOI with `_`
+instead of every `/`. For example, the paper 10.1002/jmv.28141 becomes `10.1002_jmv.28141.jpg`. It shows by itself
+on the Research tab, under the topic the paper belongs to. Nothing else to edit. The newest three covers of a
+topic are in view; older ones are under "More".
+
+## Listing covers by hand instead
+
 Covers appear under a research area on the Research page, linked to the paper. List them
 under `covers:` in that area's file in `content/research/`. Three ways to give the image:
 
