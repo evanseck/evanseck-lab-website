@@ -1,14 +1,15 @@
 """
 Reads the group's shared sheet (a Google Sheet, or an Excel file on OneDrive), so former members' jobs,
-graduations and the collaborators can be updated without GitHub.
+graduations, the collaborators and the research subtopics can be updated without GitHub.
 
 Runs a few times a day (.github/workflows/site.yml), or by hand:
     python scripts/update_people_sheet.py
-The sheet has three tabs whose names and first-row headings must stay as they are:
+The sheet has four tabs whose names and first-row headings must stay as they are:
   Current members: Name | Role now | Bio | Email | New: joining as | New: year |
                    Graduated: degree | Graduated: year | Graduated: new position
   Former members:  Name | Degree and year | Current position | More about them | Web link
   Collaborators:   Show on website | Research area | Name | Affiliation | Web link
+  Research:        Code | Research area | Show on website | Title | Description | Keywords for papers
 Rules:
   - The newest change wins, whether it was made in the sheet or in the files here. When both changed
     since the last run, the sheet wins. An empty cell changes nothing; a dash (-) clears the entry.
@@ -17,6 +18,9 @@ Rules:
   - Current members, someone graduating: with a degree and a year, the person's file moves to
     content/people/alumni. Emptying both again moves it back (only for people who were moved this way).
   - Collaborators: Yes shows the person, No hides them, also when they are found automatically.
+  - Research: a changed cell is written into the subtopic's file in content/research. A new row with a research
+    area and a title makes a new subtopic; No keeps a subtopic off the site without deleting it.
+    Keywords are separated by semicolons.
   - If the sheet cannot be read, or a tab looks wrong, the last good copy is kept.
 The other direction (website to sheet) is done by a script inside the Google Sheet: tools/people-sheet/sync.gs.
 Setting: "people_sheet" > "link" in scripts/config.json: a link that lets anyone VIEW the file
@@ -45,6 +49,8 @@ CURRENT = {"name": "Name", "bio": "Bio", "email": "Email", "joining": "New: join
 JOINING = {"phdstudent": ("grad", "PhD Student", "program_start"), "undergraduate": ("undergrad", "Undergraduate", "graduates")}
 DEGREES = {"phd": "PhD", "ms": "MS", "bs": "BS", "postdoc": "Postdoc"}
 MOVED = "moved_by_sheet"
+RESEARCH = {"code": "Code", "area": "Research area", "show": "Show on website", "title": "Title",
+            "text": "Description", "keywords": "Keywords for papers"}
 COLLABS = {"show": "Show on website", "area": "Research area", "name": "Name",
            "affiliation": "Affiliation", "url": "Web link"}
 
@@ -82,7 +88,7 @@ def excel_tabs(body):
             for w in wb.worksheets}
 
 
-def parse(rows, columns, limit=8000):
+def parse(rows, columns, limit=8000, need="name"):
     head = [h.strip().lower() for h in rows[0]] if rows else []
     missing = [c for c in columns.values() if c.lower() not in head]
     if missing:
@@ -91,7 +97,7 @@ def parse(rows, columns, limit=8000):
     out = []
     for r in rows[1:]:
         e = {k: (r[i].strip()[:limit] if i < len(r) else "") for k, i in at.items()}
-        if e["name"]:
+        if e[need]:
             out.append(e)
     return out
 
@@ -123,8 +129,14 @@ def set_front(text, values):
     m = re.match(r"^(---\r?\n)(.*?)(\r?\n---\r?\n?.*)$", text, re.S)
     if not m:
         raise ValueError("no front matter")
-    lines = [x for x in m.group(2).splitlines() if x.split(":", 1)[0] not in values]
-    lines += [f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in values.items() if v is not None]
+    lines, left = [], dict(values)
+    for x in m.group(2).splitlines():
+        k = x.split(":", 1)[0]
+        if k not in values:
+            lines.append(x)
+        elif left.pop(k, None) is not None:                # changed where it stands
+            lines.append(f"{k}: {json.dumps(values[k], ensure_ascii=False)}")
+    lines += [f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in left.items() if v is not None]
     return m.group(1) + "\n".join(lines) + m.group(3)
 
 
@@ -204,6 +216,71 @@ def add_newcomers(rows):
         print(f"{r['name']} added as a new member ({role})")
 
 
+def same(a, b):
+    return build.one_line(a) == build.one_line(b)
+
+
+def save_subtopic(path, text, field, value):
+    """One changed cell of the Research tab, written into the subtopic's file."""
+    if field == "text":
+        head = re.match(r"^---\r?\n.*?\n---\r?\n?", text, re.S).group(0)
+        body = "" if value == "-" else html.escape(re.sub(r"\s*\n\s*", "\n\n", value.strip()), quote=False)
+        return head + body + ("\n" if body else "")
+    if field == "title":
+        return text if value == "-" else set_front(text, {"title": build.one_line(value)})
+    if field == "show":
+        return set_front(text, {"hidden": True if letters(value) in ("no", "n", "false") else None})
+    words = [] if value == "-" else [w.strip() for w in value.split(";") if w.strip()]
+    return set_front(text, {"keywords": words})
+
+
+def update_research(rows, before):
+    old = {r["code"].lower(): r for r in before if r.get("code")}
+    topics = build.research_topics(hidden=True)
+    subs = {build.subtopic_code(tp, sp): (sp, sm, sb) for tp, _, _, _, ss in topics for sp, sm, sb, _ in ss}
+    for r in rows:
+        code = r["code"].lower()
+        topic = next((t for t in topics if same(t[1]["title"].lower(), r["area"].lower())), None)
+        if not code and topic and r["title"] != "-":
+            folder = topic[0].parent
+            twin = next((c for c, (sp, sm, _) in subs.items() if sp.parent == folder and same(sm["title"], r["title"])), "")
+            if twin:                                        # already made; the sheet's helper fills in its code
+                r["code"] = twin
+                continue
+            n = max([int(m.group(1)) for p in folder.glob("*.md") if (m := re.match(r"(\d+)", p.stem))] or [0]) + 1
+            slug = re.sub(r"[^a-z0-9]+", "-", build.plain(r["title"])).strip("-")[:50].strip("-") or f"subtopic-{n}"
+            if n > 26 or any(re.sub(r"^\d+-", "", p.stem) == slug for p in (ROOT / "content" / "research").rglob("*.md")):
+                slug, bad = f"{slug}-{n}", n > 26
+                if bad:
+                    continue
+            path = folder / f"{n}-{slug}.md"
+            text = ('---\ntitle: ""\n\n# Papers whose titles contain these words are added here automatically (newest first).\n'
+                    "# papers: always listed here; exclude: never listed here.\nkeywords: []\nexclude: []\npapers: []\n"
+                    "covers: []\nvideos: []\n---\n")
+            for f in ("title", "text", "show", "keywords"):
+                if r[f]:
+                    text = save_subtopic(path, text, f, r[f])
+            path.write_text(text, encoding="utf-8")
+            r["code"] = build.subtopic_code(topic[0], path)
+            subs[r["code"]] = (path, {"title": r["title"]}, "")
+            print(f"New research subtopic {r['code']}: {r['title']}")
+        elif code in subs:
+            path, m, b = subs[code]
+            here, prev = build.subtopic_values(m, b), old.get(code)
+            text = start = path.read_text(encoding="utf-8")
+            for f, now in here.items():
+                if r[f] and not same(r[f], now) and not (prev and same(prev.get(f), r[f])) and not (r[f] == "-" and not now):
+                    text = save_subtopic(path, text, f, r[f])
+            if text != start:
+                path.write_text(text, encoding="utf-8")
+                print(f"Research subtopic {code} updated from the sheet")
+        elif code:
+            print(f"::warning::Shared sheet, Research: there is no subtopic with the code '{r['code']}'.")
+        elif not topic:
+            print(f"::warning::Shared sheet, Research: '{r['title']}' needs one of the site's research areas.")
+    return rows
+
+
 def main():
     cfg = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("people_sheet", {})
     link = str(cfg.get("link") or "").strip()
@@ -214,12 +291,16 @@ def main():
     tabs = {} if google else excel_tabs(download(link))
     data = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     for key, tab, cols in (("current", "Current members", CURRENT), ("members", "Former members", MEMBERS),
-                           ("collaborators", "Collaborators", COLLABS)):
+                           ("collaborators", "Collaborators", COLLABS), ("research", "Research", RESEARCH)):
         try:
-            rows = parse(google_tab(link, tab) if google else tabs.get(tab.lower(), []), cols)
+            rows = parse(google_tab(link, tab) if google else tabs.get(tab.lower(), []), cols,
+                         need="title" if key == "research" else "name")
             if not rows and data.get(key):
                 raise ValueError("the tab is empty")
-            rows = with_base(key, rows, data.get(key) or [])
+            if key == "research":
+                rows = update_research(rows, data.get(key) or [])
+            else:
+                rows = with_base(key, rows, data.get(key) or [])
             if key == "current":
                 move_graduates(rows)
                 add_newcomers(rows)
