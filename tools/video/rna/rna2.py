@@ -16,6 +16,10 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 KC = mol.load(f"{OUT}/pdb/rcsb_pdb/1XPF.pdb", gold=range(10, 16))   # palindrome GUGCAC, nt 10-15
 ED = mol.load(f"{OUT}/pdb/rcsb_pdb/1Y99.pdb", gold=range(10, 16))
 S2M = mol.load(f"{OUT}/pdb/rcsb_pdb/1XJR.pdb", gold=range(24, 28))   # GUAC palindrome, nt 24-27 in 1XJR numbering
+sys.path.insert(0, os.path.join(OUT, ".."))
+import narrate
+T = narrate.Timing(OUT, starts={1: 1.0, 8: 0.8}, credits=8.0, lead=1.5)      # when the voice says what (cues.json)
+END, CREDITS, TRIP = T.end, T.credits, T.at(7, 3)
 CITE = "Kensinger et al., ACS Phys. Chem. Au 2025"
 MOL_Y, MOL_H = 860, 760
 
@@ -98,7 +102,7 @@ def s1(ctx, t, d):
 def s2(ctx, t, d):
     frame_chrome(ctx, "RNA structure and dynamics")
     headline(ctx, "The palindrome", t, 0.1)
-    spinning(ctx, KC, t, 1.0, gold_k=ramp(t, 0.8, 2.0), phase=10 * 0.45, pal=mol.KC_PAL)
+    spinning(ctx, KC, t, 1.0, gold_k=ramp(t, 0.8, 2.0), phase=END[1] * 0.45, pal=mol.KC_PAL)
     label(ctx, "HIV-1 kissing complex (PDB 1XPF) \u00b7 gold: palindrome GUGCAC", t, 1.4, color=KC_T)
     quote(ctx, "\u2026the formation of KC structures is often facilitated through a palindromic sequence in the "
                "hairpin terminal loop, which form canonical base pairs when inverted\u2026", t, 1.0)
@@ -108,8 +112,8 @@ def s3(ctx, t, d):
     frame_chrome(ctx, "RNA structure and dynamics")
     headline(ctx, "The extended duplex", t, 0.1)
     k = ramp(t, 1.0, 2.6)
-    spinning(ctx, KC, t, 1 - k, phase=19.5 * 0.45, pal=mol.KC_PAL)
-    spinning(ctx, ED, t, k, phase=19.5 * 0.45, pal=mol.ED_PAL)
+    spinning(ctx, KC, t, 1 - k, phase=(END[1] + END[2]) * 0.45, pal=mol.KC_PAL)
+    spinning(ctx, ED, t, k, phase=(END[1] + END[2]) * 0.45, pal=mol.ED_PAL)
     text(ctx, "HIV-1 kissing complex, PDB 1XPF", W / 2, MOL_Y + MOL_H / 2 + 60, 30, KC_T, 1 - k, italic=True, align="center")
     text(ctx, "HIV-1 extended duplex \u00b7 crystal structure, PDB 1Y99", W / 2, MOL_Y + MOL_H / 2 + 60, 30, ED_T, k, italic=True, align="center")
     quote(ctx, "Representative KC and ED structures (PDBs 1XPF and 1Y99, respectively).", t, 2.4)
@@ -163,16 +167,16 @@ def s7(ctx, t, d):
         ctx.set_source_rgba(*GOLD, a); ctx.set_line_width(7)
         ctx.move_to(x, 540); ctx.line_to(x, 660); ctx.stroke()
         bead(ctx, (x, 540), 15, GOLD, a); bead(ctx, (x, 660), 15, GOLD, a)
-        ka = ramp(t, 1.2 + 0.25 * i, 1.8 + 0.25 * i)
+        ka = ramp(t, TRIP + 0.4 * i, TRIP + 0.6 + 0.4 * i)
         bead(ctx, (x + 50, 600), 15, GOLDT, a * ka)
         ctx.set_source_rgba(*GOLDT, a * ka); ctx.set_line_width(4); ctx.set_dash([6, 6])
         ctx.move_to(x, 600); ctx.line_to(x + 50, 600); ctx.stroke(); ctx.set_dash([])
     text(ctx, "drawing: the two loops of the kissing complex (blue), four GUAC pairs (gold), each joined by a flanking purine (dark gold)",
          W / 2, 740, 28, MUTED, a, italic=True, align="center", maxw=W - 200)
     y = quote(ctx, "Each of the four palindromic base pairs in the SARS-CoV s2m KC is stabilized by a triplet "
-                   "interaction through one of the flanking purines in the terminal loop.", t, 1.6, y=900, cite=False)
+                   "interaction through one of the flanking purines in the terminal loop.", t, TRIP, y=900, cite=False)
     quote(ctx, "The triplet interactions result in 20 additional stabilizing hydrogen bonds that are not observed "
-               "in the SARS-CoV-2 or Delta s2m KC simulations.", t, 5.2, y=y + 60)
+               "in the SARS-CoV-2 or Delta s2m KC simulations.", t, T.at(7, 4) - 0.4, y=y + 60)
 
 
 def s8(ctx, t, d):
@@ -181,18 +185,19 @@ def s8(ctx, t, d):
     y = quote(ctx, "These structural and dynamical features correlate with PAGE results suggesting SARS-CoV s2m "
                    "favors stable dimer formation, while SARS-CoV-2 and Delta s2m exist primarily as monomers with "
                    "only minor KC or ED populations.", t, 0.5, y=520, size=46, cite=False)
-    a = ramp(t, 3.5, 4.3)
+    a = ramp(t, CREDITS, CREDITS + 0.8)
     yy = text(ctx, "Kensinger, A. H.; Makowski, J. A.; Mihailescu, M.-R.; Evanseck, J. D.", W / 2, 1180, 30, INK, a, align="center")
     yy = text(ctx, "Structural Prediction of Coronavirus s2m Kissing Complexes and Extended Duplexes.",
               W / 2, yy, 30, INK, a, italic=True, align="center", maxw=W - 200)
     yy = text(ctx, "ACS Phys. Chem. Au 2025, 5, 410\u2013424. doi:10.1021/acsphyschemau.5c00031", W / 2, yy, 30, INK, a, align="center", maxw=W - 160)
-    a2 = ramp(t, 4.6, 5.4)
+    a2 = ramp(t, CREDITS + 1.0, CREDITS + 1.8)
     yy = text(ctx, "Structures from RCSB PDB: 1XPF (Ennifar et al., 2006), 1Y99 (Ennifar et al., 1999), "
-                   "1XJR (Robertson et al., 2005). Drawings in the findings are illustrations.",
+                   "1XJR (Robertson et al., 2005). Drawings in the findings are illustrations. "
+                   + narrate.CREDIT,
               W / 2, yy + 40, 26, MUTED, a2, italic=True, align="center", maxw=W - 200)
 
 
-SCENES = [(s1, 10.0), (s2, 9.5), (s3, 8.0), (s4, 10.0), (s5, 8.5), (s6, 9.5), (s7, 12.5), (s8, 11.0)]
+SCENES = [(f, END[i]) for i, f in enumerate((s1, s2, s3, s4, s5, s6, s7, s8), 1)]
 FADE = 0.35
 
 
@@ -236,4 +241,5 @@ if __name__ == "__main__":
             with open(f"{OUT}/list2.txt", "w") as f:
                 f.writelines(f"file 'v2_scene{i + 1}.mp4'\n" for i in range(len(SCENES)))
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list2.txt",
-                            "-c", "copy", "-movflags", "+faststart", f"{OUT}/rna-kissing-complexes-v5.mp4"], check=True)
+                            "-c", "copy", "-movflags", "+faststart", f"{OUT}/silent.mp4"], check=True)
+            T.add_sound(f"{OUT}/silent.mp4", f"{OUT}/rna-kissing-complexes.mp4")

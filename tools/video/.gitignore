@@ -1,0 +1,5 @@
+voice/
+*.mp4
+list*.txt
+still-*.png
+__pycache__/
