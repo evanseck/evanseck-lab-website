@@ -64,4 +64,13 @@ videos:
     title: "Short title"
 ```
 
+## Instagram
+Never post from a session. A person posts, by merging the pull request (if `post_on_merge` is on in scripts/config.json)
+or with the "Post a video to Instagram" button. For each new video:
+- in its data/research_videos.json entry, add `"caption"` and `"instagram": "post"`. The caption is a one-line hook, two
+  short sentences that say only what the paper says, the title, the journal and year, `doi.org/<DOI>` and at most three hashtags;
+- keep it the last entry in the list: the button's "The newest video" is the last one;
+- show the full caption in the pull request, with: "Merging may post this video to Instagram. Merge only after
+  Dr. Evanseck has approved the video and the caption."
+
 ## Done so far: see data/research_videos.json

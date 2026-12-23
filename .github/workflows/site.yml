@@ -34,6 +34,7 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
         run: |
           python scripts/update_publications.py || echo "::warning::Publication update skipped; the site uses the existing list."
           python scripts/update_dissertations.py
@@ -101,3 +102,31 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Posts a newly merged video to Instagram, only if "post_on_merge" is true in scripts/config.json.
+  instagram:
+    needs: deploy
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: instagram
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Post new videos to Instagram (if switched on)
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+        run: python3 scripts/post_instagram.py --after-merge
+      - name: Remember what was posted
+        if: always()
+        run: |
+          if ! git diff --quiet -- data/research_videos.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+            git add data/research_videos.json
+            git commit -m "Automatic update: video posted to Instagram"
+            git pull --rebase --quiet && git push
+          fi
