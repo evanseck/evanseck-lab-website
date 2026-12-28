@@ -1,0 +1,65 @@
+name: Post a video to Instagram
+
+# A button: Actions tab -> "Post a video to Instagram" -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: Which video
+        type: choice
+        options:                 # the "file" names in data/research_videos.json
+          - The newest video
+          - rna-s2m-omicron
+          - rna-kissing-complexes
+          - organic-aggregation
+      action:
+        description: What to do
+        type: choice
+        options:
+          - Check only (posts nothing)
+          - Post it to Instagram
+      approved:
+        description: Dr. Evanseck has approved this video and its caption
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check or post the video
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          VIDEO: ${{ inputs.video }}
+          ACTION: ${{ inputs.action }}
+          APPROVED: ${{ inputs.approved }}
+        run: |
+          if [ "$ACTION" = "Post it to Instagram" ]; then
+            if [ "$APPROVED" != "true" ]; then
+              echo "::error::Not posted. Tick the approval box once Dr. Evanseck has approved the video and its caption."
+              exit 1
+            fi
+            python3 scripts/post_instagram.py --video "$VIDEO" --post
+          else
+            python3 scripts/post_instagram.py --video "$VIDEO"
+          fi
+      - name: Remember what was posted
+        if: always()
+        run: |
+          if ! git diff --quiet -- data/research_videos.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+            git add data/research_videos.json
+            git commit -m "Automatic update: video posted to Instagram"
+            git pull --rebase --quiet && git push
+          fi

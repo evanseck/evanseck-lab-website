@@ -5,7 +5,7 @@ the post on Instagram).
 Runs with the other updates (.github/workflows/site.yml), or by hand:
     INSTAGRAM_TOKEN=... python scripts/update_instagram.py
 
-Setup (once): the lab account must be a professional (Creator or Business) Instagram account,
+Setup (once, see instagram_api.py): the lab account must be a professional (Creator or Business) Instagram account,
 and its access token is stored in the repository as a secret named INSTAGRAM_TOKEN
 (Settings -> Secrets and variables -> Actions). See README / the setup notes.
 
@@ -23,22 +23,15 @@ import json
 import os
 import pathlib
 import sys
-import urllib.parse
 import urllib.request
+
+from instagram_api import Instagram
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "scripts" / "config.json").read_text(encoding="utf-8")).get("instagram", {})
 OUT = ROOT / "data" / "instagram.json"
 IMG = ROOT / "images" / "instagram"
-API = "https://graph.instagram.com"
 FIELDS = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp"
-
-
-def call(path, **params):
-    url = f"{API}/{path}?{urllib.parse.urlencode(params)}"
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "evanseck-group-website"}),
-                                timeout=40) as r:
-        return json.load(r)
 
 
 def save_photo(url, media_id):
@@ -62,9 +55,12 @@ def main():
     state = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     posts = {p["id"]: p for p in state.get("posts", [])}
 
-    # Keep the token alive (allowed once it is a day old; extends it to 60 days from now).
+    ig = Instagram()
+    # Keep the older kind of token alive (allowed once it is a day old; extends it to 60 days from now).
     try:
-        r = call("refresh_access_token", grant_type="ig_refresh_token", access_token=token)
+        if not ig.renewable:
+            raise RuntimeError("this kind of token is not renewed here")
+        r = ig.call("refresh_access_token", grant_type="ig_refresh_token")
         days = int(r.get("expires_in", 0)) // 86400
         state["token_valid_until"] = (datetime.date.today() + datetime.timedelta(days=days)).isoformat()
         if r.get("access_token") and r["access_token"] != token:
@@ -74,14 +70,13 @@ def main():
     except Exception as e:
         print(f"  token not renewed this run ({e})")
 
-    me = call("me", fields="username", access_token=token)
-    state["username"] = me.get("username", "")
+    state["username"] = ig.username
     found, after, limit = [], None, int(CONFIG.get("max_posts", 60))
     while len(found) < limit:
-        params = {"fields": FIELDS, "limit": 25, "access_token": token}
+        params = {"fields": FIELDS, "limit": 25}
         if after:
             params["after"] = after
-        page = call("me/media", **params)
+        page = ig.call(f"{ig.id}/media", **params)
         found += page.get("data", [])
         after = (page.get("paging") or {}).get("cursors", {}).get("after")
         if not after or not (page.get("paging") or {}).get("next"):
