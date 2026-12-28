@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "papers": [
   {
    "person": "Unnikrishnan Puthumana",
@@ -28,25 +28,14 @@
   {
    "person": "Eric Chartier",
    "now": "",
-   "title": "[3 + 2] Cycloadditions of Tertiary Amine N -Oxides and Azoarenes as a Route to Substituted 1,2,4-Triazolidines",
-   "date": "2025-12-05",
+   "title": "[3 + 2] Cycloadditions of Tertiary Amine N-Oxides and Azoarenes as a Route to Substituted 1,2,4-Triazolidines",
+   "date": "2026-02-04",
    "venue": "ACS Organic & Inorganic Au",
    "doi": "https://doi.org/10.1021/acsorginorgau.5c00098",
    "authors": [
-    "Nicholas A. Frankos",
-    "Malavika S. Nair",
-    "Aiden M. Lane",
-    "Megan M. Glista",
-    "Joshua K. Graber",
-    "Abbigail E. F. Black",
-    "Trista G. L. X. Newman",
-    "Elias D. Griffin",
-    "Kiera M. Luca",
-    "Eric J. Chartier",
-    "David B. Heisler",
-    "Thomas D. Montgomery"
+    "Eric Chartier"
    ],
-   "type": "article",
+   "type": "journal-article",
    "people": [
     "Eric Chartier"
    ]
