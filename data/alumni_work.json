@@ -1,17 +1,100 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "papers": [
   {
    "person": "Sarah Kochanek",
    "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
    "title": "Discovery and In Vitro Characterization of Macrocyclic 2-(Heteroaryl)Pyrimidine Inhibitors Targeting Wild-Type KRAS and G12D/G12V Mutants",
-   "date": "2026-11-12",
+   "date": "2026-10-23",
    "venue": "ACS Medicinal Chemistry Letters",
    "doi": "https://doi.org/10.1021/acsmedchemlett.6c00409",
    "authors": [
-    "Sarah Kochanek"
+    "Casey J. N. Mathison",
+    "Wei Pei",
+    "Shanshan Yan",
+    "Ananda Herath",
+    "Cesar de Oliviera",
+    "Sarah E. Kochanek",
+    "Agnes Vidal-Biggart",
+    "Ritesh B. Tichkule",
+    "Jose Juarez",
+    "Yelena Sarkisova",
+    "David H. Jones",
+    "Michael DiDonato",
+    "et al."
    ],
-   "type": "journal-article",
+   "type": "article",
+   "people": [
+    "Sarah Kochanek"
+   ]
+  },
+  {
+   "person": "Orlando Acevedo",
+   "now": "Professor, University of Miami",
+   "title": "Fuel Desulfurization via Ionic Liquid Extraction: Mechanistic Understanding from PMF Simulations",
+   "date": "2026-08-28",
+   "venue": "The Journal of Physical Chemistry B",
+   "doi": "https://doi.org/10.1021/acs.jpcb.6c03526",
+   "authors": [
+    "Fuwad M. Kassim",
+    "Robert S. Wilson‐Kovacs",
+    "Orlando Acevedo"
+   ],
+   "type": "article",
+   "people": [
+    "Orlando Acevedo"
+   ]
+  },
+  {
+   "person": "Sarah Kochanek",
+   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
+   "title": "Lead Optimization of Multimutant KRAS Switch-II Pocket Macrocyclic Inhibitors via Isosteric Replacement to Improve ADME and Oral Exposure",
+   "date": "2026-08-25",
+   "venue": "Journal of Medicinal Chemistry",
+   "doi": "https://doi.org/10.1021/acs.jmedchem.6c01454",
+   "authors": [
+    "Dean P. Phillips",
+    "Phil B. Alper",
+    "Dmitry Borkin",
+    "Dong Han",
+    "Sarah E. Kochanek",
+    "Jitendra Gurjar",
+    "Casey J. N. Mathison",
+    "John M. Nelson",
+    "Wei Pei",
+    "Bao‐Ngoc Nguyen",
+    "Timothy Hoffman",
+    "Barun Okram",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Sarah Kochanek"
+   ]
+  },
+  {
+   "person": "Sarah Kochanek",
+   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
+   "title": "Covalent Stabilizers of the Interaction Between 14-3-3σ and Estrogen Receptor-α",
+   "date": "2026-08-17",
+   "venue": "ACS Medicinal Chemistry Letters",
+   "doi": "https://doi.org/10.1021/acsmedchemlett.6c00325",
+   "authors": [
+    "Rama Jain",
+    "Mark S. Knapp",
+    "Sarah E. Kochanek",
+    "Adam Lewis",
+    "Lynn M. McGregor",
+    "Vanja Stojković",
+    "Jenny Tang",
+    "Tiffany Tsang",
+    "Kelly Yan",
+    "Aregahegn Yifru",
+    "Qingming Zhu",
+    "Francesca P. A. Fabbiani",
+    "et al."
+   ],
+   "type": "article",
    "people": [
     "Sarah Kochanek"
    ]
@@ -20,60 +103,24 @@
    "person": "Orlando Acevedo",
    "now": "Professor, University of Miami",
    "title": "Negative allosteric regulation of protein arginine methyltransferase 1 (PRMT1) through half-of-sites reactivity",
-   "date": "2026-10",
+   "date": "2026-08-12",
    "venue": "Journal of Biological Chemistry",
    "doi": "https://doi.org/10.1016/j.jbc.2026.113425",
    "authors": [
-    "Orlando Acevedo"
+    "Vincent Rossi",
+    "Robert S. Wilson‐Kovacs",
+    "Yuan Gao",
+    "Caroline Velez",
+    "Sofiia Hakh",
+    "Chao Xue",
+    "Jun Qu",
+    "Vicki Hopper Wysocki",
+    "Orlando Acevedo",
+    "Joan M. Hevel"
    ],
-   "type": "journal-article",
+   "type": "article",
    "people": [
     "Orlando Acevedo"
-   ]
-  },
-  {
-   "person": "Orlando Acevedo",
-   "now": "Professor, University of Miami",
-   "title": "Fuel Desulfurization via Ionic Liquid Extraction: Mechanistic Understanding from PMF Simulations",
-   "date": "2026-09-10",
-   "venue": "The Journal of Physical Chemistry B",
-   "doi": "https://doi.org/10.1021/acs.jpcb.6c03526",
-   "authors": [
-    "Orlando Acevedo"
-   ],
-   "type": "journal-article",
-   "people": [
-    "Orlando Acevedo"
-   ]
-  },
-  {
-   "person": "Sarah Kochanek",
-   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
-   "title": "Covalent Stabilizers of the Interaction Between 14-3-3σ and Estrogen Receptor-α",
-   "date": "2026-09-10",
-   "venue": "ACS Medicinal Chemistry Letters",
-   "doi": "https://doi.org/10.1021/acsmedchemlett.6c00325",
-   "authors": [
-    "Sarah Kochanek"
-   ],
-   "type": "journal-article",
-   "people": [
-    "Sarah Kochanek"
-   ]
-  },
-  {
-   "person": "Sarah Kochanek",
-   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
-   "title": "Lead Optimization of Multimutant KRAS Switch-II Pocket Macrocyclic Inhibitors via Isosteric Replacement to Improve ADME and Oral Exposure",
-   "date": "2026-09-10",
-   "venue": "Journal of Medicinal Chemistry",
-   "doi": "https://doi.org/10.1021/acs.jmedchem.6c01454",
-   "authors": [
-    "Sarah Kochanek"
-   ],
-   "type": "journal-article",
-   "people": [
-    "Sarah Kochanek"
    ]
   },
   {
@@ -110,21 +157,6 @@
    "type": "article",
    "people": [
     "Elisabeth Latawiec"
-   ]
-  },
-  {
-   "person": "Sarah Kochanek",
-   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
-   "title": "Targeting Multiple KRAS Mutations with High-Affinity Macrocyclic Inhibitors: From Discovery to Preclinical Validation",
-   "date": "2026-06-11",
-   "venue": "Journal of Medicinal Chemistry",
-   "doi": "https://doi.org/10.1021/acs.jmedchem.6c00127",
-   "authors": [
-    "Sarah Kochanek"
-   ],
-   "type": "journal-article",
-   "people": [
-    "Sarah Kochanek"
    ]
   },
   {
@@ -166,6 +198,33 @@
    ]
   },
   {
+   "person": "Sarah Kochanek",
+   "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
+   "title": "Targeting Multiple KRAS Mutations with High-Affinity Macrocyclic Inhibitors: From Discovery to Preclinical Validation",
+   "date": "2026-05-19",
+   "venue": "Journal of Medicinal Chemistry",
+   "doi": "https://doi.org/10.1021/acs.jmedchem.6c00127",
+   "authors": [
+    "Dean P. Phillips",
+    "Phil B. Alper",
+    "Charles Y. Cho",
+    "Dmitry Borkin",
+    "Dong Han",
+    "Sarah E. Kochanek",
+    "Agnes Vidal-Biggart",
+    "Ananda Herath",
+    "Jitendra Gurjar",
+    "Wenshuo Lu",
+    "Casey J. N. Mathison",
+    "John M. Nelson",
+    "et al."
+   ],
+   "type": "article",
+   "people": [
+    "Sarah Kochanek"
+   ]
+  },
+  {
    "person": "Eliza A. Ruben",
    "now": "Director, University of Oklahoma Protein Core Facility",
    "title": "Structural insight into how RAD51 paralog exchange regulates RAD51 filament formation",
@@ -200,9 +259,21 @@
    "venue": "Nature Communications",
    "doi": "https://doi.org/10.1038/s41467-026-70173-0",
    "authors": [
-    "Orlando Acevedo"
+    "Nagendran Tharmalingam",
+    "Robert S. Wilson‐Kovacs",
+    "Suelen Scarpa de Mello",
+    "Philip Rupert Baldwin",
+    "Harikrishna Sekar Jayanthan",
+    "Arulsamy Kulandaisamy",
+    "Rajmohan Rajmuthiah",
+    "Fernanda Cristina Possamai Rossatto",
+    "Katherine E. Manz",
+    "Joseph A. DeGiorgis",
+    "Orlando Acevedo",
+    "Michael S. Gilmore",
+    "et al."
    ],
-   "type": "journal-article",
+   "type": "article",
    "people": [
     "Orlando Acevedo"
    ]
@@ -292,13 +363,20 @@
    "person": "Elisabeth Latawiec",
    "now": "Chemistry Ph.D. program, Northwestern University",
    "title": "Detecting chirality-induced spin selectivity in chromophore-linked DNA hairpins using photogenerated radical pairs",
-   "date": "2025-08-12",
+   "date": "2025-08-05",
    "venue": "Proceedings of the National Academy of Sciences",
    "doi": "https://doi.org/10.1073/pnas.2515120122",
    "authors": [
-    "Elisabeth Latawiec"
+    "Elisabeth I. Latawiec",
+    "Alessandro Chiesa",
+    "Yunfan Qiu",
+    "Nikolai A. Tcyrulnikov",
+    "Ryan Michael Young",
+    "Stefano Carretta",
+    "Matthew D. Krzyaniak",
+    "Michael R. Wasielewski"
    ],
-   "type": "journal-article",
+   "type": "article",
    "people": [
     "Elisabeth Latawiec"
    ]
@@ -307,30 +385,23 @@
    "person": "Elisabeth Latawiec",
    "now": "Chemistry Ph.D. program, Northwestern University",
    "title": "Allomelanin-Inspired Polyurethane Nanocomposites with Multi-Radiation Resistance and Enhanced Mechanical Properties",
-   "date": "2025-07-09",
-   "venue": "ACS Applied Materials &amp; Interfaces",
+   "date": "2025-06-30",
+   "venue": "ACS Applied Materials & Interfaces",
    "doi": "https://doi.org/10.1021/acsami.5c05674",
    "authors": [
-    "Elisabeth Latawiec"
+    "Lauren M. Irie",
+    "Broderick Lewis",
+    "Ashley K. Nensel",
+    "Elisabeth I. Latawiec",
+    "Anni J. Kuningas",
+    "Michael R. Wasielewski",
+    "Zheng Wang",
+    "Kenneth R. Shull",
+    "Nathan C. Gianneschi"
    ],
-   "type": "journal-article",
+   "type": "article",
    "people": [
     "Elisabeth Latawiec"
-   ]
-  },
-  {
-   "person": "Orlando Acevedo",
-   "now": "Professor, University of Miami",
-   "title": "Fuel‐Driven π‐Conjugated Superstructures to Form Transient Conductive Hydrogels",
-   "date": "2025-01-27",
-   "venue": "Angewandte Chemie",
-   "doi": "https://doi.org/10.1002/ange.202417109",
-   "authors": [
-    "Orlando Acevedo"
-   ],
-   "type": "journal-article",
-   "people": [
-    "Orlando Acevedo"
    ]
   },
   {
@@ -352,16 +423,51 @@
    ]
   },
   {
+   "person": "Orlando Acevedo",
+   "now": "Professor, University of Miami",
+   "title": "Fuel‐Driven π‐Conjugated Superstructures to Form Transient Conductive Hydrogels",
+   "date": "2024-12-05",
+   "venue": "Angewandte Chemie International Edition",
+   "doi": "https://doi.org/10.1002/anie.202417109",
+   "authors": [
+    "Ifigeneia Tsironi",
+    "Jarek A. Maleszka",
+    "Brigitte A. K. Kriebisch",
+    "Robert S. Wilson‐Kovacs",
+    "Orlando Acevedo",
+    "Shamus L O'Leary",
+    "John Daniel Watt",
+    "Job Boekhoven",
+    "Jean‐Hubert Olivier"
+   ],
+   "type": "article",
+   "people": [
+    "Orlando Acevedo"
+   ]
+  },
+  {
    "person": "Sarah Kochanek",
    "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
    "title": "Discovery and Optimization of First-in-Class Molecular Glue Degraders of the WIZ Transcription Factor for Fetal Hemoglobin Induction to Treat Sickle Cell Disease",
-   "date": "2024-11-28",
+   "date": "2024-11-14",
    "venue": "Journal of Medicinal Chemistry",
    "doi": "https://doi.org/10.1021/acs.jmedchem.4c02251",
    "authors": [
-    "Sarah Kochanek"
+    "John Ryan Kerrigan",
+    "Noel M. Thomsen",
+    "Artiom Cernijenko",
+    "Sarah E. Kochanek",
+    "Janetta M. Dewhurst",
+    "Gary O’Brien",
+    "Nathaniel F. Ware",
+    "Carina C. Sanchez",
+    "James R. Manning",
+    "Xiaolei Ma",
+    "Elizabeth Ornelas",
+    "Nikolas A. Savage",
+    "et al."
    ],
-   "type": "journal-article",
+   "type": "article",
    "people": [
     "Sarah Kochanek"
    ]
@@ -370,30 +476,16 @@
    "person": "Orlando Acevedo",
    "now": "Professor, University of Miami",
    "title": "Computational Advances in Ionic-Liquid-Mediated Extractive Desulfurization of Fuel: A Minireview",
-   "date": "2024-11-07",
+   "date": "2024-10-29",
    "venue": "Energy & Fuels",
    "doi": "https://doi.org/10.1021/acs.energyfuels.4c03907",
    "authors": [
+    "Robert S. Wilson‐Kovacs",
     "Orlando Acevedo"
    ],
-   "type": "journal-article",
+   "type": "article",
    "people": [
     "Orlando Acevedo"
-   ]
-  },
-  {
-   "person": "Elisabeth Latawiec",
-   "now": "Chemistry Ph.D. program, Northwestern University",
-   "title": "Enhancing Photogenerated Radical Pair Properties in Donor-Chromophore-Acceptor Systems for Quantum Information Applications",
-   "date": "2024-10-31",
-   "venue": "The Journal of Physical Chemistry A",
-   "doi": "https://doi.org/10.1021/acs.jpca.4c05015",
-   "authors": [
-    "Elisabeth Latawiec"
-   ],
-   "type": "journal-article",
-   "people": [
-    "Elisabeth Latawiec"
    ]
   },
   {
@@ -424,6 +516,31 @@
    ]
   },
   {
+   "person": "Elisabeth Latawiec",
+   "now": "Chemistry Ph.D. program, Northwestern University",
+   "title": "Enhancing Photogenerated Radical Pair Properties in Donor-Chromophore-Acceptor Systems for Quantum Information Applications",
+   "date": "2024-10-16",
+   "venue": "The Journal of Physical Chemistry A",
+   "doi": "https://doi.org/10.1021/acs.jpca.4c05015",
+   "authors": [
+    "Paige J. Brown",
+    "Yunfan Qiu",
+    "Elisabeth I. Latawiec",
+    "Brian T. Phelan",
+    "Nikolai A. Tcyrulnikov",
+    "Jonathan R. Palmer",
+    "Matthew D. Krzyaniak",
+    "Sebastian M. Kopp",
+    "Yuheng Huang",
+    "Ryan Michael Young",
+    "Michael R. Wasielewski"
+   ],
+   "type": "article",
+   "people": [
+    "Elisabeth Latawiec"
+   ]
+  },
+  {
    "person": "Orlando Acevedo",
    "now": "Professor, University of Miami",
    "title": "Monte Carlo QM/MM simulation studies of the Cannizzaro reaction in ionic liquids for improved biofuel production",
@@ -431,9 +548,13 @@
    "venue": "The Journal of Chemical Physics",
    "doi": "https://doi.org/10.1063/5.0222092",
    "authors": [
+    "Maria Romero",
+    "Jamie S. Kushnir",
+    "Bruno Mochi",
+    "Caroline Velez",
     "Orlando Acevedo"
    ],
-   "type": "journal-article",
+   "type": "article",
    "people": [
     "Orlando Acevedo"
    ]
@@ -465,9 +586,15 @@
    "venue": "Frontiers in Antibiotics",
    "doi": "https://doi.org/10.3389/frabi.2024.1362516",
    "authors": [
-    "Orlando Acevedo"
+    "Mousumi Shyam",
+    "Abhishek Thakur",
+    "Caroline Velez",
+    "Chris Daniel",
+    "Orlando Acevedo",
+    "Sanjib Bhakta",
+    "Venkatesan Jayaprakash"
    ],
-   "type": "journal-article",
+   "type": "article",
    "people": [
     "Orlando Acevedo"
    ]
