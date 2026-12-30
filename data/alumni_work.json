@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "papers": [
+  {
+   "person": "Laura Andreola",
+   "now": "Chemistry Ph.D. program, University of Georgia",
+   "title": "Revisiting the Mechanism and Origin of Selectivity in Pd(II) Catalyzed Conjugate Additions of Arylboronic Acids",
+   "date": "2026-12-29",
+   "venue": "The Journal of Organic Chemistry",
+   "doi": "https://doi.org/10.1021/acs.joc.6c02055",
+   "authors": [
+    "Laura R. Andreola",
+    "Olaf Wiest",
+    "Steven E. Wheeler"
+   ],
+   "type": "article",
+   "people": [
+    "Laura Andreola"
+   ]
+  },
   {
    "person": "Sarah Kochanek",
    "now": "Investigator II, Novartis Institutes for BioMedical Research, San Francisco, CA",
@@ -157,23 +174,6 @@
    "type": "article",
    "people": [
     "Elisabeth Latawiec"
-   ]
-  },
-  {
-   "person": "Laura Andreola",
-   "now": "Chemistry Ph.D. program, University of Georgia",
-   "title": "Revisiting the Mechanism and Origin of Selectivity in Pd(II) Catalyzed Conjugate Additions of Arylboronic Acids",
-   "date": "2026-05-27",
-   "venue": "ChemRxiv",
-   "doi": "https://doi.org/10.26434/chemrxiv.15003947/v1",
-   "authors": [
-    "Laura R. Andreola",
-    "Olaf Wiest",
-    "Steven E. Wheeler"
-   ],
-   "type": "preprint",
-   "people": [
-    "Laura Andreola"
    ]
   },
   {
